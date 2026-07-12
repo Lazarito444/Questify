@@ -3,7 +3,7 @@
 ## Stack
 - Flutter (Material Design), Dart SDK ^3.12.2
 - Local DB: Drift (SQLite)
-- Architecture: Clean Architecture + DDD, Usecases, Repository, Datasource, & Specification patterns
+- Architecture: Clean Architecture + DDD, Repository, Datasource
 - State: Riverpod (raw `flutter_riverpod`, no `riverpod_annotations`/codegen)
 - i18n: `slang` (with `intl` for date/number formatting)
 - Linting: `package:flutter_lints/flutter.yaml`
@@ -23,12 +23,11 @@ lib/
   main.dart              # App scaffold — entrypoint
   domain/                # Pure Dart. No Drift/Flutter imports.
     entities/            # Task, Reward, LedgerEntry
+    enums/               # TaskType, EntryType, etc...
     repositories/        # Interfaces only
-    specifications/      # Encapsulated query/filter business rules
-    usecases/            # Interactors orchestrating business logic
-  data/                  # Drift DB, repository implementations, datasources, mappers
-    datasources/         # Remote/local datasource implementations
-  presentation/          # Widgets, state management controllers
+    services/            # Business logic (pure Dart, repo interfaces as deps)
+  data/                  # Drift DB, repository implementations, mappers
+  presentation/          # Widgets, riverpod providers
 test/
 ```
 
@@ -47,15 +46,16 @@ test/
 ## Architectural boundaries
 
 ### Domain layer — pure Dart
-- Zero dependencies on Drift, Flutter, or any package. Core entities, repo interfaces, usecases, and specs live here.
+- Zero dependencies on Drift, Flutter, or any package. Core entities, repo interfaces live here.
 
 ### Data layer
 - Implement domain repo interfaces with Drift. Use Mappers to convert Drift rows ↔ domain entities.
-- Datasources abstract raw DB/API access; repos compose them.
-- Multi-table mutations (e.g. complete habit + mint coins) must be a single Drift transaction.
+- Repos use AppDatabase directly (no Datasource layer).
+  - Multi-table mutations use coarse-grained repo methods that internally wrap writes in a single Drift transaction.
+  - Domain services (pure Dart) contain business logic and call coarse-grained repo methods.
 
 ### Presentation layer
-- Widgets own UI only. Use Riverpod providers to wire usecases/repos into controllers. No SQL or Drift types leak into widgets.
+- Widgets own UI only. Use Riverpod providers to wire services/repos into controllers. No SQL or Drift types leak into widgets.
 - Prefer raw `flutter_riverpod` providers (no codegen annotations).
 
 ## Code style

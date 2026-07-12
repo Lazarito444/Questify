@@ -1,30 +1,64 @@
-import 'package:questify/data/datasources/reward_datasource.dart';
-import 'package:questify/domain/entities/reward.dart';
+import 'package:drift/drift.dart';
+import 'package:questify/data/database/app_database.dart';
+import 'package:questify/data/mappers/ledger_entry_mapper.dart';
+import 'package:questify/data/mappers/reward_mapper.dart';
+import 'package:questify/domain/entities/ledger_entry.dart';
+import 'package:questify/domain/entities/reward.dart' as domain;
 import 'package:questify/domain/repositories/reward_repository.dart';
 
-/// Implementation of [RewardRepository] backed by a [RewardDatasource].
+/// Implementation of [RewardRepository] backed by [AppDatabase].
 class RewardRepositoryImpl implements RewardRepository {
-  final RewardDatasource _datasource;
+  final AppDatabase _db;
 
-  /// Creates a new [RewardRepositoryImpl] backed by [_datasource].
-  RewardRepositoryImpl(this._datasource);
-
-  @override
-  Future<List<Reward>> getAll() => _datasource.getAll();
+  RewardRepositoryImpl(this._db);
 
   @override
-  Future<Reward?> getById(String id) => _datasource.getById(id);
+  Future<List<domain.Reward>> getAll() async {
+    final rows = await _db.select(_db.rewards).get();
+    return rows.map(RewardMapper.fromDrift).toList();
+  }
 
   @override
-  Future<void> save(Reward entity) async {
-    await _datasource.update(entity);
+  Future<domain.Reward?> getById(String id) async {
+    final row = await (_db.select(_db.rewards)..where((r) => r.id.equals(id)))
+        .getSingleOrNull();
+    return row != null ? RewardMapper.fromDrift(row) : null;
+  }
+
+  @override
+  Future<void> save(domain.Reward entity) async {
+    await _db.into(_db.rewards).insert(
+      entity.toDrift(),
+      mode: InsertMode.insertOrReplace,
+    );
   }
 
   @override
   Future<void> delete(String id) async {
-    await _datasource.delete(id);
+    await (_db.delete(_db.rewards)..where((r) => r.id.equals(id))).go();
   }
 
   @override
-  Future<List<Reward>> getAvailable() => _datasource.getAvailable();
+  Future<List<domain.Reward>> getAvailable() async {
+    final all = await _db.select(_db.rewards).get();
+    final now = DateTime.now().toUtc();
+    return all
+        .where((r) => r.nextAvailableAt == null || r.nextAvailableAt!.isBefore(now))
+        .map(RewardMapper.fromDrift)
+        .toList();
+  }
+
+  @override
+  Future<void> purchaseWithSpend(
+    domain.Reward reward,
+    LedgerEntry spend,
+  ) async {
+    await _db.transaction(() async {
+      await _db.into(_db.rewards).insert(
+        reward.toDrift(),
+        mode: InsertMode.insertOrReplace,
+      );
+      await _db.into(_db.ledgers).insert(spend.toDrift());
+    });
+  }
 }

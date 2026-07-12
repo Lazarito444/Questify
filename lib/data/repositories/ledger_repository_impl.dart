@@ -1,22 +1,32 @@
-import 'package:questify/data/datasources/ledger_datasource.dart';
+import 'package:drift/drift.dart';
+import 'package:questify/data/database/app_database.dart';
+import 'package:questify/data/mappers/ledger_entry_mapper.dart';
 import 'package:questify/domain/entities/ledger_entry.dart';
 import 'package:questify/domain/repositories/ledger_repository.dart';
 
-/// Implementation of [LedgerRepository] backed by a [LedgerDatasource].
+/// Implementation of [LedgerRepository] backed by [AppDatabase].
 class LedgerRepositoryImpl implements LedgerRepository {
-  final LedgerDatasource _datasource;
+  final AppDatabase _db;
 
-  /// Creates a new [LedgerRepositoryImpl] backed by [_datasource].
-  LedgerRepositoryImpl(this._datasource);
+  LedgerRepositoryImpl(this._db);
 
   @override
   Future<void> addEntry(LedgerEntry entry) async {
-    await _datasource.insert(entry);
+    await _db.into(_db.ledgers).insert(entry.toDrift());
   }
 
   @override
-  Future<int> getBalance() => _datasource.getBalance();
+  Future<int> getBalance() async {
+    final result = await _db.customSelect(
+      'SELECT COALESCE(SUM(final_amount), 0) AS balance FROM ledgers',
+    ).getSingle();
+    return result.read<int>('balance');
+  }
 
   @override
-  Future<List<LedgerEntry>> getHistory() => _datasource.getHistory();
+  Future<List<LedgerEntry>> getHistory() async {
+    final rows = await (_db.select(_db.ledgers)
+      ..orderBy([(l) => OrderingTerm(expression: l.createdAt)])).get();
+    return rows.map(LedgerEntryMapper.fromDrift).toList();
+  }
 }

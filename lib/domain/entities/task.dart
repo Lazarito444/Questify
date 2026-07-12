@@ -23,6 +23,9 @@ class Task {
   /// Logical date (YYYY-MM-DD) of the most recent completion.
   final DateTime lastCompletedLogicalDate;
 
+  /// Whether this task has been completed (one-time tasks only).
+  final bool isCompleted;
+
   const Task({
     required this.id,
     required this.title,
@@ -31,5 +34,6 @@ class Task {
     required this.consecutiveCompletions,
     required this.maxStreakReached,
     required this.lastCompletedLogicalDate,
+    this.isCompleted = false,
   });
 }

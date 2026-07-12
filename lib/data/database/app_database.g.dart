@@ -79,6 +79,21 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
         type: DriftSqlType.dateTime,
         requiredDuringInsert: true,
       );
+  static const VerificationMeta _isCompletedMeta = const VerificationMeta(
+    'isCompleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isCompleted = GeneratedColumn<bool>(
+    'is_completed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_completed" IN (0, 1))',
+    ),
+    clientDefault: () => false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -88,6 +103,7 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     consecutiveCompletions,
     maxStreakReached,
     lastCompletedLogicalDate,
+    isCompleted,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -153,6 +169,15 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     } else if (isInserting) {
       context.missing(_lastCompletedLogicalDateMeta);
     }
+    if (data.containsKey('is_completed')) {
+      context.handle(
+        _isCompletedMeta,
+        isCompleted.isAcceptableOrUnknown(
+          data['is_completed']!,
+          _isCompletedMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -192,6 +217,10 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_completed_logical_date'],
       )!,
+      isCompleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_completed'],
+      )!,
     );
   }
 
@@ -227,6 +256,9 @@ class Task extends DataClass implements Insertable<Task> {
   ///
   /// Used to determine if a habit was completed "today" for streak purposes.
   final DateTime lastCompletedLogicalDate;
+
+  /// Whether this task has been completed (one-time tasks only).
+  final bool isCompleted;
   const Task({
     required this.id,
     required this.title,
@@ -235,6 +267,7 @@ class Task extends DataClass implements Insertable<Task> {
     required this.consecutiveCompletions,
     required this.maxStreakReached,
     required this.lastCompletedLogicalDate,
+    required this.isCompleted,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -250,6 +283,7 @@ class Task extends DataClass implements Insertable<Task> {
     map['last_completed_logical_date'] = Variable<DateTime>(
       lastCompletedLogicalDate,
     );
+    map['is_completed'] = Variable<bool>(isCompleted);
     return map;
   }
 
@@ -262,6 +296,7 @@ class Task extends DataClass implements Insertable<Task> {
       consecutiveCompletions: Value(consecutiveCompletions),
       maxStreakReached: Value(maxStreakReached),
       lastCompletedLogicalDate: Value(lastCompletedLogicalDate),
+      isCompleted: Value(isCompleted),
     );
   }
 
@@ -282,6 +317,7 @@ class Task extends DataClass implements Insertable<Task> {
       lastCompletedLogicalDate: serializer.fromJson<DateTime>(
         json['lastCompletedLogicalDate'],
       ),
+      isCompleted: serializer.fromJson<bool>(json['isCompleted']),
     );
   }
   @override
@@ -297,6 +333,7 @@ class Task extends DataClass implements Insertable<Task> {
       'lastCompletedLogicalDate': serializer.toJson<DateTime>(
         lastCompletedLogicalDate,
       ),
+      'isCompleted': serializer.toJson<bool>(isCompleted),
     };
   }
 
@@ -308,6 +345,7 @@ class Task extends DataClass implements Insertable<Task> {
     int? consecutiveCompletions,
     int? maxStreakReached,
     DateTime? lastCompletedLogicalDate,
+    bool? isCompleted,
   }) => Task(
     id: id ?? this.id,
     title: title ?? this.title,
@@ -318,6 +356,7 @@ class Task extends DataClass implements Insertable<Task> {
     maxStreakReached: maxStreakReached ?? this.maxStreakReached,
     lastCompletedLogicalDate:
         lastCompletedLogicalDate ?? this.lastCompletedLogicalDate,
+    isCompleted: isCompleted ?? this.isCompleted,
   );
   Task copyWithCompanion(TasksCompanion data) {
     return Task(
@@ -336,6 +375,9 @@ class Task extends DataClass implements Insertable<Task> {
       lastCompletedLogicalDate: data.lastCompletedLogicalDate.present
           ? data.lastCompletedLogicalDate.value
           : this.lastCompletedLogicalDate,
+      isCompleted: data.isCompleted.present
+          ? data.isCompleted.value
+          : this.isCompleted,
     );
   }
 
@@ -348,7 +390,8 @@ class Task extends DataClass implements Insertable<Task> {
           ..write('baseReward: $baseReward, ')
           ..write('consecutiveCompletions: $consecutiveCompletions, ')
           ..write('maxStreakReached: $maxStreakReached, ')
-          ..write('lastCompletedLogicalDate: $lastCompletedLogicalDate')
+          ..write('lastCompletedLogicalDate: $lastCompletedLogicalDate, ')
+          ..write('isCompleted: $isCompleted')
           ..write(')'))
         .toString();
   }
@@ -362,6 +405,7 @@ class Task extends DataClass implements Insertable<Task> {
     consecutiveCompletions,
     maxStreakReached,
     lastCompletedLogicalDate,
+    isCompleted,
   );
   @override
   bool operator ==(Object other) =>
@@ -373,7 +417,8 @@ class Task extends DataClass implements Insertable<Task> {
           other.baseReward == this.baseReward &&
           other.consecutiveCompletions == this.consecutiveCompletions &&
           other.maxStreakReached == this.maxStreakReached &&
-          other.lastCompletedLogicalDate == this.lastCompletedLogicalDate);
+          other.lastCompletedLogicalDate == this.lastCompletedLogicalDate &&
+          other.isCompleted == this.isCompleted);
 }
 
 class TasksCompanion extends UpdateCompanion<Task> {
@@ -384,6 +429,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
   final Value<int> consecutiveCompletions;
   final Value<int> maxStreakReached;
   final Value<DateTime> lastCompletedLogicalDate;
+  final Value<bool> isCompleted;
   final Value<int> rowid;
   const TasksCompanion({
     this.id = const Value.absent(),
@@ -393,6 +439,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
     this.consecutiveCompletions = const Value.absent(),
     this.maxStreakReached = const Value.absent(),
     this.lastCompletedLogicalDate = const Value.absent(),
+    this.isCompleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TasksCompanion.insert({
@@ -403,6 +450,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
     required int consecutiveCompletions,
     required int maxStreakReached,
     required DateTime lastCompletedLogicalDate,
+    this.isCompleted = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : title = Value(title),
        type = Value(type),
@@ -418,6 +466,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
     Expression<int>? consecutiveCompletions,
     Expression<int>? maxStreakReached,
     Expression<DateTime>? lastCompletedLogicalDate,
+    Expression<bool>? isCompleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -430,6 +479,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
       if (maxStreakReached != null) 'max_streak_reached': maxStreakReached,
       if (lastCompletedLogicalDate != null)
         'last_completed_logical_date': lastCompletedLogicalDate,
+      if (isCompleted != null) 'is_completed': isCompleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -442,6 +492,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
     Value<int>? consecutiveCompletions,
     Value<int>? maxStreakReached,
     Value<DateTime>? lastCompletedLogicalDate,
+    Value<bool>? isCompleted,
     Value<int>? rowid,
   }) {
     return TasksCompanion(
@@ -454,6 +505,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
       maxStreakReached: maxStreakReached ?? this.maxStreakReached,
       lastCompletedLogicalDate:
           lastCompletedLogicalDate ?? this.lastCompletedLogicalDate,
+      isCompleted: isCompleted ?? this.isCompleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -486,6 +538,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
         lastCompletedLogicalDate.value,
       );
     }
+    if (isCompleted.present) {
+      map['is_completed'] = Variable<bool>(isCompleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -502,6 +557,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
           ..write('consecutiveCompletions: $consecutiveCompletions, ')
           ..write('maxStreakReached: $maxStreakReached, ')
           ..write('lastCompletedLogicalDate: $lastCompletedLogicalDate, ')
+          ..write('isCompleted: $isCompleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1676,6 +1732,7 @@ typedef $$TasksTableCreateCompanionBuilder =
       required int consecutiveCompletions,
       required int maxStreakReached,
       required DateTime lastCompletedLogicalDate,
+      Value<bool> isCompleted,
       Value<int> rowid,
     });
 typedef $$TasksTableUpdateCompanionBuilder =
@@ -1687,6 +1744,7 @@ typedef $$TasksTableUpdateCompanionBuilder =
       Value<int> consecutiveCompletions,
       Value<int> maxStreakReached,
       Value<DateTime> lastCompletedLogicalDate,
+      Value<bool> isCompleted,
       Value<int> rowid,
     });
 
@@ -1755,6 +1813,11 @@ class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
 
   ColumnFilters<DateTime> get lastCompletedLogicalDate => $composableBuilder(
     column: $table.lastCompletedLogicalDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isCompleted => $composableBuilder(
+    column: $table.isCompleted,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1827,6 +1890,11 @@ class $$TasksTableOrderingComposer
     column: $table.lastCompletedLogicalDate,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get isCompleted => $composableBuilder(
+    column: $table.isCompleted,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$TasksTableAnnotationComposer
@@ -1864,6 +1932,11 @@ class $$TasksTableAnnotationComposer
 
   GeneratedColumn<DateTime> get lastCompletedLogicalDate => $composableBuilder(
     column: $table.lastCompletedLogicalDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isCompleted => $composableBuilder(
+    column: $table.isCompleted,
     builder: (column) => column,
   );
 
@@ -1928,6 +2001,7 @@ class $$TasksTableTableManager
                 Value<int> consecutiveCompletions = const Value.absent(),
                 Value<int> maxStreakReached = const Value.absent(),
                 Value<DateTime> lastCompletedLogicalDate = const Value.absent(),
+                Value<bool> isCompleted = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TasksCompanion(
                 id: id,
@@ -1937,6 +2011,7 @@ class $$TasksTableTableManager
                 consecutiveCompletions: consecutiveCompletions,
                 maxStreakReached: maxStreakReached,
                 lastCompletedLogicalDate: lastCompletedLogicalDate,
+                isCompleted: isCompleted,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -1948,6 +2023,7 @@ class $$TasksTableTableManager
                 required int consecutiveCompletions,
                 required int maxStreakReached,
                 required DateTime lastCompletedLogicalDate,
+                Value<bool> isCompleted = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TasksCompanion.insert(
                 id: id,
@@ -1957,6 +2033,7 @@ class $$TasksTableTableManager
                 consecutiveCompletions: consecutiveCompletions,
                 maxStreakReached: maxStreakReached,
                 lastCompletedLogicalDate: lastCompletedLogicalDate,
+                isCompleted: isCompleted,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

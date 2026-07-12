@@ -33,4 +33,7 @@ class Tasks extends Table {
   ///
   /// Used to determine if a habit was completed "today" for streak purposes.
   DateTimeColumn get lastCompletedLogicalDate => dateTime()();
+
+  /// Whether this task has been completed (one-time tasks only).
+  BoolColumn get isCompleted => boolean().clientDefault(() => false)();
 }

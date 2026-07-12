@@ -12,6 +12,7 @@ extension TaskMapper on domain.Task {
     consecutiveCompletions: consecutiveCompletions,
     maxStreakReached: maxStreakReached,
     lastCompletedLogicalDate: lastCompletedLogicalDate,
+    isCompleted: isCompleted,
   );
 
   /// Converts a Drift [task] row to a domain entity.
@@ -23,5 +24,6 @@ extension TaskMapper on domain.Task {
     consecutiveCompletions: task.consecutiveCompletions,
     maxStreakReached: task.maxStreakReached,
     lastCompletedLogicalDate: task.lastCompletedLogicalDate,
+    isCompleted: task.isCompleted,
   );
 }

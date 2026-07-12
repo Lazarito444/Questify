@@ -1,0 +1,9 @@
+{
+  "error": {
+    "insufficientBalance": "Need {need} coins, only have {have}.",
+    "rewardOnCooldown": "On cooldown until {availableAt}.",
+    "taskAlreadyCompleted": "This task has already been completed.",
+    "habitAlreadyCompletedToday": "Habit already completed today.",
+    "unknown": "Something went wrong."
+  }
+}
