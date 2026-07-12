@@ -37,5 +37,5 @@ class Ledgers extends Table {
   RealColumn get appliedMultiplier => real()();
 
   /// Timestamp of when this entry was created, set automatically on insert.
-  DateTimeColumn get createdAt => dateTime().clientDefault(() => DateTime.now())();
+  DateTimeColumn get createdAt => dateTime().clientDefault(() => DateTime.now().toUtc())();
 }

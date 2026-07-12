@@ -16,7 +16,7 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    clientDefault: () => Uuid().v7(),
+    clientDefault: () => const Uuid().v7(),
   );
   static const VerificationMeta _titleMeta = const VerificationMeta('title');
   @override
@@ -521,7 +521,7 @@ class $RewardsTable extends Rewards with TableInfo<$RewardsTable, Reward> {
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    clientDefault: () => Uuid().v7(),
+    clientDefault: () => const Uuid().v7(),
   );
   static const VerificationMeta _titleMeta = const VerificationMeta('title');
   @override
@@ -903,7 +903,7 @@ class $LedgersTable extends Ledgers with TableInfo<$LedgersTable, Ledger> {
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    clientDefault: () => Uuid().v7(),
+    clientDefault: () => const Uuid().v7(),
   );
   static const VerificationMeta _taskIdMeta = const VerificationMeta('taskId');
   @override
@@ -984,7 +984,7 @@ class $LedgersTable extends Ledgers with TableInfo<$LedgersTable, Ledger> {
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: () => DateTime.now(),
+    clientDefault: () => DateTime.now().toUtc(),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -1447,7 +1447,7 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    clientDefault: () => Uuid().v7(),
+    clientDefault: () => const Uuid().v7(),
   );
   static const VerificationMeta _freezeChargesMeta = const VerificationMeta(
     'freezeCharges',
