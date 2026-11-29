@@ -18,17 +18,18 @@ class UserSettingsRepositoryImpl implements UserSettingsRepository {
 
   @override
   Future<UserSettings?> getById(String id) async {
-    final row = await (_db.select(_db.users)..where((u) => u.id.equals(id)))
-        .getSingleOrNull();
+    final row = await (_db.select(_db.users)..where((u) => u.id.equals(id))).getSingleOrNull();
     return row != null ? UserSettingsMapper.fromDrift(row) : null;
   }
 
   @override
   Future<void> save(UserSettings entity) async {
-    await _db.into(_db.users).insert(
-      entity.toDrift(),
-      mode: InsertMode.insertOrReplace,
-    );
+    await _db
+        .into(_db.users)
+        .insert(
+          entity.toDrift(),
+          mode: InsertMode.insertOrReplace,
+        );
   }
 
   @override

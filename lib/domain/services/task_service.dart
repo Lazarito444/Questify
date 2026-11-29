@@ -55,9 +55,11 @@ class TaskService {
   }) async {
     final prevDateStr = _toDateString(task.lastCompletedLogicalDate);
     if (prevDateStr == todayDate) {
-      return Result.failure(const AppError(
-        code: ErrorCodes.habitAlreadyCompletedToday,
-      ));
+      return Result.failure(
+        const AppError(
+          code: ErrorCodes.habitAlreadyCompletedToday,
+        ),
+      );
     }
 
     final yesterday = _daysAgo(todayDate, 1);
@@ -66,9 +68,7 @@ class TaskService {
 
     if (prevDateStr == yesterday) {
       newStreak = task.consecutiveCompletions + 1;
-    } else if (prevDateStr.isNotEmpty &&
-        settings != null &&
-        settings.freezeCharges > 0) {
+    } else if (prevDateStr.isNotEmpty && settings != null && settings.freezeCharges > 0) {
       newStreak = task.consecutiveCompletions;
       updatedSettings = UserSettings(
         id: settings.id,
@@ -78,8 +78,7 @@ class TaskService {
       newStreak = 1;
     }
 
-    final newMaxStreak =
-        newStreak > task.maxStreakReached ? newStreak : task.maxStreakReached;
+    final newMaxStreak = newStreak > task.maxStreakReached ? newStreak : task.maxStreakReached;
 
     final multiplier = _calculateMultiplier(newStreak);
     final finalAmount = _calculatePayout(task.baseReward, multiplier);
@@ -114,9 +113,11 @@ class TaskService {
 
   Future<Result<Task>> _completeOneTime(Task task) async {
     if (task.isCompleted) {
-      return Result.failure(const AppError(
-        code: ErrorCodes.taskAlreadyCompleted,
-      ));
+      return Result.failure(
+        const AppError(
+          code: ErrorCodes.taskAlreadyCompleted,
+        ),
+      );
     }
 
     final updatedTask = Task(

@@ -1,7 +1,8 @@
 # questify — AGENTS.md
 
 ## Stack
-- Flutter (Material Design), Dart SDK ^3.12.2
+- Flutter 3.50+, Dart SDK ^3.14.0
+- Material widgets come from `package:material_ui/material_ui.dart` (the SDK's `package:flutter/material.dart` is deprecated since 3.47 and re-exports the same API)
 - Local DB: Drift (SQLite)
 - Architecture: Clean Architecture + DDD, Repository, Datasource
 - State: Riverpod (raw `flutter_riverpod`, no `riverpod_annotations`/codegen)
@@ -13,7 +14,7 @@
 flutter pub get
 dart analyze                          # prefer over flutter analyze (faster)
 flutter test
-dart run build_runner build --delete-conflicting-outputs  # after adding freezed/json_serializable etc.
+dart run build_runner build         # after schema/annotation changes; --delete-conflicting-outputs was removed in build_runner 2.17
 dart run slang                        # generate i18n translations
 ```
 

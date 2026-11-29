@@ -20,17 +20,18 @@ class RewardRepositoryImpl implements RewardRepository {
 
   @override
   Future<domain.Reward?> getById(String id) async {
-    final row = await (_db.select(_db.rewards)..where((r) => r.id.equals(id)))
-        .getSingleOrNull();
+    final row = await (_db.select(_db.rewards)..where((r) => r.id.equals(id))).getSingleOrNull();
     return row != null ? RewardMapper.fromDrift(row) : null;
   }
 
   @override
   Future<void> save(domain.Reward entity) async {
-    await _db.into(_db.rewards).insert(
-      entity.toDrift(),
-      mode: InsertMode.insertOrReplace,
-    );
+    await _db
+        .into(_db.rewards)
+        .insert(
+          entity.toDrift(),
+          mode: InsertMode.insertOrReplace,
+        );
   }
 
   @override
@@ -42,10 +43,7 @@ class RewardRepositoryImpl implements RewardRepository {
   Future<List<domain.Reward>> getAvailable() async {
     final all = await _db.select(_db.rewards).get();
     final now = DateTime.now().toUtc();
-    return all
-        .where((r) => r.nextAvailableAt == null || r.nextAvailableAt!.isBefore(now))
-        .map(RewardMapper.fromDrift)
-        .toList();
+    return all.where((r) => r.nextAvailableAt == null || r.nextAvailableAt!.isBefore(now)).map(RewardMapper.fromDrift).toList();
   }
 
   @override
@@ -54,10 +52,12 @@ class RewardRepositoryImpl implements RewardRepository {
     LedgerEntry spend,
   ) async {
     await _db.transaction(() async {
-      await _db.into(_db.rewards).insert(
-        reward.toDrift(),
-        mode: InsertMode.insertOrReplace,
-      );
+      await _db
+          .into(_db.rewards)
+          .insert(
+            reward.toDrift(),
+            mode: InsertMode.insertOrReplace,
+          );
       await _db.into(_db.ledgers).insert(spend.toDrift());
     });
   }

@@ -40,18 +40,21 @@ class RewardService {
   Future<Result<Reward>> purchase(Reward reward) async {
     final balance = await _ledgerRepo.getBalance();
     if (balance < reward.cost) {
-      return Result.failure(AppError(
-        code: ErrorCodes.insufficientBalance,
-        params: {'need': reward.cost, 'have': balance},
-      ));
+      return Result.failure(
+        AppError(
+          code: ErrorCodes.insufficientBalance,
+          params: {'need': reward.cost, 'have': balance},
+        ),
+      );
     }
 
-    if (reward.nextAvailableAt != null &&
-        reward.nextAvailableAt!.isAfter(DateTime.now().toUtc())) {
-      return Result.failure(AppError(
-        code: ErrorCodes.rewardOnCooldown,
-        params: {'availableAt': reward.nextAvailableAt!},
-      ));
+    if (reward.nextAvailableAt != null && reward.nextAvailableAt!.isAfter(DateTime.now().toUtc())) {
+      return Result.failure(
+        AppError(
+          code: ErrorCodes.rewardOnCooldown,
+          params: {'availableAt': reward.nextAvailableAt!},
+        ),
+      );
     }
 
     final updatedReward = reward.cooldownSeconds != null
@@ -60,9 +63,7 @@ class RewardService {
             title: reward.title,
             cost: reward.cost,
             cooldownSeconds: reward.cooldownSeconds,
-            nextAvailableAt: DateTime.now()
-                .toUtc()
-                .add(Duration(seconds: reward.cooldownSeconds!)),
+            nextAvailableAt: DateTime.now().toUtc().add(Duration(seconds: reward.cooldownSeconds!)),
           )
         : reward;
 

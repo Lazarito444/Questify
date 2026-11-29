@@ -23,17 +23,18 @@ class TaskRepositoryImpl implements TaskRepository {
 
   @override
   Future<domain.Task?> getById(String id) async {
-    final row = await (_db.select(_db.tasks)..where((t) => t.id.equals(id)))
-        .getSingleOrNull();
+    final row = await (_db.select(_db.tasks)..where((t) => t.id.equals(id))).getSingleOrNull();
     return row != null ? TaskMapper.fromDrift(row) : null;
   }
 
   @override
   Future<void> save(domain.Task entity) async {
-    await _db.into(_db.tasks).insert(
-      entity.toDrift(),
-      mode: InsertMode.insertOrReplace,
-    );
+    await _db
+        .into(_db.tasks)
+        .insert(
+          entity.toDrift(),
+          mode: InsertMode.insertOrReplace,
+        );
   }
 
   @override
@@ -43,8 +44,7 @@ class TaskRepositoryImpl implements TaskRepository {
 
   @override
   Future<List<domain.Task>> getByType(TaskType type) async {
-    final rows = await (_db.select(_db.tasks)
-      ..where((t) => t.type.equals(type.index))).get();
+    final rows = await (_db.select(_db.tasks)..where((t) => t.type.equals(type.index))).get();
     return rows.map(TaskMapper.fromDrift).toList();
   }
 
@@ -55,16 +55,20 @@ class TaskRepositoryImpl implements TaskRepository {
     UserSettings? updatedSettings,
   }) async {
     await _db.transaction(() async {
-      await _db.into(_db.tasks).insert(
-        task.toDrift(),
-        mode: InsertMode.insertOrReplace,
-      );
+      await _db
+          .into(_db.tasks)
+          .insert(
+            task.toDrift(),
+            mode: InsertMode.insertOrReplace,
+          );
       await _db.into(_db.ledgers).insert(payout.toDrift());
       if (updatedSettings != null) {
-        await _db.into(_db.users).insert(
-          updatedSettings.toDrift(),
-          mode: InsertMode.insertOrReplace,
-        );
+        await _db
+            .into(_db.users)
+            .insert(
+              updatedSettings.toDrift(),
+              mode: InsertMode.insertOrReplace,
+            );
       }
     });
   }

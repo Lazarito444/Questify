@@ -17,16 +17,17 @@ class LedgerRepositoryImpl implements LedgerRepository {
 
   @override
   Future<int> getBalance() async {
-    final result = await _db.customSelect(
-      'SELECT COALESCE(SUM(final_amount), 0) AS balance FROM ledgers',
-    ).getSingle();
+    final result = await _db
+        .customSelect(
+          'SELECT COALESCE(SUM(final_amount), 0) AS balance FROM ledgers',
+        )
+        .getSingle();
     return result.read<int>('balance');
   }
 
   @override
   Future<List<LedgerEntry>> getHistory() async {
-    final rows = await (_db.select(_db.ledgers)
-      ..orderBy([(l) => OrderingTerm(expression: l.createdAt)])).get();
+    final rows = await (_db.select(_db.ledgers)..orderBy([(l) => OrderingTerm(expression: l.createdAt)])).get();
     return rows.map(LedgerEntryMapper.fromDrift).toList();
   }
 }

@@ -28,14 +28,13 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     requiredDuringInsert: true,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<TaskType, int> type =
-      GeneratedColumn<int>(
-        'type',
-        aliasedName,
-        false,
-        type: DriftSqlType.int,
-        requiredDuringInsert: true,
-      ).withConverter<TaskType>($TasksTable.$convertertype);
+  late final GeneratedColumnWithTypeConverter<TaskType, int> type = GeneratedColumn<int>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  ).withConverter<TaskType>($TasksTable.$convertertype);
   static const VerificationMeta _baseRewardMeta = const VerificationMeta(
     'baseReward',
   );
@@ -47,8 +46,7 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _consecutiveCompletionsMeta =
-      const VerificationMeta('consecutiveCompletions');
+  static const VerificationMeta _consecutiveCompletionsMeta = const VerificationMeta('consecutiveCompletions');
   @override
   late final GeneratedColumn<int> consecutiveCompletions = GeneratedColumn<int>(
     'consecutive_completions',
@@ -68,17 +66,15 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _lastCompletedLogicalDateMeta =
-      const VerificationMeta('lastCompletedLogicalDate');
+  static const VerificationMeta _lastCompletedLogicalDateMeta = const VerificationMeta('lastCompletedLogicalDate');
   @override
-  late final GeneratedColumn<DateTime> lastCompletedLogicalDate =
-      GeneratedColumn<DateTime>(
-        'last_completed_logical_date',
-        aliasedName,
-        false,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: true,
-      );
+  late final GeneratedColumn<DateTime> lastCompletedLogicalDate = GeneratedColumn<DateTime>(
+    'last_completed_logical_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _isCompletedMeta = const VerificationMeta(
     'isCompleted',
   );
@@ -229,8 +225,7 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     return $TasksTable(attachedDatabase, alias);
   }
 
-  static TypeConverter<TaskType, int> $convertertype =
-      const TaskTypeConverter();
+  static TypeConverter<TaskType, int> $convertertype = const TaskTypeConverter();
 }
 
 class Task extends DataClass implements Insertable<Task> {
@@ -351,11 +346,9 @@ class Task extends DataClass implements Insertable<Task> {
     title: title ?? this.title,
     type: type ?? this.type,
     baseReward: baseReward ?? this.baseReward,
-    consecutiveCompletions:
-        consecutiveCompletions ?? this.consecutiveCompletions,
+    consecutiveCompletions: consecutiveCompletions ?? this.consecutiveCompletions,
     maxStreakReached: maxStreakReached ?? this.maxStreakReached,
-    lastCompletedLogicalDate:
-        lastCompletedLogicalDate ?? this.lastCompletedLogicalDate,
+    lastCompletedLogicalDate: lastCompletedLogicalDate ?? this.lastCompletedLogicalDate,
     isCompleted: isCompleted ?? this.isCompleted,
   );
   Task copyWithCompanion(TasksCompanion data) {
@@ -363,21 +356,11 @@ class Task extends DataClass implements Insertable<Task> {
       id: data.id.present ? data.id.value : this.id,
       title: data.title.present ? data.title.value : this.title,
       type: data.type.present ? data.type.value : this.type,
-      baseReward: data.baseReward.present
-          ? data.baseReward.value
-          : this.baseReward,
-      consecutiveCompletions: data.consecutiveCompletions.present
-          ? data.consecutiveCompletions.value
-          : this.consecutiveCompletions,
-      maxStreakReached: data.maxStreakReached.present
-          ? data.maxStreakReached.value
-          : this.maxStreakReached,
-      lastCompletedLogicalDate: data.lastCompletedLogicalDate.present
-          ? data.lastCompletedLogicalDate.value
-          : this.lastCompletedLogicalDate,
-      isCompleted: data.isCompleted.present
-          ? data.isCompleted.value
-          : this.isCompleted,
+      baseReward: data.baseReward.present ? data.baseReward.value : this.baseReward,
+      consecutiveCompletions: data.consecutiveCompletions.present ? data.consecutiveCompletions.value : this.consecutiveCompletions,
+      maxStreakReached: data.maxStreakReached.present ? data.maxStreakReached.value : this.maxStreakReached,
+      lastCompletedLogicalDate: data.lastCompletedLogicalDate.present ? data.lastCompletedLogicalDate.value : this.lastCompletedLogicalDate,
+      isCompleted: data.isCompleted.present ? data.isCompleted.value : this.isCompleted,
     );
   }
 
@@ -474,11 +457,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
       if (title != null) 'title': title,
       if (type != null) 'type': type,
       if (baseReward != null) 'base_reward': baseReward,
-      if (consecutiveCompletions != null)
-        'consecutive_completions': consecutiveCompletions,
+      if (consecutiveCompletions != null) 'consecutive_completions': consecutiveCompletions,
       if (maxStreakReached != null) 'max_streak_reached': maxStreakReached,
-      if (lastCompletedLogicalDate != null)
-        'last_completed_logical_date': lastCompletedLogicalDate,
+      if (lastCompletedLogicalDate != null) 'last_completed_logical_date': lastCompletedLogicalDate,
       if (isCompleted != null) 'is_completed': isCompleted,
       if (rowid != null) 'rowid': rowid,
     });
@@ -500,11 +481,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
       title: title ?? this.title,
       type: type ?? this.type,
       baseReward: baseReward ?? this.baseReward,
-      consecutiveCompletions:
-          consecutiveCompletions ?? this.consecutiveCompletions,
+      consecutiveCompletions: consecutiveCompletions ?? this.consecutiveCompletions,
       maxStreakReached: maxStreakReached ?? this.maxStreakReached,
-      lastCompletedLogicalDate:
-          lastCompletedLogicalDate ?? this.lastCompletedLogicalDate,
+      lastCompletedLogicalDate: lastCompletedLogicalDate ?? this.lastCompletedLogicalDate,
       isCompleted: isCompleted ?? this.isCompleted,
       rowid: rowid ?? this.rowid,
     );
@@ -612,14 +591,13 @@ class $RewardsTable extends Rewards with TableInfo<$RewardsTable, Reward> {
     'nextAvailableAt',
   );
   @override
-  late final GeneratedColumn<DateTime> nextAvailableAt =
-      GeneratedColumn<DateTime>(
-        'next_available_at',
-        aliasedName,
-        true,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: false,
-      );
+  late final GeneratedColumn<DateTime> nextAvailableAt = GeneratedColumn<DateTime>(
+    'next_available_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -757,12 +735,8 @@ class Reward extends DataClass implements Insertable<Reward> {
       id: Value(id),
       title: Value(title),
       cost: Value(cost),
-      cooldownSeconds: cooldownSeconds == null && nullToAbsent
-          ? const Value.absent()
-          : Value(cooldownSeconds),
-      nextAvailableAt: nextAvailableAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(nextAvailableAt),
+      cooldownSeconds: cooldownSeconds == null && nullToAbsent ? const Value.absent() : Value(cooldownSeconds),
+      nextAvailableAt: nextAvailableAt == null && nullToAbsent ? const Value.absent() : Value(nextAvailableAt),
     );
   }
 
@@ -801,24 +775,16 @@ class Reward extends DataClass implements Insertable<Reward> {
     id: id ?? this.id,
     title: title ?? this.title,
     cost: cost ?? this.cost,
-    cooldownSeconds: cooldownSeconds.present
-        ? cooldownSeconds.value
-        : this.cooldownSeconds,
-    nextAvailableAt: nextAvailableAt.present
-        ? nextAvailableAt.value
-        : this.nextAvailableAt,
+    cooldownSeconds: cooldownSeconds.present ? cooldownSeconds.value : this.cooldownSeconds,
+    nextAvailableAt: nextAvailableAt.present ? nextAvailableAt.value : this.nextAvailableAt,
   );
   Reward copyWithCompanion(RewardsCompanion data) {
     return Reward(
       id: data.id.present ? data.id.value : this.id,
       title: data.title.present ? data.title.value : this.title,
       cost: data.cost.present ? data.cost.value : this.cost,
-      cooldownSeconds: data.cooldownSeconds.present
-          ? data.cooldownSeconds.value
-          : this.cooldownSeconds,
-      nextAvailableAt: data.nextAvailableAt.present
-          ? data.nextAvailableAt.value
-          : this.nextAvailableAt,
+      cooldownSeconds: data.cooldownSeconds.present ? data.cooldownSeconds.value : this.cooldownSeconds,
+      nextAvailableAt: data.nextAvailableAt.present ? data.nextAvailableAt.value : this.nextAvailableAt,
     );
   }
 
@@ -835,8 +801,7 @@ class Reward extends DataClass implements Insertable<Reward> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, title, cost, cooldownSeconds, nextAvailableAt);
+  int get hashCode => Object.hash(id, title, cost, cooldownSeconds, nextAvailableAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -988,14 +953,13 @@ class $LedgersTable extends Ledgers with TableInfo<$LedgersTable, Ledger> {
     ),
   );
   @override
-  late final GeneratedColumnWithTypeConverter<EntryType, int> entryType =
-      GeneratedColumn<int>(
-        'entry_type',
-        aliasedName,
-        false,
-        type: DriftSqlType.int,
-        requiredDuringInsert: true,
-      ).withConverter<EntryType>($LedgersTable.$converterentryType);
+  late final GeneratedColumnWithTypeConverter<EntryType, int> entryType = GeneratedColumn<int>(
+    'entry_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  ).withConverter<EntryType>($LedgersTable.$converterentryType);
   static const VerificationMeta _baseAmountMeta = const VerificationMeta(
     'baseAmount',
   );
@@ -1022,14 +986,13 @@ class $LedgersTable extends Ledgers with TableInfo<$LedgersTable, Ledger> {
     'appliedMultiplier',
   );
   @override
-  late final GeneratedColumn<double> appliedMultiplier =
-      GeneratedColumn<double>(
-        'applied_multiplier',
-        aliasedName,
-        false,
-        type: DriftSqlType.double,
-        requiredDuringInsert: true,
-      );
+  late final GeneratedColumn<double> appliedMultiplier = GeneratedColumn<double>(
+    'applied_multiplier',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -1167,8 +1130,7 @@ class $LedgersTable extends Ledgers with TableInfo<$LedgersTable, Ledger> {
     return $LedgersTable(attachedDatabase, alias);
   }
 
-  static TypeConverter<EntryType, int> $converterentryType =
-      const EntryTypeConverter();
+  static TypeConverter<EntryType, int> $converterentryType = const EntryTypeConverter();
 }
 
 class Ledger extends DataClass implements Insertable<Ledger> {
@@ -1232,12 +1194,8 @@ class Ledger extends DataClass implements Insertable<Ledger> {
   LedgersCompanion toCompanion(bool nullToAbsent) {
     return LedgersCompanion(
       id: Value(id),
-      taskId: taskId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(taskId),
-      rewardId: rewardId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(rewardId),
+      taskId: taskId == null && nullToAbsent ? const Value.absent() : Value(taskId),
+      rewardId: rewardId == null && nullToAbsent ? const Value.absent() : Value(rewardId),
       entryType: Value(entryType),
       baseAmount: Value(baseAmount),
       finalAmount: Value(finalAmount),
@@ -1302,15 +1260,9 @@ class Ledger extends DataClass implements Insertable<Ledger> {
       taskId: data.taskId.present ? data.taskId.value : this.taskId,
       rewardId: data.rewardId.present ? data.rewardId.value : this.rewardId,
       entryType: data.entryType.present ? data.entryType.value : this.entryType,
-      baseAmount: data.baseAmount.present
-          ? data.baseAmount.value
-          : this.baseAmount,
-      finalAmount: data.finalAmount.present
-          ? data.finalAmount.value
-          : this.finalAmount,
-      appliedMultiplier: data.appliedMultiplier.present
-          ? data.appliedMultiplier.value
-          : this.appliedMultiplier,
+      baseAmount: data.baseAmount.present ? data.baseAmount.value : this.baseAmount,
+      finalAmount: data.finalAmount.present ? data.finalAmount.value : this.finalAmount,
+      appliedMultiplier: data.appliedMultiplier.present ? data.appliedMultiplier.value : this.appliedMultiplier,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -1615,9 +1567,7 @@ class User extends DataClass implements Insertable<User> {
   User copyWithCompanion(UsersCompanion data) {
     return User(
       id: data.id.present ? data.id.value : this.id,
-      freezeCharges: data.freezeCharges.present
-          ? data.freezeCharges.value
-          : this.freezeCharges,
+      freezeCharges: data.freezeCharges.present ? data.freezeCharges.value : this.freezeCharges,
     );
   }
 
@@ -1633,11 +1583,7 @@ class User extends DataClass implements Insertable<User> {
   @override
   int get hashCode => Object.hash(id, freezeCharges);
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is User &&
-          other.id == this.id &&
-          other.freezeCharges == this.freezeCharges);
+  bool operator ==(Object other) => identical(this, other) || (other is User && other.id == this.id && other.freezeCharges == this.freezeCharges);
 }
 
 class UsersCompanion extends UpdateCompanion<User> {
@@ -1712,8 +1658,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $LedgersTable ledgers = $LedgersTable(this);
   late final $UsersTable users = $UsersTable(this);
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables =>
-      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     tasks,
@@ -1723,33 +1668,30 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   ];
 }
 
-typedef $$TasksTableCreateCompanionBuilder =
-    TasksCompanion Function({
-      Value<String> id,
-      required String title,
-      required TaskType type,
-      required int baseReward,
-      required int consecutiveCompletions,
-      required int maxStreakReached,
-      required DateTime lastCompletedLogicalDate,
-      Value<bool> isCompleted,
-      Value<int> rowid,
-    });
-typedef $$TasksTableUpdateCompanionBuilder =
-    TasksCompanion Function({
-      Value<String> id,
-      Value<String> title,
-      Value<TaskType> type,
-      Value<int> baseReward,
-      Value<int> consecutiveCompletions,
-      Value<int> maxStreakReached,
-      Value<DateTime> lastCompletedLogicalDate,
-      Value<bool> isCompleted,
-      Value<int> rowid,
-    });
+typedef $$TasksTableCreateCompanionBuilder = TasksCompanion Function({
+  Value<String> id,
+  required String title,
+  required TaskType type,
+  required int baseReward,
+  required int consecutiveCompletions,
+  required int maxStreakReached,
+  required DateTime lastCompletedLogicalDate,
+  Value<bool> isCompleted,
+  Value<int> rowid,
+});
+typedef $$TasksTableUpdateCompanionBuilder = TasksCompanion Function({
+  Value<String> id,
+  Value<String> title,
+  Value<TaskType> type,
+  Value<int> baseReward,
+  Value<int> consecutiveCompletions,
+  Value<int> maxStreakReached,
+  Value<DateTime> lastCompletedLogicalDate,
+  Value<bool> isCompleted,
+  Value<int> rowid,
+});
 
-final class $$TasksTableReferences
-    extends BaseReferences<_$AppDatabase, $TasksTable, Task> {
+final class $$TasksTableReferences extends BaseReferences<_$AppDatabase, $TasksTable, Task> {
   $$TasksTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static MultiTypedResultKey<$LedgersTable, List<Ledger>> _ledgersRefsTable(
@@ -1790,11 +1732,10 @@ class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnWithTypeConverterFilters<TaskType, TaskType, int> get type =>
-      $composableBuilder(
-        column: $table.type,
-        builder: (column) => ColumnWithTypeConverterFilters(column),
-      );
+  ColumnWithTypeConverterFilters<TaskType, TaskType, int> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
 
   ColumnFilters<int> get baseReward => $composableBuilder(
     column: $table.baseReward,
@@ -1839,16 +1780,14 @@ class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
             $table: $db.ledgers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 }
 
-class $$TasksTableOrderingComposer
-    extends Composer<_$AppDatabase, $TasksTable> {
+class $$TasksTableOrderingComposer extends Composer<_$AppDatabase, $TasksTable> {
   $$TasksTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1897,8 +1836,7 @@ class $$TasksTableOrderingComposer
   );
 }
 
-class $$TasksTableAnnotationComposer
-    extends Composer<_$AppDatabase, $TasksTable> {
+class $$TasksTableAnnotationComposer extends Composer<_$AppDatabase, $TasksTable> {
   $$TasksTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1906,14 +1844,11 @@ class $$TasksTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get title =>
-      $composableBuilder(column: $table.title, builder: (column) => column);
+  GeneratedColumn<String> get title => $composableBuilder(column: $table.title, builder: (column) => column);
 
-  GeneratedColumnWithTypeConverter<TaskType, int> get type =>
-      $composableBuilder(column: $table.type, builder: (column) => column);
+  GeneratedColumnWithTypeConverter<TaskType, int> get type => $composableBuilder(column: $table.type, builder: (column) => column);
 
   GeneratedColumn<int> get baseReward => $composableBuilder(
     column: $table.baseReward,
@@ -1958,8 +1893,7 @@ class $$TasksTableAnnotationComposer
             $table: $db.ledgers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -1986,12 +1920,9 @@ class $$TasksTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$TasksTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$TasksTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$TasksTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$TasksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$TasksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$TasksTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -2038,8 +1969,10 @@ class $$TasksTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable(table), $$TasksTableReferences(db, table, e)),
+                (e) => (
+                  e.readTable<$TasksTable, Task>(table),
+                  $$TasksTableReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback: ({ledgersRefs = false}) {
@@ -2050,15 +1983,14 @@ class $$TasksTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (ledgersRefs)
-                    await $_getPrefetchedData<Task, $TasksTable, Ledger>(
+                    await $_getPrefetchedDataByColumns<Task, $TasksTable, Ledger, $LedgersTable>(
                       currentTable: table,
                       referencedTable: $$TasksTableReferences._ledgersRefsTable(
                         db,
                       ),
-                      managerFromTypedResult: (p0) =>
-                          $$TasksTableReferences(db, table, p0).ledgersRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.taskId == item.id),
+                      managerFromTypedResult: (p0) => $$TasksTableReferences(db, table, p0).ledgersRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'task_id',
                       typedResults: items,
                     ),
                 ];
@@ -2083,27 +2015,24 @@ typedef $$TasksTableProcessedTableManager =
       Task,
       PrefetchHooks Function({bool ledgersRefs})
     >;
-typedef $$RewardsTableCreateCompanionBuilder =
-    RewardsCompanion Function({
-      Value<String> id,
-      required String title,
-      required int cost,
-      Value<int?> cooldownSeconds,
-      Value<DateTime?> nextAvailableAt,
-      Value<int> rowid,
-    });
-typedef $$RewardsTableUpdateCompanionBuilder =
-    RewardsCompanion Function({
-      Value<String> id,
-      Value<String> title,
-      Value<int> cost,
-      Value<int?> cooldownSeconds,
-      Value<DateTime?> nextAvailableAt,
-      Value<int> rowid,
-    });
+typedef $$RewardsTableCreateCompanionBuilder = RewardsCompanion Function({
+  Value<String> id,
+  required String title,
+  required int cost,
+  Value<int?> cooldownSeconds,
+  Value<DateTime?> nextAvailableAt,
+  Value<int> rowid,
+});
+typedef $$RewardsTableUpdateCompanionBuilder = RewardsCompanion Function({
+  Value<String> id,
+  Value<String> title,
+  Value<int> cost,
+  Value<int?> cooldownSeconds,
+  Value<DateTime?> nextAvailableAt,
+  Value<int> rowid,
+});
 
-final class $$RewardsTableReferences
-    extends BaseReferences<_$AppDatabase, $RewardsTable, Reward> {
+final class $$RewardsTableReferences extends BaseReferences<_$AppDatabase, $RewardsTable, Reward> {
   $$RewardsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static MultiTypedResultKey<$LedgersTable, List<Ledger>> _ledgersRefsTable(
@@ -2126,8 +2055,7 @@ final class $$RewardsTableReferences
   }
 }
 
-class $$RewardsTableFilterComposer
-    extends Composer<_$AppDatabase, $RewardsTable> {
+class $$RewardsTableFilterComposer extends Composer<_$AppDatabase, $RewardsTable> {
   $$RewardsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2178,16 +2106,14 @@ class $$RewardsTableFilterComposer
             $table: $db.ledgers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 }
 
-class $$RewardsTableOrderingComposer
-    extends Composer<_$AppDatabase, $RewardsTable> {
+class $$RewardsTableOrderingComposer extends Composer<_$AppDatabase, $RewardsTable> {
   $$RewardsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2221,8 +2147,7 @@ class $$RewardsTableOrderingComposer
   );
 }
 
-class $$RewardsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $RewardsTable> {
+class $$RewardsTableAnnotationComposer extends Composer<_$AppDatabase, $RewardsTable> {
   $$RewardsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2230,14 +2155,11 @@ class $$RewardsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get title =>
-      $composableBuilder(column: $table.title, builder: (column) => column);
+  GeneratedColumn<String> get title => $composableBuilder(column: $table.title, builder: (column) => column);
 
-  GeneratedColumn<int> get cost =>
-      $composableBuilder(column: $table.cost, builder: (column) => column);
+  GeneratedColumn<int> get cost => $composableBuilder(column: $table.cost, builder: (column) => column);
 
   GeneratedColumn<int> get cooldownSeconds => $composableBuilder(
     column: $table.cooldownSeconds,
@@ -2267,8 +2189,7 @@ class $$RewardsTableAnnotationComposer
             $table: $db.ledgers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -2295,12 +2216,9 @@ class $$RewardsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$RewardsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$RewardsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$RewardsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$RewardsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$RewardsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$RewardsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -2336,7 +2254,7 @@ class $$RewardsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$RewardsTable, Reward>(table),
                   $$RewardsTableReferences(db, table, e),
                 ),
               )
@@ -2349,14 +2267,12 @@ class $$RewardsTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (ledgersRefs)
-                    await $_getPrefetchedData<Reward, $RewardsTable, Ledger>(
+                    await $_getPrefetchedDataByColumns<Reward, $RewardsTable, Ledger, $LedgersTable>(
                       currentTable: table,
-                      referencedTable: $$RewardsTableReferences
-                          ._ledgersRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$RewardsTableReferences(db, table, p0).ledgersRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.rewardId == item.id),
+                      referencedTable: $$RewardsTableReferences._ledgersRefsTable(db),
+                      managerFromTypedResult: (p0) => $$RewardsTableReferences(db, table, p0).ledgersRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'reward_id',
                       typedResults: items,
                     ),
                 ];
@@ -2381,37 +2297,33 @@ typedef $$RewardsTableProcessedTableManager =
       Reward,
       PrefetchHooks Function({bool ledgersRefs})
     >;
-typedef $$LedgersTableCreateCompanionBuilder =
-    LedgersCompanion Function({
-      Value<String> id,
-      Value<String?> taskId,
-      Value<String?> rewardId,
-      required EntryType entryType,
-      required int baseAmount,
-      required int finalAmount,
-      required double appliedMultiplier,
-      Value<DateTime> createdAt,
-      Value<int> rowid,
-    });
-typedef $$LedgersTableUpdateCompanionBuilder =
-    LedgersCompanion Function({
-      Value<String> id,
-      Value<String?> taskId,
-      Value<String?> rewardId,
-      Value<EntryType> entryType,
-      Value<int> baseAmount,
-      Value<int> finalAmount,
-      Value<double> appliedMultiplier,
-      Value<DateTime> createdAt,
-      Value<int> rowid,
-    });
+typedef $$LedgersTableCreateCompanionBuilder = LedgersCompanion Function({
+  Value<String> id,
+  Value<String?> taskId,
+  Value<String?> rewardId,
+  required EntryType entryType,
+  required int baseAmount,
+  required int finalAmount,
+  required double appliedMultiplier,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+typedef $$LedgersTableUpdateCompanionBuilder = LedgersCompanion Function({
+  Value<String> id,
+  Value<String?> taskId,
+  Value<String?> rewardId,
+  Value<EntryType> entryType,
+  Value<int> baseAmount,
+  Value<int> finalAmount,
+  Value<double> appliedMultiplier,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
 
-final class $$LedgersTableReferences
-    extends BaseReferences<_$AppDatabase, $LedgersTable, Ledger> {
+final class $$LedgersTableReferences extends BaseReferences<_$AppDatabase, $LedgersTable, Ledger> {
   $$LedgersTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $TasksTable _taskIdTable(_$AppDatabase db) =>
-      db.tasks.createAlias('ledgers__task_id__tasks__id');
+  static $TasksTable _taskIdTable(_$AppDatabase db) => db.tasks.createAlias('ledgers__task_id__tasks__id');
 
   $$TasksTableProcessedTableManager? get taskId {
     final $_column = $_itemColumn<String>('task_id');
@@ -2427,8 +2339,7 @@ final class $$LedgersTableReferences
     );
   }
 
-  static $RewardsTable _rewardIdTable(_$AppDatabase db) =>
-      db.rewards.createAlias('ledgers__reward_id__rewards__id');
+  static $RewardsTable _rewardIdTable(_$AppDatabase db) => db.rewards.createAlias('ledgers__reward_id__rewards__id');
 
   $$RewardsTableProcessedTableManager? get rewardId {
     final $_column = $_itemColumn<String>('reward_id');
@@ -2445,8 +2356,7 @@ final class $$LedgersTableReferences
   }
 }
 
-class $$LedgersTableFilterComposer
-    extends Composer<_$AppDatabase, $LedgersTable> {
+class $$LedgersTableFilterComposer extends Composer<_$AppDatabase, $LedgersTable> {
   $$LedgersTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2459,11 +2369,10 @@ class $$LedgersTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnWithTypeConverterFilters<EntryType, EntryType, int> get entryType =>
-      $composableBuilder(
-        column: $table.entryType,
-        builder: (column) => ColumnWithTypeConverterFilters(column),
-      );
+  ColumnWithTypeConverterFilters<EntryType, EntryType, int> get entryType => $composableBuilder(
+    column: $table.entryType,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
 
   ColumnFilters<int> get baseAmount => $composableBuilder(
     column: $table.baseAmount,
@@ -2501,8 +2410,7 @@ class $$LedgersTableFilterComposer
             $table: $db.tasks,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -2524,16 +2432,14 @@ class $$LedgersTableFilterComposer
             $table: $db.rewards,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$LedgersTableOrderingComposer
-    extends Composer<_$AppDatabase, $LedgersTable> {
+class $$LedgersTableOrderingComposer extends Composer<_$AppDatabase, $LedgersTable> {
   $$LedgersTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2587,8 +2493,7 @@ class $$LedgersTableOrderingComposer
             $table: $db.tasks,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -2610,16 +2515,14 @@ class $$LedgersTableOrderingComposer
             $table: $db.rewards,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$LedgersTableAnnotationComposer
-    extends Composer<_$AppDatabase, $LedgersTable> {
+class $$LedgersTableAnnotationComposer extends Composer<_$AppDatabase, $LedgersTable> {
   $$LedgersTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2627,11 +2530,9 @@ class $$LedgersTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumnWithTypeConverter<EntryType, int> get entryType =>
-      $composableBuilder(column: $table.entryType, builder: (column) => column);
+  GeneratedColumnWithTypeConverter<EntryType, int> get entryType => $composableBuilder(column: $table.entryType, builder: (column) => column);
 
   GeneratedColumn<int> get baseAmount => $composableBuilder(
     column: $table.baseAmount,
@@ -2648,8 +2549,7 @@ class $$LedgersTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
   $$TasksTableAnnotationComposer get taskId {
     final $$TasksTableAnnotationComposer composer = $composerBuilder(
@@ -2667,8 +2567,7 @@ class $$LedgersTableAnnotationComposer
             $table: $db.tasks,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -2690,8 +2589,7 @@ class $$LedgersTableAnnotationComposer
             $table: $db.rewards,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -2718,12 +2616,9 @@ class $$LedgersTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$LedgersTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$LedgersTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$LedgersTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$LedgersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$LedgersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$LedgersTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -2771,7 +2666,7 @@ class $$LedgersTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$LedgersTable, Ledger>(table),
                   $$LedgersTableReferences(db, table, e),
                 ),
               )
@@ -2780,51 +2675,28 @@ class $$LedgersTableTableManager
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (taskId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.taskId,
-                                referencedTable: $$LedgersTableReferences
-                                    ._taskIdTable(db),
-                                referencedColumn: $$LedgersTableReferences
-                                    ._taskIdTable(db)
-                                    .id,
-                              )
-                              as T;
-                    }
-                    if (rewardId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.rewardId,
-                                referencedTable: $$LedgersTableReferences
-                                    ._rewardIdTable(db),
-                                referencedColumn: $$LedgersTableReferences
-                                    ._rewardIdTable(db)
-                                    .id,
-                              )
-                              as T;
-                    }
+              addJoins: <T extends TableManagerState<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic>>(state) {
+                if (taskId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.taskId,
+                    referencedTable: $$LedgersTableReferences._taskIdTable(
+                      db,
+                    ),
+                    referencedColumn: $$LedgersTableReferences._taskIdTable(db).id,
+                  ) as T;
+                }
+                if (rewardId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.rewardId,
+                    referencedTable: $$LedgersTableReferences._rewardIdTable(db),
+                    referencedColumn: $$LedgersTableReferences._rewardIdTable(db).id,
+                  ) as T;
+                }
 
-                    return state;
-                  },
+                return state;
+              },
               getPrefetchedDataCallback: (items) async {
                 return [];
               },
@@ -2848,18 +2720,16 @@ typedef $$LedgersTableProcessedTableManager =
       Ledger,
       PrefetchHooks Function({bool taskId, bool rewardId})
     >;
-typedef $$UsersTableCreateCompanionBuilder =
-    UsersCompanion Function({
-      Value<String> id,
-      required int freezeCharges,
-      Value<int> rowid,
-    });
-typedef $$UsersTableUpdateCompanionBuilder =
-    UsersCompanion Function({
-      Value<String> id,
-      Value<int> freezeCharges,
-      Value<int> rowid,
-    });
+typedef $$UsersTableCreateCompanionBuilder = UsersCompanion Function({
+  Value<String> id,
+  required int freezeCharges,
+  Value<int> rowid,
+});
+typedef $$UsersTableUpdateCompanionBuilder = UsersCompanion Function({
+  Value<String> id,
+  Value<int> freezeCharges,
+  Value<int> rowid,
+});
 
 class $$UsersTableFilterComposer extends Composer<_$AppDatabase, $UsersTable> {
   $$UsersTableFilterComposer({
@@ -2880,8 +2750,7 @@ class $$UsersTableFilterComposer extends Composer<_$AppDatabase, $UsersTable> {
   );
 }
 
-class $$UsersTableOrderingComposer
-    extends Composer<_$AppDatabase, $UsersTable> {
+class $$UsersTableOrderingComposer extends Composer<_$AppDatabase, $UsersTable> {
   $$UsersTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2900,8 +2769,7 @@ class $$UsersTableOrderingComposer
   );
 }
 
-class $$UsersTableAnnotationComposer
-    extends Composer<_$AppDatabase, $UsersTable> {
+class $$UsersTableAnnotationComposer extends Composer<_$AppDatabase, $UsersTable> {
   $$UsersTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2909,8 +2777,7 @@ class $$UsersTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
   GeneratedColumn<int> get freezeCharges => $composableBuilder(
     column: $table.freezeCharges,
@@ -2938,12 +2805,9 @@ class $$UsersTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$UsersTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$UsersTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$UsersTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$UsersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$UsersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$UsersTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -2965,7 +2829,16 @@ class $$UsersTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$UsersTable, User>(table),
+                  BaseReferences<_$AppDatabase, $UsersTable, User>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -2990,12 +2863,8 @@ typedef $$UsersTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
-  $$TasksTableTableManager get tasks =>
-      $$TasksTableTableManager(_db, _db.tasks);
-  $$RewardsTableTableManager get rewards =>
-      $$RewardsTableTableManager(_db, _db.rewards);
-  $$LedgersTableTableManager get ledgers =>
-      $$LedgersTableTableManager(_db, _db.ledgers);
-  $$UsersTableTableManager get users =>
-      $$UsersTableTableManager(_db, _db.users);
+  $$TasksTableTableManager get tasks => $$TasksTableTableManager(_db, _db.tasks);
+  $$RewardsTableTableManager get rewards => $$RewardsTableTableManager(_db, _db.rewards);
+  $$LedgersTableTableManager get ledgers => $$LedgersTableTableManager(_db, _db.ledgers);
+  $$UsersTableTableManager get users => $$UsersTableTableManager(_db, _db.users);
 }

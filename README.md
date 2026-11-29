@@ -4,7 +4,8 @@ Offline-first gamified productivity and habit-tracking app. Complete tasks to ea
 
 ## Stack
 
-- **Framework:** Flutter, Dart SDK ^3.12.2
+- **Framework:** Flutter 3.50, Dart SDK ^3.14.0
+- **Material:** `package:material_ui/material_ui.dart` (the SDK's `package:flutter/material.dart` is deprecated)
 - **Local DB:** Drift (SQLite)
 - **Architecture:** Clean Architecture + DDD, Repository & Specification patterns
 - **State:** Riverpod (raw `flutter_riverpod`, no codegen)
