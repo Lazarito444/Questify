@@ -4,6 +4,9 @@
     "rewardOnCooldown": "On cooldown until {availableAt}.",
     "taskAlreadyCompleted": "This task has already been completed.",
     "habitAlreadyCompletedToday": "Habit already completed today.",
+    "noFreezeCharges": "No streak freezes left.",
+    "invalidBaseReward": "Task reward must be between {min} and {max}.",
+    "invalidRewardCost": "Reward cost must be greater than zero.",
     "unknown": "Something went wrong."
   }
 }

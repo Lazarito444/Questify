@@ -20,8 +20,8 @@ class Task {
   /// Highest streak count ever reached for this habit.
   final int maxStreakReached;
 
-  /// Logical date (YYYY-MM-DD) of the most recent completion.
-  final DateTime lastCompletedLogicalDate;
+  /// Logical date (`YYYY-MM-DD`) of the most recent completion, empty if never.
+  final String lastCompletedLogicalDate;
 
   /// Whether this task has been completed (one-time tasks only).
   final bool isCompleted;

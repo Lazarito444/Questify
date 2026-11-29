@@ -4,6 +4,9 @@
     "rewardOnCooldown": "En espera hasta {availableAt}.",
     "taskAlreadyCompleted": "Esta tarea ya fue completada.",
     "habitAlreadyCompletedToday": "Hábito ya completado hoy.",
+    "noFreezeCharges": "No quedan congeladores de racha.",
+    "invalidBaseReward": "La recompensa debe estar entre {min} y {max}.",
+    "invalidRewardCost": "El costo de la recompensa debe ser mayor que cero.",
     "unknown": "Algo salió mal."
   }
 }

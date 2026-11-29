@@ -1,7 +1,7 @@
 /// Generic CRUD interface for domain repositories.
 abstract class Repository<Entity> {
-  /// Returns all entities.
-  Future<List<Entity>> getAll();
+  /// Returns entities, optionally limited to one page.
+  Future<List<Entity>> getAll({int? limit, int? offset});
 
   /// Returns the entity with [id], or null if not found.
   Future<Entity?> getById(String id);

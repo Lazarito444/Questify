@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:questify/data/database/app_database.dart';
 import 'package:questify/data/mappers/ledger_entry_mapper.dart';
 import 'package:questify/domain/entities/ledger_entry.dart';
+import 'package:questify/domain/enums/entry_type.dart';
 import 'package:questify/domain/repositories/ledger_repository.dart';
 
 /// Implementation of [LedgerRepository] backed by [AppDatabase].
@@ -27,8 +28,20 @@ class LedgerRepositoryImpl implements LedgerRepository {
   }
 
   @override
-  Future<List<LedgerEntry>> getHistory() async {
-    final rows = await (_db.select(_db.ledgers)..orderBy([(l) => OrderingTerm(expression: l.createdAt)])).get();
+  Future<List<LedgerEntry>> getHistory({int? limit, int? offset}) async {
+    final query = _db.select(_db.ledgers)..orderBy([(l) => OrderingTerm.asc(l.createdAt)]);
+    if (limit != null) query.limit(limit, offset: offset);
+    final rows = await query.get();
+    return rows.map(LedgerEntryMapper.fromDrift).toList();
+  }
+
+  @override
+  Future<List<LedgerEntry>> getByType(EntryType type, {int? limit, int? offset}) async {
+    final query = _db.select(_db.ledgers)
+      ..where((l) => l.entryType.equals(type.index))
+      ..orderBy([(l) => OrderingTerm.desc(l.createdAt)]);
+    if (limit != null) query.limit(limit, offset: offset);
+    final rows = await query.get();
     return rows.map(LedgerEntryMapper.fromDrift).toList();
   }
 }

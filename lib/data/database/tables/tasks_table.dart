@@ -29,10 +29,10 @@ class Tasks extends Table {
   /// Highest streak count ever reached for this habit.
   IntColumn get maxStreakReached => integer()();
 
-  /// The logical date (UTC) of the most recent completion.
+  /// Logical date (`YYYY-MM-DD`, empty if never) of the most recent completion.
   ///
-  /// Used to determine if a habit was completed "today" for streak purposes.
-  DateTimeColumn get lastCompletedLogicalDate => dateTime()();
+  /// Stored as text so streak math never depends on device time zones.
+  TextColumn get lastCompletedLogicalDate => text().withDefault(const Constant(''))();
 
   /// Whether this task has been completed (one-time tasks only).
   BoolColumn get isCompleted => boolean().clientDefault(() => false)();

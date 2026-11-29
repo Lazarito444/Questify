@@ -23,8 +23,9 @@ dart run slang                        # generate i18n translations
 lib/
   main.dart              # App scaffold — entrypoint
   domain/                # Pure Dart. No Drift/Flutter imports.
-    entities/            # Task, Reward, LedgerEntry
+    entities/            # Task, Reward, LedgerEntry, Completion, UserSettings
     enums/               # TaskType, EntryType, etc...
+    ports/               # IdGenerator and other injected ports
     repositories/        # Interfaces only
     services/            # Business logic (pure Dart, repo interfaces as deps)
   data/                  # Drift DB, repository implementations, mappers

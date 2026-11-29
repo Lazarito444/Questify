@@ -53,6 +53,9 @@ class _Translations$error$es extends Translations$error$en {
 	@override String get rewardOnCooldown => 'En espera hasta {availableAt}.';
 	@override String get taskAlreadyCompleted => 'Esta tarea ya fue completada.';
 	@override String get habitAlreadyCompletedToday => 'Hábito ya completado hoy.';
+	@override String get noFreezeCharges => 'No quedan congeladores de racha.';
+	@override String get invalidBaseReward => 'La recompensa debe estar entre {min} y {max}.';
+	@override String get invalidRewardCost => 'El costo de la recompensa debe ser mayor que cero.';
 	@override String get unknown => 'Algo salió mal.';
 }
 
@@ -68,6 +71,9 @@ extension on TranslationsEs {
 			'error.rewardOnCooldown' => 'En espera hasta {availableAt}.',
 			'error.taskAlreadyCompleted' => 'Esta tarea ya fue completada.',
 			'error.habitAlreadyCompletedToday' => 'Hábito ya completado hoy.',
+			'error.noFreezeCharges' => 'No quedan congeladores de racha.',
+			'error.invalidBaseReward' => 'La recompensa debe estar entre {min} y {max}.',
+			'error.invalidRewardCost' => 'El costo de la recompensa debe ser mayor que cero.',
 			'error.unknown' => 'Algo salió mal.',
 			_ => null,
 		};

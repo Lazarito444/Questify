@@ -68,12 +68,13 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
   );
   static const VerificationMeta _lastCompletedLogicalDateMeta = const VerificationMeta('lastCompletedLogicalDate');
   @override
-  late final GeneratedColumn<DateTime> lastCompletedLogicalDate = GeneratedColumn<DateTime>(
+  late final GeneratedColumn<String> lastCompletedLogicalDate = GeneratedColumn<String>(
     'last_completed_logical_date',
     aliasedName,
     false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
   );
   static const VerificationMeta _isCompletedMeta = const VerificationMeta(
     'isCompleted',
@@ -162,8 +163,6 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
           _lastCompletedLogicalDateMeta,
         ),
       );
-    } else if (isInserting) {
-      context.missing(_lastCompletedLogicalDateMeta);
     }
     if (data.containsKey('is_completed')) {
       context.handle(
@@ -210,7 +209,7 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
         data['${effectivePrefix}max_streak_reached'],
       )!,
       lastCompletedLogicalDate: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
+        DriftSqlType.string,
         data['${effectivePrefix}last_completed_logical_date'],
       )!,
       isCompleted: attachedDatabase.typeMapping.read(
@@ -247,10 +246,10 @@ class Task extends DataClass implements Insertable<Task> {
   /// Highest streak count ever reached for this habit.
   final int maxStreakReached;
 
-  /// The logical date (UTC) of the most recent completion.
+  /// Logical date (`YYYY-MM-DD`, empty if never) of the most recent completion.
   ///
-  /// Used to determine if a habit was completed "today" for streak purposes.
-  final DateTime lastCompletedLogicalDate;
+  /// Stored as text so streak math never depends on device time zones.
+  final String lastCompletedLogicalDate;
 
   /// Whether this task has been completed (one-time tasks only).
   final bool isCompleted;
@@ -275,7 +274,7 @@ class Task extends DataClass implements Insertable<Task> {
     map['base_reward'] = Variable<int>(baseReward);
     map['consecutive_completions'] = Variable<int>(consecutiveCompletions);
     map['max_streak_reached'] = Variable<int>(maxStreakReached);
-    map['last_completed_logical_date'] = Variable<DateTime>(
+    map['last_completed_logical_date'] = Variable<String>(
       lastCompletedLogicalDate,
     );
     map['is_completed'] = Variable<bool>(isCompleted);
@@ -309,7 +308,7 @@ class Task extends DataClass implements Insertable<Task> {
         json['consecutiveCompletions'],
       ),
       maxStreakReached: serializer.fromJson<int>(json['maxStreakReached']),
-      lastCompletedLogicalDate: serializer.fromJson<DateTime>(
+      lastCompletedLogicalDate: serializer.fromJson<String>(
         json['lastCompletedLogicalDate'],
       ),
       isCompleted: serializer.fromJson<bool>(json['isCompleted']),
@@ -325,7 +324,7 @@ class Task extends DataClass implements Insertable<Task> {
       'baseReward': serializer.toJson<int>(baseReward),
       'consecutiveCompletions': serializer.toJson<int>(consecutiveCompletions),
       'maxStreakReached': serializer.toJson<int>(maxStreakReached),
-      'lastCompletedLogicalDate': serializer.toJson<DateTime>(
+      'lastCompletedLogicalDate': serializer.toJson<String>(
         lastCompletedLogicalDate,
       ),
       'isCompleted': serializer.toJson<bool>(isCompleted),
@@ -339,7 +338,7 @@ class Task extends DataClass implements Insertable<Task> {
     int? baseReward,
     int? consecutiveCompletions,
     int? maxStreakReached,
-    DateTime? lastCompletedLogicalDate,
+    String? lastCompletedLogicalDate,
     bool? isCompleted,
   }) => Task(
     id: id ?? this.id,
@@ -411,7 +410,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
   final Value<int> baseReward;
   final Value<int> consecutiveCompletions;
   final Value<int> maxStreakReached;
-  final Value<DateTime> lastCompletedLogicalDate;
+  final Value<String> lastCompletedLogicalDate;
   final Value<bool> isCompleted;
   final Value<int> rowid;
   const TasksCompanion({
@@ -432,15 +431,14 @@ class TasksCompanion extends UpdateCompanion<Task> {
     required int baseReward,
     required int consecutiveCompletions,
     required int maxStreakReached,
-    required DateTime lastCompletedLogicalDate,
+    this.lastCompletedLogicalDate = const Value.absent(),
     this.isCompleted = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : title = Value(title),
        type = Value(type),
        baseReward = Value(baseReward),
        consecutiveCompletions = Value(consecutiveCompletions),
-       maxStreakReached = Value(maxStreakReached),
-       lastCompletedLogicalDate = Value(lastCompletedLogicalDate);
+       maxStreakReached = Value(maxStreakReached);
   static Insertable<Task> custom({
     Expression<String>? id,
     Expression<String>? title,
@@ -448,7 +446,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
     Expression<int>? baseReward,
     Expression<int>? consecutiveCompletions,
     Expression<int>? maxStreakReached,
-    Expression<DateTime>? lastCompletedLogicalDate,
+    Expression<String>? lastCompletedLogicalDate,
     Expression<bool>? isCompleted,
     Expression<int>? rowid,
   }) {
@@ -472,7 +470,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
     Value<int>? baseReward,
     Value<int>? consecutiveCompletions,
     Value<int>? maxStreakReached,
-    Value<DateTime>? lastCompletedLogicalDate,
+    Value<String>? lastCompletedLogicalDate,
     Value<bool>? isCompleted,
     Value<int>? rowid,
   }) {
@@ -513,7 +511,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
       map['max_streak_reached'] = Variable<int>(maxStreakReached.value);
     }
     if (lastCompletedLogicalDate.present) {
-      map['last_completed_logical_date'] = Variable<DateTime>(
+      map['last_completed_logical_date'] = Variable<String>(
         lastCompletedLogicalDate.value,
       );
     }
@@ -1650,6 +1648,324 @@ class UsersCompanion extends UpdateCompanion<User> {
   }
 }
 
+class $CompletionsTable extends Completions with TableInfo<$CompletionsTable, Completion> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CompletionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: () => const Uuid().v7(),
+  );
+  static const VerificationMeta _taskIdMeta = const VerificationMeta('taskId');
+  @override
+  late final GeneratedColumn<String> taskId = GeneratedColumn<String>(
+    'task_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES tasks (id)',
+    ),
+  );
+  static const VerificationMeta _logicalDateMeta = const VerificationMeta(
+    'logicalDate',
+  );
+  @override
+  late final GeneratedColumn<String> logicalDate = GeneratedColumn<String>(
+    'logical_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: () => DateTime.now().toUtc(),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, taskId, logicalDate, completedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'completions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Completion> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('task_id')) {
+      context.handle(
+        _taskIdMeta,
+        taskId.isAcceptableOrUnknown(data['task_id']!, _taskIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_taskIdMeta);
+    }
+    if (data.containsKey('logical_date')) {
+      context.handle(
+        _logicalDateMeta,
+        logicalDate.isAcceptableOrUnknown(
+          data['logical_date']!,
+          _logicalDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_logicalDateMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {taskId, logicalDate},
+  ];
+  @override
+  Completion map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Completion(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      taskId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}task_id'],
+      )!,
+      logicalDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}logical_date'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CompletionsTable createAlias(String alias) {
+    return $CompletionsTable(attachedDatabase, alias);
+  }
+}
+
+class Completion extends DataClass implements Insertable<Completion> {
+  /// Primary key, a UUID v7 string (auto-generated on insert).
+  final String id;
+
+  /// The task or habit that was completed.
+  final String taskId;
+
+  /// Logical date in `YYYY-MM-DD` form, so dates never shift with time zones.
+  final String logicalDate;
+
+  /// UTC instant at which the completion was recorded.
+  final DateTime completedAt;
+  const Completion({
+    required this.id,
+    required this.taskId,
+    required this.logicalDate,
+    required this.completedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['task_id'] = Variable<String>(taskId);
+    map['logical_date'] = Variable<String>(logicalDate);
+    map['completed_at'] = Variable<DateTime>(completedAt);
+    return map;
+  }
+
+  CompletionsCompanion toCompanion(bool nullToAbsent) {
+    return CompletionsCompanion(
+      id: Value(id),
+      taskId: Value(taskId),
+      logicalDate: Value(logicalDate),
+      completedAt: Value(completedAt),
+    );
+  }
+
+  factory Completion.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Completion(
+      id: serializer.fromJson<String>(json['id']),
+      taskId: serializer.fromJson<String>(json['taskId']),
+      logicalDate: serializer.fromJson<String>(json['logicalDate']),
+      completedAt: serializer.fromJson<DateTime>(json['completedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'taskId': serializer.toJson<String>(taskId),
+      'logicalDate': serializer.toJson<String>(logicalDate),
+      'completedAt': serializer.toJson<DateTime>(completedAt),
+    };
+  }
+
+  Completion copyWith({
+    String? id,
+    String? taskId,
+    String? logicalDate,
+    DateTime? completedAt,
+  }) => Completion(
+    id: id ?? this.id,
+    taskId: taskId ?? this.taskId,
+    logicalDate: logicalDate ?? this.logicalDate,
+    completedAt: completedAt ?? this.completedAt,
+  );
+  Completion copyWithCompanion(CompletionsCompanion data) {
+    return Completion(
+      id: data.id.present ? data.id.value : this.id,
+      taskId: data.taskId.present ? data.taskId.value : this.taskId,
+      logicalDate: data.logicalDate.present ? data.logicalDate.value : this.logicalDate,
+      completedAt: data.completedAt.present ? data.completedAt.value : this.completedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Completion(')
+          ..write('id: $id, ')
+          ..write('taskId: $taskId, ')
+          ..write('logicalDate: $logicalDate, ')
+          ..write('completedAt: $completedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, taskId, logicalDate, completedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || (other is Completion && other.id == this.id && other.taskId == this.taskId && other.logicalDate == this.logicalDate && other.completedAt == this.completedAt);
+}
+
+class CompletionsCompanion extends UpdateCompanion<Completion> {
+  final Value<String> id;
+  final Value<String> taskId;
+  final Value<String> logicalDate;
+  final Value<DateTime> completedAt;
+  final Value<int> rowid;
+  const CompletionsCompanion({
+    this.id = const Value.absent(),
+    this.taskId = const Value.absent(),
+    this.logicalDate = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CompletionsCompanion.insert({
+    this.id = const Value.absent(),
+    required String taskId,
+    required String logicalDate,
+    this.completedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : taskId = Value(taskId),
+       logicalDate = Value(logicalDate);
+  static Insertable<Completion> custom({
+    Expression<String>? id,
+    Expression<String>? taskId,
+    Expression<String>? logicalDate,
+    Expression<DateTime>? completedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (taskId != null) 'task_id': taskId,
+      if (logicalDate != null) 'logical_date': logicalDate,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CompletionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? taskId,
+    Value<String>? logicalDate,
+    Value<DateTime>? completedAt,
+    Value<int>? rowid,
+  }) {
+    return CompletionsCompanion(
+      id: id ?? this.id,
+      taskId: taskId ?? this.taskId,
+      logicalDate: logicalDate ?? this.logicalDate,
+      completedAt: completedAt ?? this.completedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (taskId.present) {
+      map['task_id'] = Variable<String>(taskId.value);
+    }
+    if (logicalDate.present) {
+      map['logical_date'] = Variable<String>(logicalDate.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CompletionsCompanion(')
+          ..write('id: $id, ')
+          ..write('taskId: $taskId, ')
+          ..write('logicalDate: $logicalDate, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1657,6 +1973,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RewardsTable rewards = $RewardsTable(this);
   late final $LedgersTable ledgers = $LedgersTable(this);
   late final $UsersTable users = $UsersTable(this);
+  late final $CompletionsTable completions = $CompletionsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
@@ -1665,6 +1982,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     rewards,
     ledgers,
     users,
+    completions,
   ];
 }
 
@@ -1675,7 +1993,7 @@ typedef $$TasksTableCreateCompanionBuilder = TasksCompanion Function({
   required int baseReward,
   required int consecutiveCompletions,
   required int maxStreakReached,
-  required DateTime lastCompletedLogicalDate,
+  Value<String> lastCompletedLogicalDate,
   Value<bool> isCompleted,
   Value<int> rowid,
 });
@@ -1686,7 +2004,7 @@ typedef $$TasksTableUpdateCompanionBuilder = TasksCompanion Function({
   Value<int> baseReward,
   Value<int> consecutiveCompletions,
   Value<int> maxStreakReached,
-  Value<DateTime> lastCompletedLogicalDate,
+  Value<String> lastCompletedLogicalDate,
   Value<bool> isCompleted,
   Value<int> rowid,
 });
@@ -1708,6 +2026,23 @@ final class $$TasksTableReferences extends BaseReferences<_$AppDatabase, $TasksT
     ).filter((f) => f.taskId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_ledgersRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$CompletionsTable, List<Completion>> _completionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.completions,
+    aliasName: 'tasks__id__completions__task_id',
+  );
+
+  $$CompletionsTableProcessedTableManager get completionsRefs {
+    final manager = $$CompletionsTableTableManager(
+      $_db,
+      $_db.completions,
+    ).filter((f) => f.taskId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_completionsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -1752,7 +2087,7 @@ class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<DateTime> get lastCompletedLogicalDate => $composableBuilder(
+  ColumnFilters<String> get lastCompletedLogicalDate => $composableBuilder(
     column: $table.lastCompletedLogicalDate,
     builder: (column) => ColumnFilters(column),
   );
@@ -1778,6 +2113,30 @@ class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
           }) => $$LedgersTableFilterComposer(
             $db: $db,
             $table: $db.ledgers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> completionsRefs(
+    Expression<bool> Function($$CompletionsTableFilterComposer f) f,
+  ) {
+    final $$CompletionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.completions,
+      getReferencedColumn: (t) => t.taskId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CompletionsTableFilterComposer(
+            $db: $db,
+            $table: $db.completions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
@@ -1825,7 +2184,7 @@ class $$TasksTableOrderingComposer extends Composer<_$AppDatabase, $TasksTable> 
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<DateTime> get lastCompletedLogicalDate => $composableBuilder(
+  ColumnOrderings<String> get lastCompletedLogicalDate => $composableBuilder(
     column: $table.lastCompletedLogicalDate,
     builder: (column) => ColumnOrderings(column),
   );
@@ -1865,7 +2224,7 @@ class $$TasksTableAnnotationComposer extends Composer<_$AppDatabase, $TasksTable
     builder: (column) => column,
   );
 
-  GeneratedColumn<DateTime> get lastCompletedLogicalDate => $composableBuilder(
+  GeneratedColumn<String> get lastCompletedLogicalDate => $composableBuilder(
     column: $table.lastCompletedLogicalDate,
     builder: (column) => column,
   );
@@ -1898,6 +2257,30 @@ class $$TasksTableAnnotationComposer extends Composer<_$AppDatabase, $TasksTable
     );
     return f(composer);
   }
+
+  Expression<T> completionsRefs<T extends Object>(
+    Expression<T> Function($$CompletionsTableAnnotationComposer a) f,
+  ) {
+    final $$CompletionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.completions,
+      getReferencedColumn: (t) => t.taskId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CompletionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.completions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$TasksTableTableManager
@@ -1913,7 +2296,7 @@ class $$TasksTableTableManager
           $$TasksTableUpdateCompanionBuilder,
           (Task, $$TasksTableReferences),
           Task,
-          PrefetchHooks Function({bool ledgersRefs})
+          PrefetchHooks Function({bool ledgersRefs, bool completionsRefs})
         > {
   $$TasksTableTableManager(_$AppDatabase db, $TasksTable table)
     : super(
@@ -1931,7 +2314,7 @@ class $$TasksTableTableManager
                 Value<int> baseReward = const Value.absent(),
                 Value<int> consecutiveCompletions = const Value.absent(),
                 Value<int> maxStreakReached = const Value.absent(),
-                Value<DateTime> lastCompletedLogicalDate = const Value.absent(),
+                Value<String> lastCompletedLogicalDate = const Value.absent(),
                 Value<bool> isCompleted = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TasksCompanion(
@@ -1953,7 +2336,7 @@ class $$TasksTableTableManager
                 required int baseReward,
                 required int consecutiveCompletions,
                 required int maxStreakReached,
-                required DateTime lastCompletedLogicalDate,
+                Value<String> lastCompletedLogicalDate = const Value.absent(),
                 Value<bool> isCompleted = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TasksCompanion.insert(
@@ -1975,20 +2358,34 @@ class $$TasksTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({ledgersRefs = false}) {
+          prefetchHooksCallback: ({ledgersRefs = false, completionsRefs = false}) {
             return PrefetchHooks(
               db: db,
-              explicitlyWatchedTables: [if (ledgersRefs) db.ledgers],
+              explicitlyWatchedTables: [
+                if (ledgersRefs) db.ledgers,
+                if (completionsRefs) db.completions,
+              ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (ledgersRefs)
                     await $_getPrefetchedDataByColumns<Task, $TasksTable, Ledger, $LedgersTable>(
                       currentTable: table,
-                      referencedTable: $$TasksTableReferences._ledgersRefsTable(
-                        db,
-                      ),
+                      referencedTable: $$TasksTableReferences._ledgersRefsTable(db),
                       managerFromTypedResult: (p0) => $$TasksTableReferences(db, table, p0).ledgersRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'task_id',
+                      typedResults: items,
+                    ),
+                  if (completionsRefs)
+                    await $_getPrefetchedDataByColumns<Task, $TasksTable, Completion, $CompletionsTable>(
+                      currentTable: table,
+                      referencedTable: $$TasksTableReferences._completionsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$TasksTableReferences(
+                        db,
+                        table,
+                        p0,
+                      ).completionsRefs,
                       currentColumn: 'id',
                       referencedColumn: 'task_id',
                       typedResults: items,
@@ -2013,7 +2410,7 @@ typedef $$TasksTableProcessedTableManager =
       $$TasksTableUpdateCompanionBuilder,
       (Task, $$TasksTableReferences),
       Task,
-      PrefetchHooks Function({bool ledgersRefs})
+      PrefetchHooks Function({bool ledgersRefs, bool completionsRefs})
     >;
 typedef $$RewardsTableCreateCompanionBuilder = RewardsCompanion Function({
   Value<String> id,
@@ -2859,6 +3256,274 @@ typedef $$UsersTableProcessedTableManager =
       User,
       PrefetchHooks Function()
     >;
+typedef $$CompletionsTableCreateCompanionBuilder = CompletionsCompanion Function({
+  Value<String> id,
+  required String taskId,
+  required String logicalDate,
+  Value<DateTime> completedAt,
+  Value<int> rowid,
+});
+typedef $$CompletionsTableUpdateCompanionBuilder = CompletionsCompanion Function({
+  Value<String> id,
+  Value<String> taskId,
+  Value<String> logicalDate,
+  Value<DateTime> completedAt,
+  Value<int> rowid,
+});
+
+final class $$CompletionsTableReferences extends BaseReferences<_$AppDatabase, $CompletionsTable, Completion> {
+  $$CompletionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $TasksTable _taskIdTable(_$AppDatabase db) => db.tasks.createAlias('completions__task_id__tasks__id');
+
+  $$TasksTableProcessedTableManager get taskId {
+    final $_column = $_itemColumn<String>('task_id')!;
+
+    final manager = $$TasksTableTableManager(
+      $_db,
+      $_db.tasks,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_taskIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$CompletionsTableFilterComposer extends Composer<_$AppDatabase, $CompletionsTable> {
+  $$CompletionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get logicalDate => $composableBuilder(
+    column: $table.logicalDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$TasksTableFilterComposer get taskId {
+    final $$TasksTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.taskId,
+      referencedTable: $db.tasks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TasksTableFilterComposer(
+            $db: $db,
+            $table: $db.tasks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CompletionsTableOrderingComposer extends Composer<_$AppDatabase, $CompletionsTable> {
+  $$CompletionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get logicalDate => $composableBuilder(
+    column: $table.logicalDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$TasksTableOrderingComposer get taskId {
+    final $$TasksTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.taskId,
+      referencedTable: $db.tasks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TasksTableOrderingComposer(
+            $db: $db,
+            $table: $db.tasks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CompletionsTableAnnotationComposer extends Composer<_$AppDatabase, $CompletionsTable> {
+  $$CompletionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get logicalDate => $composableBuilder(
+    column: $table.logicalDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+
+  $$TasksTableAnnotationComposer get taskId {
+    final $$TasksTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.taskId,
+      referencedTable: $db.tasks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TasksTableAnnotationComposer(
+            $db: $db,
+            $table: $db.tasks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CompletionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CompletionsTable,
+          Completion,
+          $$CompletionsTableFilterComposer,
+          $$CompletionsTableOrderingComposer,
+          $$CompletionsTableAnnotationComposer,
+          $$CompletionsTableCreateCompanionBuilder,
+          $$CompletionsTableUpdateCompanionBuilder,
+          (Completion, $$CompletionsTableReferences),
+          Completion,
+          PrefetchHooks Function({bool taskId})
+        > {
+  $$CompletionsTableTableManager(_$AppDatabase db, $CompletionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$CompletionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$CompletionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$CompletionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> taskId = const Value.absent(),
+                Value<String> logicalDate = const Value.absent(),
+                Value<DateTime> completedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CompletionsCompanion(
+                id: id,
+                taskId: taskId,
+                logicalDate: logicalDate,
+                completedAt: completedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String taskId,
+                required String logicalDate,
+                Value<DateTime> completedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CompletionsCompanion.insert(
+                id: id,
+                taskId: taskId,
+                logicalDate: logicalDate,
+                completedAt: completedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CompletionsTable, Completion>(table),
+                  $$CompletionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({taskId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <T extends TableManagerState<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic>>(state) {
+                if (taskId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.taskId,
+                    referencedTable: $$CompletionsTableReferences._taskIdTable(db),
+                    referencedColumn: $$CompletionsTableReferences._taskIdTable(db).id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$CompletionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CompletionsTable,
+      Completion,
+      $$CompletionsTableFilterComposer,
+      $$CompletionsTableOrderingComposer,
+      $$CompletionsTableAnnotationComposer,
+      $$CompletionsTableCreateCompanionBuilder,
+      $$CompletionsTableUpdateCompanionBuilder,
+      (Completion, $$CompletionsTableReferences),
+      Completion,
+      PrefetchHooks Function({bool taskId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2867,4 +3532,5 @@ class $AppDatabaseManager {
   $$RewardsTableTableManager get rewards => $$RewardsTableTableManager(_db, _db.rewards);
   $$LedgersTableTableManager get ledgers => $$LedgersTableTableManager(_db, _db.ledgers);
   $$UsersTableTableManager get users => $$UsersTableTableManager(_db, _db.users);
+  $$CompletionsTableTableManager get completions => $$CompletionsTableTableManager(_db, _db.completions);
 }

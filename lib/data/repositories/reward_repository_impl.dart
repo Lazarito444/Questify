@@ -2,6 +2,9 @@ import 'package:drift/drift.dart';
 import 'package:questify/data/database/app_database.dart';
 import 'package:questify/data/mappers/ledger_entry_mapper.dart';
 import 'package:questify/data/mappers/reward_mapper.dart';
+import 'package:questify/domain/common/app_error.dart';
+import 'package:questify/domain/common/error_codes.dart';
+import 'package:questify/domain/common/result.dart';
 import 'package:questify/domain/entities/ledger_entry.dart';
 import 'package:questify/domain/entities/reward.dart' as domain;
 import 'package:questify/domain/repositories/reward_repository.dart';
@@ -14,8 +17,10 @@ class RewardRepositoryImpl implements RewardRepository {
   RewardRepositoryImpl(this._db);
 
   @override
-  Future<List<domain.Reward>> getAll() async {
-    final rows = await _db.select(_db.rewards).get();
+  Future<List<domain.Reward>> getAll({int? limit, int? offset}) async {
+    final query = _db.select(_db.rewards);
+    if (limit != null) query.limit(limit, offset: offset);
+    final rows = await query.get();
     return rows.map(RewardMapper.fromDrift).toList();
   }
 
@@ -41,18 +46,22 @@ class RewardRepositoryImpl implements RewardRepository {
   }
 
   @override
-  Future<List<domain.Reward>> getAvailable() async {
-    final all = await _db.select(_db.rewards).get();
-    final now = DateTime.now().toUtc();
-    return all.where((r) => r.nextAvailableAt == null || r.nextAvailableAt!.isBefore(now)).map(RewardMapper.fromDrift).toList();
-  }
-
-  @override
-  Future<void> purchaseWithSpend(
+  Future<Result<int>> purchaseWithSpend(
     domain.Reward reward,
     LedgerEntry spend,
   ) async {
-    await _db.transaction(() async {
+    return _db.transaction(() async {
+      final row = await _db.customSelect('SELECT COALESCE(SUM(final_amount), 0) AS balance FROM ledgers').getSingle();
+      final balance = row.read<int>('balance');
+      if (balance < reward.cost) {
+        return Result<int>.failure(
+          AppError(
+            code: ErrorCodes.insufficientBalance,
+            params: {'need': reward.cost, 'have': balance},
+          ),
+        );
+      }
+
       await _db
           .into(_db.rewards)
           .insert(
@@ -60,6 +69,7 @@ class RewardRepositoryImpl implements RewardRepository {
             mode: InsertMode.insertOrReplace,
           );
       await _db.into(_db.ledgers).insert(spend.toDrift());
+      return Result<int>.success(balance - reward.cost);
     });
   }
 }

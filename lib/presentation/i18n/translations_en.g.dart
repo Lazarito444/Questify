@@ -64,6 +64,15 @@ class Translations$error$en {
 	/// en: 'Habit already completed today.'
 	String get habitAlreadyCompletedToday => 'Habit already completed today.';
 
+	/// en: 'No streak freezes left.'
+	String get noFreezeCharges => 'No streak freezes left.';
+
+	/// en: 'Task reward must be between {min} and {max}.'
+	String get invalidBaseReward => 'Task reward must be between {min} and {max}.';
+
+	/// en: 'Reward cost must be greater than zero.'
+	String get invalidRewardCost => 'Reward cost must be greater than zero.';
+
 	/// en: 'Something went wrong.'
 	String get unknown => 'Something went wrong.';
 }
@@ -80,6 +89,9 @@ extension on Translations {
 			'error.rewardOnCooldown' => 'On cooldown until {availableAt}.',
 			'error.taskAlreadyCompleted' => 'This task has already been completed.',
 			'error.habitAlreadyCompletedToday' => 'Habit already completed today.',
+			'error.noFreezeCharges' => 'No streak freezes left.',
+			'error.invalidBaseReward' => 'Task reward must be between {min} and {max}.',
+			'error.invalidRewardCost' => 'Reward cost must be greater than zero.',
 			'error.unknown' => 'Something went wrong.',
 			_ => null,
 		};

@@ -1,15 +1,13 @@
+import 'package:questify/domain/common/result.dart';
 import 'package:questify/domain/entities/ledger_entry.dart';
 import 'package:questify/domain/entities/reward.dart';
 import 'package:questify/domain/repositories/repository.dart';
 
 /// Repository interface for [Reward] persistence.
 abstract class RewardRepository implements Repository<Reward> {
-  /// Returns rewards that are currently available for purchase.
-  Future<List<Reward>> getAvailable();
-
-  /// Atomically processes a reward purchase and its spend entry.
+  /// Atomically persists a reward and its spend only when the balance allows it.
   ///
-  /// Updates [reward] state (sets nextAvailableAt) and inserts [spend] into
-  /// the ledger inside a single transaction.
-  Future<void> purchaseWithSpend(Reward reward, LedgerEntry spend);
+  /// Returns the balance after the purchase, or a failure carrying the
+  /// insufficient-balance error and the observed balance.
+  Future<Result<int>> purchaseWithSpend(Reward reward, LedgerEntry spend);
 }
