@@ -15,6 +15,7 @@ class Reward {
   /// Earliest UTC time this reward can be purchased again.
   final DateTime? nextAvailableAt;
 
+  /// Creates a shop reward; [nextAvailableAt] gates repeat purchases.
   const Reward({
     required this.id,
     required this.title,

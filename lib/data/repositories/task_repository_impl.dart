@@ -13,6 +13,7 @@ import 'package:questify/domain/repositories/task_repository.dart';
 class TaskRepositoryImpl implements TaskRepository {
   final AppDatabase _db;
 
+  /// Binds tasks, payouts and freeze charges to the app's database.
   TaskRepositoryImpl(this._db);
 
   @override

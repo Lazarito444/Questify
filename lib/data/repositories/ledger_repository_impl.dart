@@ -8,6 +8,7 @@ import 'package:questify/domain/repositories/ledger_repository.dart';
 class LedgerRepositoryImpl implements LedgerRepository {
   final AppDatabase _db;
 
+  /// Binds the ledger to the app's database so appends and balance reads share a source.
   LedgerRepositoryImpl(this._db);
 
   @override

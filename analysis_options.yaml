@@ -34,6 +34,7 @@ linter:
     use_super_parameters: true
     use_truncating_division: true
     valid_regexps: true
+    public_member_api_docs: true
 analyzer:
   exclude:
     - build/**

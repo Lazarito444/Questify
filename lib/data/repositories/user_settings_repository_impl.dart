@@ -8,6 +8,7 @@ import 'package:questify/domain/repositories/user_settings_repository.dart';
 class UserSettingsRepositoryImpl implements UserSettingsRepository {
   final AppDatabase _db;
 
+  /// Binds settings persistence to the app's database.
   UserSettingsRepositoryImpl(this._db);
 
   @override

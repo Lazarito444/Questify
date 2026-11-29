@@ -6,6 +6,7 @@ import 'package:questify/domain/enums/task_type.dart';
 ///
 /// Values are stored as their ordinal index (0-based) in the database.
 class TaskTypeConverter extends TypeConverter<TaskType, int> {
+  /// Keeps stored ordinals in sync with enum order; append new types only.
   const TaskTypeConverter();
 
   @override
@@ -19,6 +20,7 @@ class TaskTypeConverter extends TypeConverter<TaskType, int> {
 ///
 /// Values are stored as their ordinal index (0-based) in the database.
 class EntryTypeConverter extends TypeConverter<EntryType, int> {
+  /// Persists the ledger category as its ordinal; append new categories only.
   const EntryTypeConverter();
 
   @override

@@ -10,6 +10,7 @@ import 'package:questify/domain/repositories/reward_repository.dart';
 class RewardRepositoryImpl implements RewardRepository {
   final AppDatabase _db;
 
+  /// Binds rewards and their spend entries to the app's database.
   RewardRepositoryImpl(this._db);
 
   @override

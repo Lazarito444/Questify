@@ -26,6 +26,7 @@ class Task {
   /// Whether this task has been completed (one-time tasks only).
   final bool isCompleted;
 
+  /// Creates a task; [isCompleted] only has meaning for one-time tasks.
   const Task({
     required this.id,
     required this.title,

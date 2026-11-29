@@ -16,6 +16,7 @@ import 'package:uuid/uuid.dart';
 class TaskService {
   final TaskRepository _taskRepo;
 
+  /// Wires the repository that commits task updates and payouts together.
   TaskService(this._taskRepo);
 
   /// Returns all tasks.

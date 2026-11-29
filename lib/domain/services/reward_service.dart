@@ -16,6 +16,7 @@ class RewardService {
   final RewardRepository _rewardRepo;
   final LedgerRepository _ledgerRepo;
 
+  /// Wires the repositories used to validate and record a purchase.
   RewardService(this._rewardRepo, this._ledgerRepo);
 
   /// Returns all rewards.

@@ -30,6 +30,8 @@ class LedgerEntry {
   /// UTC timestamp of when this entry was created.
   final DateTime createdAt;
 
+  /// Creates an entry; [finalAmount] is already signed, with [taskId] or
+  /// [rewardId] identifying the event that caused it.
   const LedgerEntry({
     required this.id,
     required this.entryType,
