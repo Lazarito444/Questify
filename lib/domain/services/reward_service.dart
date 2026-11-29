@@ -28,7 +28,14 @@ class RewardService {
   Future<List<Reward>> getAvailable() async {
     final now = DateTime.now().toUtc();
     final rewards = await _rewardRepo.getAll();
-    return rewards.where((r) => r.nextAvailableAt == null || !r.nextAvailableAt!.isAfter(now)).toList();
+    return rewards.where((r) => !isOnCooldown(r, now: now)).toList();
+  }
+
+  /// Reports whether [reward] is still inside its cooldown window.
+  bool isOnCooldown(Reward reward, {DateTime? now}) {
+    final availableAt = reward.nextAvailableAt;
+    if (availableAt == null) return false;
+    return availableAt.isAfter(now ?? DateTime.now().toUtc());
   }
 
   /// Persists [reward] after enforcing a positive cost.
@@ -50,7 +57,7 @@ class RewardService {
   /// with its next availability updated.
   Future<Result<Reward>> purchase(Reward reward) async {
     final now = DateTime.now().toUtc();
-    if (reward.nextAvailableAt != null && reward.nextAvailableAt!.isAfter(now)) {
+    if (isOnCooldown(reward, now: now)) {
       return Result.failure(
         AppError(
           code: ErrorCodes.rewardOnCooldown,

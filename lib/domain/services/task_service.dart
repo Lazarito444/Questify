@@ -32,6 +32,14 @@ class TaskService {
   /// Returns a page of tasks matching the given [type].
   Future<List<Task>> getByType(TaskType type, {int? limit, int? offset}) => _taskRepo.getByType(type, limit: limit, offset: offset);
 
+  /// Reports whether [task] is already done on [logicalDate] (`YYYY-MM-DD`).
+  ///
+  /// Habits are keyed by their last completion date; one-time tasks stay done
+  /// permanently once completed.
+  bool isCompletedOn(Task task, String logicalDate) {
+    return task.type == TaskType.habit ? task.lastCompletedLogicalDate == logicalDate : task.isCompleted;
+  }
+
   /// Persists [task] after enforcing the `1..100` base-reward rule.
   Future<Result<Task>> save(Task task) async {
     if (task.baseReward < 1 || task.baseReward > 100) {

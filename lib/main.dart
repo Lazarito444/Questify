@@ -1,22 +1,36 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:questify/presentation/i18n/translations.g.dart';
+import 'package:questify/presentation/screens/app_shell.dart';
+import 'package:questify/presentation/theme/app_theme.dart';
 
-void main() {
-  runApp(const MainApp());
+/// Starts the app with its composition root and translation provider wired.
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await LocaleSettings.instance.useDeviceLocale();
+  runApp(
+    ProviderScope(
+      child: TranslationProvider(
+        child: const QuestifyApp(),
+      ),
+    ),
+  );
 }
 
-/// Root widget of the app; screens are attached here as presentation is built out.
-class MainApp extends StatelessWidget {
-  /// Creates the immutable root widget.
-  const MainApp({super.key});
+/// Root widget: one theme, one locale source, one shell.
+class QuestifyApp extends StatelessWidget {
+  /// Creates the root widget.
+  const QuestifyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
+    return MaterialApp(
+      title: 'Questify',
+      theme: AppTheme.light,
+      locale: LocaleSettings.currentLocale.flutterLocale,
+      supportedLocales: AppLocaleUtils.supportedLocales,
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      home: const AppShell(),
     );
   }
 }
