@@ -14,4 +14,7 @@ abstract class LedgerRepository {
 
   /// Returns a page of entries of [type], most recent first.
   Future<List<LedgerEntry>> getByType(EntryType type, {int? limit, int? offset});
+
+  /// Deletes every entry. Only backup replacement may call this.
+  Future<void> clearAll();
 }

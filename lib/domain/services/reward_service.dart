@@ -24,11 +24,17 @@ class RewardService {
   /// Returns the reward with [id], or null if not found.
   Future<Reward?> getById(String id) => _rewardRepo.getById(id);
 
+  /// Returns rewards still in the shop (archived goals are excluded).
+  Future<List<Reward>> getShop() async {
+    final rewards = await _rewardRepo.getAll();
+    return rewards.where((r) => !r.isArchived).toList();
+  }
+
   /// Returns rewards whose cooldown has elapsed at the time of the call.
   Future<List<Reward>> getAvailable() async {
     final now = DateTime.now().toUtc();
     final rewards = await _rewardRepo.getAll();
-    return rewards.where((r) => !isOnCooldown(r, now: now)).toList();
+    return rewards.where((r) => !r.isArchived && !isOnCooldown(r, now: now)).toList();
   }
 
   /// Reports whether [reward] is still inside its cooldown window.
@@ -66,15 +72,19 @@ class RewardService {
       );
     }
 
-    final updatedReward = reward.cooldownSeconds != null
-        ? Reward(
-            id: reward.id,
-            title: reward.title,
-            cost: reward.cost,
-            cooldownSeconds: reward.cooldownSeconds,
-            nextAvailableAt: now.add(Duration(seconds: reward.cooldownSeconds!)),
-          )
-        : reward;
+    final updatedReward = Reward(
+      id: reward.id,
+      title: reward.title,
+      cost: reward.cost,
+      cooldownSeconds: reward.cooldownSeconds,
+      nextAvailableAt: reward.cooldownSeconds != null ? now.add(Duration(seconds: reward.cooldownSeconds!)) : reward.nextAvailableAt,
+      iconId: reward.iconId,
+      colorValue: reward.colorValue,
+      tintValue: reward.tintValue,
+      repeatable: reward.repeatable,
+      // A goal leaves the shop once claimed; a treat stays available.
+      isArchived: reward.repeatable ? reward.isArchived : true,
+    );
 
     final spend = LedgerEntry(
       id: _ids.generate(),

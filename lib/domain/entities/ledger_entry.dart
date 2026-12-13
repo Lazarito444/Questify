@@ -42,4 +42,28 @@ class LedgerEntry {
     this.taskId,
     this.rewardId,
   });
+
+  /// Serializes the entry for backups.
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'taskId': taskId,
+    'rewardId': rewardId,
+    'entryType': entryType.name,
+    'baseAmount': baseAmount,
+    'finalAmount': finalAmount,
+    'appliedMultiplier': appliedMultiplier,
+    'createdAt': createdAt.toUtc().toIso8601String(),
+  };
+
+  /// Restores an entry written by [toJson].
+  factory LedgerEntry.fromJson(Map<String, dynamic> json) => LedgerEntry(
+    id: json['id'] as String,
+    taskId: json['taskId'] as String?,
+    rewardId: json['rewardId'] as String?,
+    entryType: EntryType.values.firstWhere((e) => e.name == json['entryType'], orElse: () => EntryType.taskCompletion),
+    baseAmount: (json['baseAmount'] as num?)?.toInt() ?? 0,
+    finalAmount: (json['finalAmount'] as num?)?.toInt() ?? 0,
+    appliedMultiplier: (json['appliedMultiplier'] as num?)?.toDouble() ?? 1.0,
+    createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+  );
 }

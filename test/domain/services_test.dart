@@ -89,6 +89,9 @@ class _Ledger implements LedgerRepository {
 
   @override
   Future<List<LedgerEntry>> getByType(EntryType type, {int? limit, int? offset}) async => _page(items.where((e) => e.entryType == type).toList(), limit, offset);
+
+  @override
+  Future<void> clearAll() async => items.clear();
 }
 
 class _Settings implements UserSettingsRepository {

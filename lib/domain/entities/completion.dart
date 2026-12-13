@@ -22,4 +22,20 @@ class Completion {
     required this.logicalDate,
     required this.completedAt,
   });
+
+  /// Serializes the completion for backups.
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'taskId': taskId,
+    'logicalDate': logicalDate,
+    'completedAt': completedAt.toUtc().toIso8601String(),
+  };
+
+  /// Restores a completion written by [toJson].
+  factory Completion.fromJson(Map<String, dynamic> json) => Completion(
+    id: json['id'] as String,
+    taskId: json['taskId'] as String? ?? '',
+    logicalDate: json['logicalDate'] as String? ?? '',
+    completedAt: DateTime.tryParse(json['completedAt'] as String? ?? '') ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+  );
 }

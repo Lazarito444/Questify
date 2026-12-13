@@ -27,6 +27,15 @@ class ErrorCodes {
   /// A reward cost was not a positive amount.
   static const invalidRewardCost = 'invalidRewardCost';
 
+  /// An imported backup was not a readable Questify backup file.
+  static const invalidBackup = 'invalidBackup';
+
+  /// A quest was saved without a title (presentation editors validate this).
+  static const invalidTaskTitle = 'invalidTaskTitle';
+
+  /// A reward was saved without a title (presentation editors validate this).
+  static const invalidRewardTitle = 'invalidRewardTitle';
+
   /// Fallback for failures that have no specific code.
   static const unknown = 'unknown';
 }

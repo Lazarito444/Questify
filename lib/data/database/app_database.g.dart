@@ -91,6 +91,133 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     ),
     clientDefault: () => false,
   );
+  static const VerificationMeta _iconIdMeta = const VerificationMeta('iconId');
+  @override
+  late final GeneratedColumn<String> iconId = GeneratedColumn<String>(
+    'icon_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _colorValueMeta = const VerificationMeta(
+    'colorValue',
+  );
+  @override
+  late final GeneratedColumn<int> colorValue = GeneratedColumn<int>(
+    'color_value',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _tintValueMeta = const VerificationMeta(
+    'tintValue',
+  );
+  @override
+  late final GeneratedColumn<int> tintValue = GeneratedColumn<int>(
+    'tint_value',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _dueLogicalDateMeta = const VerificationMeta(
+    'dueLogicalDate',
+  );
+  @override
+  late final GeneratedColumn<String> dueLogicalDate = GeneratedColumn<String>(
+    'due_logical_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _scheduleFrequencyMeta = const VerificationMeta(
+    'scheduleFrequency',
+  );
+  @override
+  late final GeneratedColumn<int> scheduleFrequency = GeneratedColumn<int>(
+    'schedule_frequency',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _scheduleIntervalMeta = const VerificationMeta(
+    'scheduleInterval',
+  );
+  @override
+  late final GeneratedColumn<int> scheduleInterval = GeneratedColumn<int>(
+    'schedule_interval',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _scheduleWeekdaysMeta = const VerificationMeta(
+    'scheduleWeekdays',
+  );
+  @override
+  late final GeneratedColumn<String> scheduleWeekdays = GeneratedColumn<String>(
+    'schedule_weekdays',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _scheduleEndMeta = const VerificationMeta(
+    'scheduleEnd',
+  );
+  @override
+  late final GeneratedColumn<int> scheduleEnd = GeneratedColumn<int>(
+    'schedule_end',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _scheduleEndDateMeta = const VerificationMeta(
+    'scheduleEndDate',
+  );
+  @override
+  late final GeneratedColumn<String> scheduleEndDate = GeneratedColumn<String>(
+    'schedule_end_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _scheduleEndCountMeta = const VerificationMeta(
+    'scheduleEndCount',
+  );
+  @override
+  late final GeneratedColumn<int> scheduleEndCount = GeneratedColumn<int>(
+    'schedule_end_count',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduleAnchorDateMeta = const VerificationMeta('scheduleAnchorDate');
+  @override
+  late final GeneratedColumn<String> scheduleAnchorDate = GeneratedColumn<String>(
+    'schedule_anchor_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -101,6 +228,17 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     maxStreakReached,
     lastCompletedLogicalDate,
     isCompleted,
+    iconId,
+    colorValue,
+    tintValue,
+    dueLogicalDate,
+    scheduleFrequency,
+    scheduleInterval,
+    scheduleWeekdays,
+    scheduleEnd,
+    scheduleEndDate,
+    scheduleEndCount,
+    scheduleAnchorDate,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -173,6 +311,96 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
         ),
       );
     }
+    if (data.containsKey('icon_id')) {
+      context.handle(
+        _iconIdMeta,
+        iconId.isAcceptableOrUnknown(data['icon_id']!, _iconIdMeta),
+      );
+    }
+    if (data.containsKey('color_value')) {
+      context.handle(
+        _colorValueMeta,
+        colorValue.isAcceptableOrUnknown(data['color_value']!, _colorValueMeta),
+      );
+    }
+    if (data.containsKey('tint_value')) {
+      context.handle(
+        _tintValueMeta,
+        tintValue.isAcceptableOrUnknown(data['tint_value']!, _tintValueMeta),
+      );
+    }
+    if (data.containsKey('due_logical_date')) {
+      context.handle(
+        _dueLogicalDateMeta,
+        dueLogicalDate.isAcceptableOrUnknown(
+          data['due_logical_date']!,
+          _dueLogicalDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_frequency')) {
+      context.handle(
+        _scheduleFrequencyMeta,
+        scheduleFrequency.isAcceptableOrUnknown(
+          data['schedule_frequency']!,
+          _scheduleFrequencyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_interval')) {
+      context.handle(
+        _scheduleIntervalMeta,
+        scheduleInterval.isAcceptableOrUnknown(
+          data['schedule_interval']!,
+          _scheduleIntervalMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_weekdays')) {
+      context.handle(
+        _scheduleWeekdaysMeta,
+        scheduleWeekdays.isAcceptableOrUnknown(
+          data['schedule_weekdays']!,
+          _scheduleWeekdaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_end')) {
+      context.handle(
+        _scheduleEndMeta,
+        scheduleEnd.isAcceptableOrUnknown(
+          data['schedule_end']!,
+          _scheduleEndMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_end_date')) {
+      context.handle(
+        _scheduleEndDateMeta,
+        scheduleEndDate.isAcceptableOrUnknown(
+          data['schedule_end_date']!,
+          _scheduleEndDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_end_count')) {
+      context.handle(
+        _scheduleEndCountMeta,
+        scheduleEndCount.isAcceptableOrUnknown(
+          data['schedule_end_count']!,
+          _scheduleEndCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_anchor_date')) {
+      context.handle(
+        _scheduleAnchorDateMeta,
+        scheduleAnchorDate.isAcceptableOrUnknown(
+          data['schedule_anchor_date']!,
+          _scheduleAnchorDateMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -216,6 +444,50 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
         DriftSqlType.bool,
         data['${effectivePrefix}is_completed'],
       )!,
+      iconId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}icon_id'],
+      )!,
+      colorValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}color_value'],
+      )!,
+      tintValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tint_value'],
+      )!,
+      dueLogicalDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}due_logical_date'],
+      )!,
+      scheduleFrequency: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}schedule_frequency'],
+      )!,
+      scheduleInterval: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}schedule_interval'],
+      )!,
+      scheduleWeekdays: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_weekdays'],
+      )!,
+      scheduleEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}schedule_end'],
+      )!,
+      scheduleEndDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_end_date'],
+      )!,
+      scheduleEndCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}schedule_end_count'],
+      ),
+      scheduleAnchorDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_anchor_date'],
+      )!,
     );
   }
 
@@ -237,7 +509,7 @@ class Task extends DataClass implements Insertable<Task> {
   /// Whether this is a [TaskType.oneTime] or [TaskType.habit].
   final TaskType type;
 
-  /// Base coin reward (1–100) before any streak multiplier.
+  /// Base coin reward (1-100) before any streak multiplier.
   final int baseReward;
 
   /// Current streak of consecutive habit completions.
@@ -253,6 +525,39 @@ class Task extends DataClass implements Insertable<Task> {
 
   /// Whether this task has been completed (one-time tasks only).
   final bool isCompleted;
+
+  /// Icon library id for the tile ('' = presentation default).
+  final String iconId;
+
+  /// ARGB icon colour (0 = unset, presentation picks a default tone).
+  final int colorValue;
+
+  /// ARGB icon-tile tint (0 = unset).
+  final int tintValue;
+
+  /// Due logical date for one-time tasks ('' = no due date).
+  final String dueLogicalDate;
+
+  /// How often a habit repeats, as a [RepeatFrequency] ordinal.
+  final int scheduleFrequency;
+
+  /// Every Nth day/week/month/year of the schedule.
+  final int scheduleInterval;
+
+  /// Selected weekdays as CSV ('1,3,5'; Monday = 1), weekly schedules only.
+  final String scheduleWeekdays;
+
+  /// When the habit stops occurring, as a [ScheduleEnd] ordinal.
+  final int scheduleEnd;
+
+  /// Last due logical date when the schedule ends on a date ('' = none).
+  final String scheduleEndDate;
+
+  /// Occurrence budget when the schedule ends after N times (null = none).
+  final int? scheduleEndCount;
+
+  /// Logical date interval counting starts from ('' = unbounded).
+  final String scheduleAnchorDate;
   const Task({
     required this.id,
     required this.title,
@@ -262,6 +567,17 @@ class Task extends DataClass implements Insertable<Task> {
     required this.maxStreakReached,
     required this.lastCompletedLogicalDate,
     required this.isCompleted,
+    required this.iconId,
+    required this.colorValue,
+    required this.tintValue,
+    required this.dueLogicalDate,
+    required this.scheduleFrequency,
+    required this.scheduleInterval,
+    required this.scheduleWeekdays,
+    required this.scheduleEnd,
+    required this.scheduleEndDate,
+    this.scheduleEndCount,
+    required this.scheduleAnchorDate,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -278,6 +594,19 @@ class Task extends DataClass implements Insertable<Task> {
       lastCompletedLogicalDate,
     );
     map['is_completed'] = Variable<bool>(isCompleted);
+    map['icon_id'] = Variable<String>(iconId);
+    map['color_value'] = Variable<int>(colorValue);
+    map['tint_value'] = Variable<int>(tintValue);
+    map['due_logical_date'] = Variable<String>(dueLogicalDate);
+    map['schedule_frequency'] = Variable<int>(scheduleFrequency);
+    map['schedule_interval'] = Variable<int>(scheduleInterval);
+    map['schedule_weekdays'] = Variable<String>(scheduleWeekdays);
+    map['schedule_end'] = Variable<int>(scheduleEnd);
+    map['schedule_end_date'] = Variable<String>(scheduleEndDate);
+    if (!nullToAbsent || scheduleEndCount != null) {
+      map['schedule_end_count'] = Variable<int>(scheduleEndCount);
+    }
+    map['schedule_anchor_date'] = Variable<String>(scheduleAnchorDate);
     return map;
   }
 
@@ -291,6 +620,17 @@ class Task extends DataClass implements Insertable<Task> {
       maxStreakReached: Value(maxStreakReached),
       lastCompletedLogicalDate: Value(lastCompletedLogicalDate),
       isCompleted: Value(isCompleted),
+      iconId: Value(iconId),
+      colorValue: Value(colorValue),
+      tintValue: Value(tintValue),
+      dueLogicalDate: Value(dueLogicalDate),
+      scheduleFrequency: Value(scheduleFrequency),
+      scheduleInterval: Value(scheduleInterval),
+      scheduleWeekdays: Value(scheduleWeekdays),
+      scheduleEnd: Value(scheduleEnd),
+      scheduleEndDate: Value(scheduleEndDate),
+      scheduleEndCount: scheduleEndCount == null && nullToAbsent ? const Value.absent() : Value(scheduleEndCount),
+      scheduleAnchorDate: Value(scheduleAnchorDate),
     );
   }
 
@@ -312,6 +652,19 @@ class Task extends DataClass implements Insertable<Task> {
         json['lastCompletedLogicalDate'],
       ),
       isCompleted: serializer.fromJson<bool>(json['isCompleted']),
+      iconId: serializer.fromJson<String>(json['iconId']),
+      colorValue: serializer.fromJson<int>(json['colorValue']),
+      tintValue: serializer.fromJson<int>(json['tintValue']),
+      dueLogicalDate: serializer.fromJson<String>(json['dueLogicalDate']),
+      scheduleFrequency: serializer.fromJson<int>(json['scheduleFrequency']),
+      scheduleInterval: serializer.fromJson<int>(json['scheduleInterval']),
+      scheduleWeekdays: serializer.fromJson<String>(json['scheduleWeekdays']),
+      scheduleEnd: serializer.fromJson<int>(json['scheduleEnd']),
+      scheduleEndDate: serializer.fromJson<String>(json['scheduleEndDate']),
+      scheduleEndCount: serializer.fromJson<int?>(json['scheduleEndCount']),
+      scheduleAnchorDate: serializer.fromJson<String>(
+        json['scheduleAnchorDate'],
+      ),
     );
   }
   @override
@@ -328,6 +681,17 @@ class Task extends DataClass implements Insertable<Task> {
         lastCompletedLogicalDate,
       ),
       'isCompleted': serializer.toJson<bool>(isCompleted),
+      'iconId': serializer.toJson<String>(iconId),
+      'colorValue': serializer.toJson<int>(colorValue),
+      'tintValue': serializer.toJson<int>(tintValue),
+      'dueLogicalDate': serializer.toJson<String>(dueLogicalDate),
+      'scheduleFrequency': serializer.toJson<int>(scheduleFrequency),
+      'scheduleInterval': serializer.toJson<int>(scheduleInterval),
+      'scheduleWeekdays': serializer.toJson<String>(scheduleWeekdays),
+      'scheduleEnd': serializer.toJson<int>(scheduleEnd),
+      'scheduleEndDate': serializer.toJson<String>(scheduleEndDate),
+      'scheduleEndCount': serializer.toJson<int?>(scheduleEndCount),
+      'scheduleAnchorDate': serializer.toJson<String>(scheduleAnchorDate),
     };
   }
 
@@ -340,6 +704,17 @@ class Task extends DataClass implements Insertable<Task> {
     int? maxStreakReached,
     String? lastCompletedLogicalDate,
     bool? isCompleted,
+    String? iconId,
+    int? colorValue,
+    int? tintValue,
+    String? dueLogicalDate,
+    int? scheduleFrequency,
+    int? scheduleInterval,
+    String? scheduleWeekdays,
+    int? scheduleEnd,
+    String? scheduleEndDate,
+    Value<int?> scheduleEndCount = const Value.absent(),
+    String? scheduleAnchorDate,
   }) => Task(
     id: id ?? this.id,
     title: title ?? this.title,
@@ -349,6 +724,17 @@ class Task extends DataClass implements Insertable<Task> {
     maxStreakReached: maxStreakReached ?? this.maxStreakReached,
     lastCompletedLogicalDate: lastCompletedLogicalDate ?? this.lastCompletedLogicalDate,
     isCompleted: isCompleted ?? this.isCompleted,
+    iconId: iconId ?? this.iconId,
+    colorValue: colorValue ?? this.colorValue,
+    tintValue: tintValue ?? this.tintValue,
+    dueLogicalDate: dueLogicalDate ?? this.dueLogicalDate,
+    scheduleFrequency: scheduleFrequency ?? this.scheduleFrequency,
+    scheduleInterval: scheduleInterval ?? this.scheduleInterval,
+    scheduleWeekdays: scheduleWeekdays ?? this.scheduleWeekdays,
+    scheduleEnd: scheduleEnd ?? this.scheduleEnd,
+    scheduleEndDate: scheduleEndDate ?? this.scheduleEndDate,
+    scheduleEndCount: scheduleEndCount.present ? scheduleEndCount.value : this.scheduleEndCount,
+    scheduleAnchorDate: scheduleAnchorDate ?? this.scheduleAnchorDate,
   );
   Task copyWithCompanion(TasksCompanion data) {
     return Task(
@@ -360,6 +746,17 @@ class Task extends DataClass implements Insertable<Task> {
       maxStreakReached: data.maxStreakReached.present ? data.maxStreakReached.value : this.maxStreakReached,
       lastCompletedLogicalDate: data.lastCompletedLogicalDate.present ? data.lastCompletedLogicalDate.value : this.lastCompletedLogicalDate,
       isCompleted: data.isCompleted.present ? data.isCompleted.value : this.isCompleted,
+      iconId: data.iconId.present ? data.iconId.value : this.iconId,
+      colorValue: data.colorValue.present ? data.colorValue.value : this.colorValue,
+      tintValue: data.tintValue.present ? data.tintValue.value : this.tintValue,
+      dueLogicalDate: data.dueLogicalDate.present ? data.dueLogicalDate.value : this.dueLogicalDate,
+      scheduleFrequency: data.scheduleFrequency.present ? data.scheduleFrequency.value : this.scheduleFrequency,
+      scheduleInterval: data.scheduleInterval.present ? data.scheduleInterval.value : this.scheduleInterval,
+      scheduleWeekdays: data.scheduleWeekdays.present ? data.scheduleWeekdays.value : this.scheduleWeekdays,
+      scheduleEnd: data.scheduleEnd.present ? data.scheduleEnd.value : this.scheduleEnd,
+      scheduleEndDate: data.scheduleEndDate.present ? data.scheduleEndDate.value : this.scheduleEndDate,
+      scheduleEndCount: data.scheduleEndCount.present ? data.scheduleEndCount.value : this.scheduleEndCount,
+      scheduleAnchorDate: data.scheduleAnchorDate.present ? data.scheduleAnchorDate.value : this.scheduleAnchorDate,
     );
   }
 
@@ -373,7 +770,18 @@ class Task extends DataClass implements Insertable<Task> {
           ..write('consecutiveCompletions: $consecutiveCompletions, ')
           ..write('maxStreakReached: $maxStreakReached, ')
           ..write('lastCompletedLogicalDate: $lastCompletedLogicalDate, ')
-          ..write('isCompleted: $isCompleted')
+          ..write('isCompleted: $isCompleted, ')
+          ..write('iconId: $iconId, ')
+          ..write('colorValue: $colorValue, ')
+          ..write('tintValue: $tintValue, ')
+          ..write('dueLogicalDate: $dueLogicalDate, ')
+          ..write('scheduleFrequency: $scheduleFrequency, ')
+          ..write('scheduleInterval: $scheduleInterval, ')
+          ..write('scheduleWeekdays: $scheduleWeekdays, ')
+          ..write('scheduleEnd: $scheduleEnd, ')
+          ..write('scheduleEndDate: $scheduleEndDate, ')
+          ..write('scheduleEndCount: $scheduleEndCount, ')
+          ..write('scheduleAnchorDate: $scheduleAnchorDate')
           ..write(')'))
         .toString();
   }
@@ -388,6 +796,17 @@ class Task extends DataClass implements Insertable<Task> {
     maxStreakReached,
     lastCompletedLogicalDate,
     isCompleted,
+    iconId,
+    colorValue,
+    tintValue,
+    dueLogicalDate,
+    scheduleFrequency,
+    scheduleInterval,
+    scheduleWeekdays,
+    scheduleEnd,
+    scheduleEndDate,
+    scheduleEndCount,
+    scheduleAnchorDate,
   );
   @override
   bool operator ==(Object other) =>
@@ -400,7 +819,18 @@ class Task extends DataClass implements Insertable<Task> {
           other.consecutiveCompletions == this.consecutiveCompletions &&
           other.maxStreakReached == this.maxStreakReached &&
           other.lastCompletedLogicalDate == this.lastCompletedLogicalDate &&
-          other.isCompleted == this.isCompleted);
+          other.isCompleted == this.isCompleted &&
+          other.iconId == this.iconId &&
+          other.colorValue == this.colorValue &&
+          other.tintValue == this.tintValue &&
+          other.dueLogicalDate == this.dueLogicalDate &&
+          other.scheduleFrequency == this.scheduleFrequency &&
+          other.scheduleInterval == this.scheduleInterval &&
+          other.scheduleWeekdays == this.scheduleWeekdays &&
+          other.scheduleEnd == this.scheduleEnd &&
+          other.scheduleEndDate == this.scheduleEndDate &&
+          other.scheduleEndCount == this.scheduleEndCount &&
+          other.scheduleAnchorDate == this.scheduleAnchorDate);
 }
 
 class TasksCompanion extends UpdateCompanion<Task> {
@@ -412,6 +842,17 @@ class TasksCompanion extends UpdateCompanion<Task> {
   final Value<int> maxStreakReached;
   final Value<String> lastCompletedLogicalDate;
   final Value<bool> isCompleted;
+  final Value<String> iconId;
+  final Value<int> colorValue;
+  final Value<int> tintValue;
+  final Value<String> dueLogicalDate;
+  final Value<int> scheduleFrequency;
+  final Value<int> scheduleInterval;
+  final Value<String> scheduleWeekdays;
+  final Value<int> scheduleEnd;
+  final Value<String> scheduleEndDate;
+  final Value<int?> scheduleEndCount;
+  final Value<String> scheduleAnchorDate;
   final Value<int> rowid;
   const TasksCompanion({
     this.id = const Value.absent(),
@@ -422,6 +863,17 @@ class TasksCompanion extends UpdateCompanion<Task> {
     this.maxStreakReached = const Value.absent(),
     this.lastCompletedLogicalDate = const Value.absent(),
     this.isCompleted = const Value.absent(),
+    this.iconId = const Value.absent(),
+    this.colorValue = const Value.absent(),
+    this.tintValue = const Value.absent(),
+    this.dueLogicalDate = const Value.absent(),
+    this.scheduleFrequency = const Value.absent(),
+    this.scheduleInterval = const Value.absent(),
+    this.scheduleWeekdays = const Value.absent(),
+    this.scheduleEnd = const Value.absent(),
+    this.scheduleEndDate = const Value.absent(),
+    this.scheduleEndCount = const Value.absent(),
+    this.scheduleAnchorDate = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TasksCompanion.insert({
@@ -433,6 +885,17 @@ class TasksCompanion extends UpdateCompanion<Task> {
     required int maxStreakReached,
     this.lastCompletedLogicalDate = const Value.absent(),
     this.isCompleted = const Value.absent(),
+    this.iconId = const Value.absent(),
+    this.colorValue = const Value.absent(),
+    this.tintValue = const Value.absent(),
+    this.dueLogicalDate = const Value.absent(),
+    this.scheduleFrequency = const Value.absent(),
+    this.scheduleInterval = const Value.absent(),
+    this.scheduleWeekdays = const Value.absent(),
+    this.scheduleEnd = const Value.absent(),
+    this.scheduleEndDate = const Value.absent(),
+    this.scheduleEndCount = const Value.absent(),
+    this.scheduleAnchorDate = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : title = Value(title),
        type = Value(type),
@@ -448,6 +911,17 @@ class TasksCompanion extends UpdateCompanion<Task> {
     Expression<int>? maxStreakReached,
     Expression<String>? lastCompletedLogicalDate,
     Expression<bool>? isCompleted,
+    Expression<String>? iconId,
+    Expression<int>? colorValue,
+    Expression<int>? tintValue,
+    Expression<String>? dueLogicalDate,
+    Expression<int>? scheduleFrequency,
+    Expression<int>? scheduleInterval,
+    Expression<String>? scheduleWeekdays,
+    Expression<int>? scheduleEnd,
+    Expression<String>? scheduleEndDate,
+    Expression<int>? scheduleEndCount,
+    Expression<String>? scheduleAnchorDate,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -459,6 +933,17 @@ class TasksCompanion extends UpdateCompanion<Task> {
       if (maxStreakReached != null) 'max_streak_reached': maxStreakReached,
       if (lastCompletedLogicalDate != null) 'last_completed_logical_date': lastCompletedLogicalDate,
       if (isCompleted != null) 'is_completed': isCompleted,
+      if (iconId != null) 'icon_id': iconId,
+      if (colorValue != null) 'color_value': colorValue,
+      if (tintValue != null) 'tint_value': tintValue,
+      if (dueLogicalDate != null) 'due_logical_date': dueLogicalDate,
+      if (scheduleFrequency != null) 'schedule_frequency': scheduleFrequency,
+      if (scheduleInterval != null) 'schedule_interval': scheduleInterval,
+      if (scheduleWeekdays != null) 'schedule_weekdays': scheduleWeekdays,
+      if (scheduleEnd != null) 'schedule_end': scheduleEnd,
+      if (scheduleEndDate != null) 'schedule_end_date': scheduleEndDate,
+      if (scheduleEndCount != null) 'schedule_end_count': scheduleEndCount,
+      if (scheduleAnchorDate != null) 'schedule_anchor_date': scheduleAnchorDate,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -472,6 +957,17 @@ class TasksCompanion extends UpdateCompanion<Task> {
     Value<int>? maxStreakReached,
     Value<String>? lastCompletedLogicalDate,
     Value<bool>? isCompleted,
+    Value<String>? iconId,
+    Value<int>? colorValue,
+    Value<int>? tintValue,
+    Value<String>? dueLogicalDate,
+    Value<int>? scheduleFrequency,
+    Value<int>? scheduleInterval,
+    Value<String>? scheduleWeekdays,
+    Value<int>? scheduleEnd,
+    Value<String>? scheduleEndDate,
+    Value<int?>? scheduleEndCount,
+    Value<String>? scheduleAnchorDate,
     Value<int>? rowid,
   }) {
     return TasksCompanion(
@@ -483,6 +979,17 @@ class TasksCompanion extends UpdateCompanion<Task> {
       maxStreakReached: maxStreakReached ?? this.maxStreakReached,
       lastCompletedLogicalDate: lastCompletedLogicalDate ?? this.lastCompletedLogicalDate,
       isCompleted: isCompleted ?? this.isCompleted,
+      iconId: iconId ?? this.iconId,
+      colorValue: colorValue ?? this.colorValue,
+      tintValue: tintValue ?? this.tintValue,
+      dueLogicalDate: dueLogicalDate ?? this.dueLogicalDate,
+      scheduleFrequency: scheduleFrequency ?? this.scheduleFrequency,
+      scheduleInterval: scheduleInterval ?? this.scheduleInterval,
+      scheduleWeekdays: scheduleWeekdays ?? this.scheduleWeekdays,
+      scheduleEnd: scheduleEnd ?? this.scheduleEnd,
+      scheduleEndDate: scheduleEndDate ?? this.scheduleEndDate,
+      scheduleEndCount: scheduleEndCount ?? this.scheduleEndCount,
+      scheduleAnchorDate: scheduleAnchorDate ?? this.scheduleAnchorDate,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -518,6 +1025,39 @@ class TasksCompanion extends UpdateCompanion<Task> {
     if (isCompleted.present) {
       map['is_completed'] = Variable<bool>(isCompleted.value);
     }
+    if (iconId.present) {
+      map['icon_id'] = Variable<String>(iconId.value);
+    }
+    if (colorValue.present) {
+      map['color_value'] = Variable<int>(colorValue.value);
+    }
+    if (tintValue.present) {
+      map['tint_value'] = Variable<int>(tintValue.value);
+    }
+    if (dueLogicalDate.present) {
+      map['due_logical_date'] = Variable<String>(dueLogicalDate.value);
+    }
+    if (scheduleFrequency.present) {
+      map['schedule_frequency'] = Variable<int>(scheduleFrequency.value);
+    }
+    if (scheduleInterval.present) {
+      map['schedule_interval'] = Variable<int>(scheduleInterval.value);
+    }
+    if (scheduleWeekdays.present) {
+      map['schedule_weekdays'] = Variable<String>(scheduleWeekdays.value);
+    }
+    if (scheduleEnd.present) {
+      map['schedule_end'] = Variable<int>(scheduleEnd.value);
+    }
+    if (scheduleEndDate.present) {
+      map['schedule_end_date'] = Variable<String>(scheduleEndDate.value);
+    }
+    if (scheduleEndCount.present) {
+      map['schedule_end_count'] = Variable<int>(scheduleEndCount.value);
+    }
+    if (scheduleAnchorDate.present) {
+      map['schedule_anchor_date'] = Variable<String>(scheduleAnchorDate.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -535,6 +1075,17 @@ class TasksCompanion extends UpdateCompanion<Task> {
           ..write('maxStreakReached: $maxStreakReached, ')
           ..write('lastCompletedLogicalDate: $lastCompletedLogicalDate, ')
           ..write('isCompleted: $isCompleted, ')
+          ..write('iconId: $iconId, ')
+          ..write('colorValue: $colorValue, ')
+          ..write('tintValue: $tintValue, ')
+          ..write('dueLogicalDate: $dueLogicalDate, ')
+          ..write('scheduleFrequency: $scheduleFrequency, ')
+          ..write('scheduleInterval: $scheduleInterval, ')
+          ..write('scheduleWeekdays: $scheduleWeekdays, ')
+          ..write('scheduleEnd: $scheduleEnd, ')
+          ..write('scheduleEndDate: $scheduleEndDate, ')
+          ..write('scheduleEndCount: $scheduleEndCount, ')
+          ..write('scheduleAnchorDate: $scheduleAnchorDate, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -596,6 +1147,70 @@ class $RewardsTable extends Rewards with TableInfo<$RewardsTable, Reward> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _iconIdMeta = const VerificationMeta('iconId');
+  @override
+  late final GeneratedColumn<String> iconId = GeneratedColumn<String>(
+    'icon_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _colorValueMeta = const VerificationMeta(
+    'colorValue',
+  );
+  @override
+  late final GeneratedColumn<int> colorValue = GeneratedColumn<int>(
+    'color_value',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _tintValueMeta = const VerificationMeta(
+    'tintValue',
+  );
+  @override
+  late final GeneratedColumn<int> tintValue = GeneratedColumn<int>(
+    'tint_value',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _repeatableMeta = const VerificationMeta(
+    'repeatable',
+  );
+  @override
+  late final GeneratedColumn<bool> repeatable = GeneratedColumn<bool>(
+    'repeatable',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("repeatable" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _isArchivedMeta = const VerificationMeta(
+    'isArchived',
+  );
+  @override
+  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
+    'is_archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -603,6 +1218,11 @@ class $RewardsTable extends Rewards with TableInfo<$RewardsTable, Reward> {
     cost,
     cooldownSeconds,
     nextAvailableAt,
+    iconId,
+    colorValue,
+    tintValue,
+    repeatable,
+    isArchived,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -653,6 +1273,36 @@ class $RewardsTable extends Rewards with TableInfo<$RewardsTable, Reward> {
         ),
       );
     }
+    if (data.containsKey('icon_id')) {
+      context.handle(
+        _iconIdMeta,
+        iconId.isAcceptableOrUnknown(data['icon_id']!, _iconIdMeta),
+      );
+    }
+    if (data.containsKey('color_value')) {
+      context.handle(
+        _colorValueMeta,
+        colorValue.isAcceptableOrUnknown(data['color_value']!, _colorValueMeta),
+      );
+    }
+    if (data.containsKey('tint_value')) {
+      context.handle(
+        _tintValueMeta,
+        tintValue.isAcceptableOrUnknown(data['tint_value']!, _tintValueMeta),
+      );
+    }
+    if (data.containsKey('repeatable')) {
+      context.handle(
+        _repeatableMeta,
+        repeatable.isAcceptableOrUnknown(data['repeatable']!, _repeatableMeta),
+      );
+    }
+    if (data.containsKey('is_archived')) {
+      context.handle(
+        _isArchivedMeta,
+        isArchived.isAcceptableOrUnknown(data['is_archived']!, _isArchivedMeta),
+      );
+    }
     return context;
   }
 
@@ -682,6 +1332,26 @@ class $RewardsTable extends Rewards with TableInfo<$RewardsTable, Reward> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}next_available_at'],
       ),
+      iconId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}icon_id'],
+      )!,
+      colorValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}color_value'],
+      )!,
+      tintValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tint_value'],
+      )!,
+      repeatable: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}repeatable'],
+      )!,
+      isArchived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_archived'],
+      )!,
     );
   }
 
@@ -706,12 +1376,32 @@ class Reward extends DataClass implements Insertable<Reward> {
 
   /// The earliest time the reward can be purchased again.
   final DateTime? nextAvailableAt;
+
+  /// Icon library id for the tile ('' = presentation default).
+  final String iconId;
+
+  /// ARGB icon colour (0 = unset, presentation picks a default tone).
+  final int colorValue;
+
+  /// ARGB icon-tile tint (0 = unset).
+  final int tintValue;
+
+  /// Whether the reward can be claimed again (true) or only once (false).
+  final bool repeatable;
+
+  /// Whether a claimed one-time goal has left the shop.
+  final bool isArchived;
   const Reward({
     required this.id,
     required this.title,
     required this.cost,
     this.cooldownSeconds,
     this.nextAvailableAt,
+    required this.iconId,
+    required this.colorValue,
+    required this.tintValue,
+    required this.repeatable,
+    required this.isArchived,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -725,6 +1415,11 @@ class Reward extends DataClass implements Insertable<Reward> {
     if (!nullToAbsent || nextAvailableAt != null) {
       map['next_available_at'] = Variable<DateTime>(nextAvailableAt);
     }
+    map['icon_id'] = Variable<String>(iconId);
+    map['color_value'] = Variable<int>(colorValue);
+    map['tint_value'] = Variable<int>(tintValue);
+    map['repeatable'] = Variable<bool>(repeatable);
+    map['is_archived'] = Variable<bool>(isArchived);
     return map;
   }
 
@@ -735,6 +1430,11 @@ class Reward extends DataClass implements Insertable<Reward> {
       cost: Value(cost),
       cooldownSeconds: cooldownSeconds == null && nullToAbsent ? const Value.absent() : Value(cooldownSeconds),
       nextAvailableAt: nextAvailableAt == null && nullToAbsent ? const Value.absent() : Value(nextAvailableAt),
+      iconId: Value(iconId),
+      colorValue: Value(colorValue),
+      tintValue: Value(tintValue),
+      repeatable: Value(repeatable),
+      isArchived: Value(isArchived),
     );
   }
 
@@ -749,6 +1449,11 @@ class Reward extends DataClass implements Insertable<Reward> {
       cost: serializer.fromJson<int>(json['cost']),
       cooldownSeconds: serializer.fromJson<int?>(json['cooldownSeconds']),
       nextAvailableAt: serializer.fromJson<DateTime?>(json['nextAvailableAt']),
+      iconId: serializer.fromJson<String>(json['iconId']),
+      colorValue: serializer.fromJson<int>(json['colorValue']),
+      tintValue: serializer.fromJson<int>(json['tintValue']),
+      repeatable: serializer.fromJson<bool>(json['repeatable']),
+      isArchived: serializer.fromJson<bool>(json['isArchived']),
     );
   }
   @override
@@ -760,6 +1465,11 @@ class Reward extends DataClass implements Insertable<Reward> {
       'cost': serializer.toJson<int>(cost),
       'cooldownSeconds': serializer.toJson<int?>(cooldownSeconds),
       'nextAvailableAt': serializer.toJson<DateTime?>(nextAvailableAt),
+      'iconId': serializer.toJson<String>(iconId),
+      'colorValue': serializer.toJson<int>(colorValue),
+      'tintValue': serializer.toJson<int>(tintValue),
+      'repeatable': serializer.toJson<bool>(repeatable),
+      'isArchived': serializer.toJson<bool>(isArchived),
     };
   }
 
@@ -769,12 +1479,22 @@ class Reward extends DataClass implements Insertable<Reward> {
     int? cost,
     Value<int?> cooldownSeconds = const Value.absent(),
     Value<DateTime?> nextAvailableAt = const Value.absent(),
+    String? iconId,
+    int? colorValue,
+    int? tintValue,
+    bool? repeatable,
+    bool? isArchived,
   }) => Reward(
     id: id ?? this.id,
     title: title ?? this.title,
     cost: cost ?? this.cost,
     cooldownSeconds: cooldownSeconds.present ? cooldownSeconds.value : this.cooldownSeconds,
     nextAvailableAt: nextAvailableAt.present ? nextAvailableAt.value : this.nextAvailableAt,
+    iconId: iconId ?? this.iconId,
+    colorValue: colorValue ?? this.colorValue,
+    tintValue: tintValue ?? this.tintValue,
+    repeatable: repeatable ?? this.repeatable,
+    isArchived: isArchived ?? this.isArchived,
   );
   Reward copyWithCompanion(RewardsCompanion data) {
     return Reward(
@@ -783,6 +1503,11 @@ class Reward extends DataClass implements Insertable<Reward> {
       cost: data.cost.present ? data.cost.value : this.cost,
       cooldownSeconds: data.cooldownSeconds.present ? data.cooldownSeconds.value : this.cooldownSeconds,
       nextAvailableAt: data.nextAvailableAt.present ? data.nextAvailableAt.value : this.nextAvailableAt,
+      iconId: data.iconId.present ? data.iconId.value : this.iconId,
+      colorValue: data.colorValue.present ? data.colorValue.value : this.colorValue,
+      tintValue: data.tintValue.present ? data.tintValue.value : this.tintValue,
+      repeatable: data.repeatable.present ? data.repeatable.value : this.repeatable,
+      isArchived: data.isArchived.present ? data.isArchived.value : this.isArchived,
     );
   }
 
@@ -793,13 +1518,29 @@ class Reward extends DataClass implements Insertable<Reward> {
           ..write('title: $title, ')
           ..write('cost: $cost, ')
           ..write('cooldownSeconds: $cooldownSeconds, ')
-          ..write('nextAvailableAt: $nextAvailableAt')
+          ..write('nextAvailableAt: $nextAvailableAt, ')
+          ..write('iconId: $iconId, ')
+          ..write('colorValue: $colorValue, ')
+          ..write('tintValue: $tintValue, ')
+          ..write('repeatable: $repeatable, ')
+          ..write('isArchived: $isArchived')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, title, cost, cooldownSeconds, nextAvailableAt);
+  int get hashCode => Object.hash(
+    id,
+    title,
+    cost,
+    cooldownSeconds,
+    nextAvailableAt,
+    iconId,
+    colorValue,
+    tintValue,
+    repeatable,
+    isArchived,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -808,7 +1549,12 @@ class Reward extends DataClass implements Insertable<Reward> {
           other.title == this.title &&
           other.cost == this.cost &&
           other.cooldownSeconds == this.cooldownSeconds &&
-          other.nextAvailableAt == this.nextAvailableAt);
+          other.nextAvailableAt == this.nextAvailableAt &&
+          other.iconId == this.iconId &&
+          other.colorValue == this.colorValue &&
+          other.tintValue == this.tintValue &&
+          other.repeatable == this.repeatable &&
+          other.isArchived == this.isArchived);
 }
 
 class RewardsCompanion extends UpdateCompanion<Reward> {
@@ -817,6 +1563,11 @@ class RewardsCompanion extends UpdateCompanion<Reward> {
   final Value<int> cost;
   final Value<int?> cooldownSeconds;
   final Value<DateTime?> nextAvailableAt;
+  final Value<String> iconId;
+  final Value<int> colorValue;
+  final Value<int> tintValue;
+  final Value<bool> repeatable;
+  final Value<bool> isArchived;
   final Value<int> rowid;
   const RewardsCompanion({
     this.id = const Value.absent(),
@@ -824,6 +1575,11 @@ class RewardsCompanion extends UpdateCompanion<Reward> {
     this.cost = const Value.absent(),
     this.cooldownSeconds = const Value.absent(),
     this.nextAvailableAt = const Value.absent(),
+    this.iconId = const Value.absent(),
+    this.colorValue = const Value.absent(),
+    this.tintValue = const Value.absent(),
+    this.repeatable = const Value.absent(),
+    this.isArchived = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RewardsCompanion.insert({
@@ -832,6 +1588,11 @@ class RewardsCompanion extends UpdateCompanion<Reward> {
     required int cost,
     this.cooldownSeconds = const Value.absent(),
     this.nextAvailableAt = const Value.absent(),
+    this.iconId = const Value.absent(),
+    this.colorValue = const Value.absent(),
+    this.tintValue = const Value.absent(),
+    this.repeatable = const Value.absent(),
+    this.isArchived = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : title = Value(title),
        cost = Value(cost);
@@ -841,6 +1602,11 @@ class RewardsCompanion extends UpdateCompanion<Reward> {
     Expression<int>? cost,
     Expression<int>? cooldownSeconds,
     Expression<DateTime>? nextAvailableAt,
+    Expression<String>? iconId,
+    Expression<int>? colorValue,
+    Expression<int>? tintValue,
+    Expression<bool>? repeatable,
+    Expression<bool>? isArchived,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -849,6 +1615,11 @@ class RewardsCompanion extends UpdateCompanion<Reward> {
       if (cost != null) 'cost': cost,
       if (cooldownSeconds != null) 'cooldown_seconds': cooldownSeconds,
       if (nextAvailableAt != null) 'next_available_at': nextAvailableAt,
+      if (iconId != null) 'icon_id': iconId,
+      if (colorValue != null) 'color_value': colorValue,
+      if (tintValue != null) 'tint_value': tintValue,
+      if (repeatable != null) 'repeatable': repeatable,
+      if (isArchived != null) 'is_archived': isArchived,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -859,6 +1630,11 @@ class RewardsCompanion extends UpdateCompanion<Reward> {
     Value<int>? cost,
     Value<int?>? cooldownSeconds,
     Value<DateTime?>? nextAvailableAt,
+    Value<String>? iconId,
+    Value<int>? colorValue,
+    Value<int>? tintValue,
+    Value<bool>? repeatable,
+    Value<bool>? isArchived,
     Value<int>? rowid,
   }) {
     return RewardsCompanion(
@@ -867,6 +1643,11 @@ class RewardsCompanion extends UpdateCompanion<Reward> {
       cost: cost ?? this.cost,
       cooldownSeconds: cooldownSeconds ?? this.cooldownSeconds,
       nextAvailableAt: nextAvailableAt ?? this.nextAvailableAt,
+      iconId: iconId ?? this.iconId,
+      colorValue: colorValue ?? this.colorValue,
+      tintValue: tintValue ?? this.tintValue,
+      repeatable: repeatable ?? this.repeatable,
+      isArchived: isArchived ?? this.isArchived,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -889,6 +1670,21 @@ class RewardsCompanion extends UpdateCompanion<Reward> {
     if (nextAvailableAt.present) {
       map['next_available_at'] = Variable<DateTime>(nextAvailableAt.value);
     }
+    if (iconId.present) {
+      map['icon_id'] = Variable<String>(iconId.value);
+    }
+    if (colorValue.present) {
+      map['color_value'] = Variable<int>(colorValue.value);
+    }
+    if (tintValue.present) {
+      map['tint_value'] = Variable<int>(tintValue.value);
+    }
+    if (repeatable.present) {
+      map['repeatable'] = Variable<bool>(repeatable.value);
+    }
+    if (isArchived.present) {
+      map['is_archived'] = Variable<bool>(isArchived.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -903,6 +1699,11 @@ class RewardsCompanion extends UpdateCompanion<Reward> {
           ..write('cost: $cost, ')
           ..write('cooldownSeconds: $cooldownSeconds, ')
           ..write('nextAvailableAt: $nextAvailableAt, ')
+          ..write('iconId: $iconId, ')
+          ..write('colorValue: $colorValue, ')
+          ..write('tintValue: $tintValue, ')
+          ..write('repeatable: $repeatable, ')
+          ..write('isArchived: $isArchived, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1466,8 +2267,63 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _themeModeMeta = const VerificationMeta(
+    'themeMode',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, freezeCharges];
+  late final GeneratedColumn<String> themeMode = GeneratedColumn<String>(
+    'theme_mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('system'),
+  );
+  static const VerificationMeta _localeCodeMeta = const VerificationMeta(
+    'localeCode',
+  );
+  @override
+  late final GeneratedColumn<String> localeCode = GeneratedColumn<String>(
+    'locale_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('en'),
+  );
+  static const VerificationMeta _onboardingCompletedMeta = const VerificationMeta('onboardingCompleted');
+  @override
+  late final GeneratedColumn<bool> onboardingCompleted = GeneratedColumn<bool>(
+    'onboarding_completed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("onboarding_completed" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _lastExportedAtMeta = const VerificationMeta(
+    'lastExportedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastExportedAt = GeneratedColumn<DateTime>(
+    'last_exported_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    freezeCharges,
+    themeMode,
+    localeCode,
+    onboardingCompleted,
+    lastExportedAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1494,6 +2350,36 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
     } else if (isInserting) {
       context.missing(_freezeChargesMeta);
     }
+    if (data.containsKey('theme_mode')) {
+      context.handle(
+        _themeModeMeta,
+        themeMode.isAcceptableOrUnknown(data['theme_mode']!, _themeModeMeta),
+      );
+    }
+    if (data.containsKey('locale_code')) {
+      context.handle(
+        _localeCodeMeta,
+        localeCode.isAcceptableOrUnknown(data['locale_code']!, _localeCodeMeta),
+      );
+    }
+    if (data.containsKey('onboarding_completed')) {
+      context.handle(
+        _onboardingCompletedMeta,
+        onboardingCompleted.isAcceptableOrUnknown(
+          data['onboarding_completed']!,
+          _onboardingCompletedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_exported_at')) {
+      context.handle(
+        _lastExportedAtMeta,
+        lastExportedAt.isAcceptableOrUnknown(
+          data['last_exported_at']!,
+          _lastExportedAtMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1511,6 +2397,22 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
         DriftSqlType.int,
         data['${effectivePrefix}freeze_charges'],
       )!,
+      themeMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}theme_mode'],
+      )!,
+      localeCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locale_code'],
+      )!,
+      onboardingCompleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}onboarding_completed'],
+      )!,
+      lastExportedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_exported_at'],
+      ),
     );
   }
 
@@ -1526,17 +2428,49 @@ class User extends DataClass implements Insertable<User> {
 
   /// Number of streak freeze charges available to the user.
   final int freezeCharges;
-  const User({required this.id, required this.freezeCharges});
+
+  /// Theme preference: 'light', 'dark' or 'system'.
+  final String themeMode;
+
+  /// Locale language code (e.g. 'en', 'es').
+  final String localeCode;
+
+  /// Whether onboarding has been finished or skipped.
+  final bool onboardingCompleted;
+
+  /// UTC instant of the most recent backup export (null = never).
+  final DateTime? lastExportedAt;
+  const User({
+    required this.id,
+    required this.freezeCharges,
+    required this.themeMode,
+    required this.localeCode,
+    required this.onboardingCompleted,
+    this.lastExportedAt,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
     map['freeze_charges'] = Variable<int>(freezeCharges);
+    map['theme_mode'] = Variable<String>(themeMode);
+    map['locale_code'] = Variable<String>(localeCode);
+    map['onboarding_completed'] = Variable<bool>(onboardingCompleted);
+    if (!nullToAbsent || lastExportedAt != null) {
+      map['last_exported_at'] = Variable<DateTime>(lastExportedAt);
+    }
     return map;
   }
 
   UsersCompanion toCompanion(bool nullToAbsent) {
-    return UsersCompanion(id: Value(id), freezeCharges: Value(freezeCharges));
+    return UsersCompanion(
+      id: Value(id),
+      freezeCharges: Value(freezeCharges),
+      themeMode: Value(themeMode),
+      localeCode: Value(localeCode),
+      onboardingCompleted: Value(onboardingCompleted),
+      lastExportedAt: lastExportedAt == null && nullToAbsent ? const Value.absent() : Value(lastExportedAt),
+    );
   }
 
   factory User.fromJson(
@@ -1547,6 +2481,12 @@ class User extends DataClass implements Insertable<User> {
     return User(
       id: serializer.fromJson<String>(json['id']),
       freezeCharges: serializer.fromJson<int>(json['freezeCharges']),
+      themeMode: serializer.fromJson<String>(json['themeMode']),
+      localeCode: serializer.fromJson<String>(json['localeCode']),
+      onboardingCompleted: serializer.fromJson<bool>(
+        json['onboardingCompleted'],
+      ),
+      lastExportedAt: serializer.fromJson<DateTime?>(json['lastExportedAt']),
     );
   }
   @override
@@ -1555,17 +2495,36 @@ class User extends DataClass implements Insertable<User> {
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
       'freezeCharges': serializer.toJson<int>(freezeCharges),
+      'themeMode': serializer.toJson<String>(themeMode),
+      'localeCode': serializer.toJson<String>(localeCode),
+      'onboardingCompleted': serializer.toJson<bool>(onboardingCompleted),
+      'lastExportedAt': serializer.toJson<DateTime?>(lastExportedAt),
     };
   }
 
-  User copyWith({String? id, int? freezeCharges}) => User(
+  User copyWith({
+    String? id,
+    int? freezeCharges,
+    String? themeMode,
+    String? localeCode,
+    bool? onboardingCompleted,
+    Value<DateTime?> lastExportedAt = const Value.absent(),
+  }) => User(
     id: id ?? this.id,
     freezeCharges: freezeCharges ?? this.freezeCharges,
+    themeMode: themeMode ?? this.themeMode,
+    localeCode: localeCode ?? this.localeCode,
+    onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
+    lastExportedAt: lastExportedAt.present ? lastExportedAt.value : this.lastExportedAt,
   );
   User copyWithCompanion(UsersCompanion data) {
     return User(
       id: data.id.present ? data.id.value : this.id,
       freezeCharges: data.freezeCharges.present ? data.freezeCharges.value : this.freezeCharges,
+      themeMode: data.themeMode.present ? data.themeMode.value : this.themeMode,
+      localeCode: data.localeCode.present ? data.localeCode.value : this.localeCode,
+      onboardingCompleted: data.onboardingCompleted.present ? data.onboardingCompleted.value : this.onboardingCompleted,
+      lastExportedAt: data.lastExportedAt.present ? data.lastExportedAt.value : this.lastExportedAt,
     );
   }
 
@@ -1573,39 +2532,78 @@ class User extends DataClass implements Insertable<User> {
   String toString() {
     return (StringBuffer('User(')
           ..write('id: $id, ')
-          ..write('freezeCharges: $freezeCharges')
+          ..write('freezeCharges: $freezeCharges, ')
+          ..write('themeMode: $themeMode, ')
+          ..write('localeCode: $localeCode, ')
+          ..write('onboardingCompleted: $onboardingCompleted, ')
+          ..write('lastExportedAt: $lastExportedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, freezeCharges);
+  int get hashCode => Object.hash(
+    id,
+    freezeCharges,
+    themeMode,
+    localeCode,
+    onboardingCompleted,
+    lastExportedAt,
+  );
   @override
-  bool operator ==(Object other) => identical(this, other) || (other is User && other.id == this.id && other.freezeCharges == this.freezeCharges);
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is User &&
+          other.id == this.id &&
+          other.freezeCharges == this.freezeCharges &&
+          other.themeMode == this.themeMode &&
+          other.localeCode == this.localeCode &&
+          other.onboardingCompleted == this.onboardingCompleted &&
+          other.lastExportedAt == this.lastExportedAt);
 }
 
 class UsersCompanion extends UpdateCompanion<User> {
   final Value<String> id;
   final Value<int> freezeCharges;
+  final Value<String> themeMode;
+  final Value<String> localeCode;
+  final Value<bool> onboardingCompleted;
+  final Value<DateTime?> lastExportedAt;
   final Value<int> rowid;
   const UsersCompanion({
     this.id = const Value.absent(),
     this.freezeCharges = const Value.absent(),
+    this.themeMode = const Value.absent(),
+    this.localeCode = const Value.absent(),
+    this.onboardingCompleted = const Value.absent(),
+    this.lastExportedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   UsersCompanion.insert({
     this.id = const Value.absent(),
     required int freezeCharges,
+    this.themeMode = const Value.absent(),
+    this.localeCode = const Value.absent(),
+    this.onboardingCompleted = const Value.absent(),
+    this.lastExportedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : freezeCharges = Value(freezeCharges);
   static Insertable<User> custom({
     Expression<String>? id,
     Expression<int>? freezeCharges,
+    Expression<String>? themeMode,
+    Expression<String>? localeCode,
+    Expression<bool>? onboardingCompleted,
+    Expression<DateTime>? lastExportedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (freezeCharges != null) 'freeze_charges': freezeCharges,
+      if (themeMode != null) 'theme_mode': themeMode,
+      if (localeCode != null) 'locale_code': localeCode,
+      if (onboardingCompleted != null) 'onboarding_completed': onboardingCompleted,
+      if (lastExportedAt != null) 'last_exported_at': lastExportedAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1613,11 +2611,19 @@ class UsersCompanion extends UpdateCompanion<User> {
   UsersCompanion copyWith({
     Value<String>? id,
     Value<int>? freezeCharges,
+    Value<String>? themeMode,
+    Value<String>? localeCode,
+    Value<bool>? onboardingCompleted,
+    Value<DateTime?>? lastExportedAt,
     Value<int>? rowid,
   }) {
     return UsersCompanion(
       id: id ?? this.id,
       freezeCharges: freezeCharges ?? this.freezeCharges,
+      themeMode: themeMode ?? this.themeMode,
+      localeCode: localeCode ?? this.localeCode,
+      onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
+      lastExportedAt: lastExportedAt ?? this.lastExportedAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1631,6 +2637,18 @@ class UsersCompanion extends UpdateCompanion<User> {
     if (freezeCharges.present) {
       map['freeze_charges'] = Variable<int>(freezeCharges.value);
     }
+    if (themeMode.present) {
+      map['theme_mode'] = Variable<String>(themeMode.value);
+    }
+    if (localeCode.present) {
+      map['locale_code'] = Variable<String>(localeCode.value);
+    }
+    if (onboardingCompleted.present) {
+      map['onboarding_completed'] = Variable<bool>(onboardingCompleted.value);
+    }
+    if (lastExportedAt.present) {
+      map['last_exported_at'] = Variable<DateTime>(lastExportedAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1642,6 +2660,10 @@ class UsersCompanion extends UpdateCompanion<User> {
     return (StringBuffer('UsersCompanion(')
           ..write('id: $id, ')
           ..write('freezeCharges: $freezeCharges, ')
+          ..write('themeMode: $themeMode, ')
+          ..write('localeCode: $localeCode, ')
+          ..write('onboardingCompleted: $onboardingCompleted, ')
+          ..write('lastExportedAt: $lastExportedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1995,6 +3017,17 @@ typedef $$TasksTableCreateCompanionBuilder = TasksCompanion Function({
   required int maxStreakReached,
   Value<String> lastCompletedLogicalDate,
   Value<bool> isCompleted,
+  Value<String> iconId,
+  Value<int> colorValue,
+  Value<int> tintValue,
+  Value<String> dueLogicalDate,
+  Value<int> scheduleFrequency,
+  Value<int> scheduleInterval,
+  Value<String> scheduleWeekdays,
+  Value<int> scheduleEnd,
+  Value<String> scheduleEndDate,
+  Value<int?> scheduleEndCount,
+  Value<String> scheduleAnchorDate,
   Value<int> rowid,
 });
 typedef $$TasksTableUpdateCompanionBuilder = TasksCompanion Function({
@@ -2006,6 +3039,17 @@ typedef $$TasksTableUpdateCompanionBuilder = TasksCompanion Function({
   Value<int> maxStreakReached,
   Value<String> lastCompletedLogicalDate,
   Value<bool> isCompleted,
+  Value<String> iconId,
+  Value<int> colorValue,
+  Value<int> tintValue,
+  Value<String> dueLogicalDate,
+  Value<int> scheduleFrequency,
+  Value<int> scheduleInterval,
+  Value<String> scheduleWeekdays,
+  Value<int> scheduleEnd,
+  Value<String> scheduleEndDate,
+  Value<int?> scheduleEndCount,
+  Value<String> scheduleAnchorDate,
   Value<int> rowid,
 });
 
@@ -2094,6 +3138,61 @@ class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
 
   ColumnFilters<bool> get isCompleted => $composableBuilder(
     column: $table.isCompleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get iconId => $composableBuilder(
+    column: $table.iconId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get tintValue => $composableBuilder(
+    column: $table.tintValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dueLogicalDate => $composableBuilder(
+    column: $table.dueLogicalDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get scheduleFrequency => $composableBuilder(
+    column: $table.scheduleFrequency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get scheduleInterval => $composableBuilder(
+    column: $table.scheduleInterval,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleWeekdays => $composableBuilder(
+    column: $table.scheduleWeekdays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get scheduleEnd => $composableBuilder(
+    column: $table.scheduleEnd,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleEndDate => $composableBuilder(
+    column: $table.scheduleEndDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get scheduleEndCount => $composableBuilder(
+    column: $table.scheduleEndCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleAnchorDate => $composableBuilder(
+    column: $table.scheduleAnchorDate,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2193,6 +3292,61 @@ class $$TasksTableOrderingComposer extends Composer<_$AppDatabase, $TasksTable> 
     column: $table.isCompleted,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get iconId => $composableBuilder(
+    column: $table.iconId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get tintValue => $composableBuilder(
+    column: $table.tintValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dueLogicalDate => $composableBuilder(
+    column: $table.dueLogicalDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get scheduleFrequency => $composableBuilder(
+    column: $table.scheduleFrequency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get scheduleInterval => $composableBuilder(
+    column: $table.scheduleInterval,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleWeekdays => $composableBuilder(
+    column: $table.scheduleWeekdays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get scheduleEnd => $composableBuilder(
+    column: $table.scheduleEnd,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleEndDate => $composableBuilder(
+    column: $table.scheduleEndDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get scheduleEndCount => $composableBuilder(
+    column: $table.scheduleEndCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleAnchorDate => $composableBuilder(
+    column: $table.scheduleAnchorDate,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$TasksTableAnnotationComposer extends Composer<_$AppDatabase, $TasksTable> {
@@ -2231,6 +3385,55 @@ class $$TasksTableAnnotationComposer extends Composer<_$AppDatabase, $TasksTable
 
   GeneratedColumn<bool> get isCompleted => $composableBuilder(
     column: $table.isCompleted,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get iconId => $composableBuilder(column: $table.iconId, builder: (column) => column);
+
+  GeneratedColumn<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get tintValue => $composableBuilder(column: $table.tintValue, builder: (column) => column);
+
+  GeneratedColumn<String> get dueLogicalDate => $composableBuilder(
+    column: $table.dueLogicalDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get scheduleFrequency => $composableBuilder(
+    column: $table.scheduleFrequency,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get scheduleInterval => $composableBuilder(
+    column: $table.scheduleInterval,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get scheduleWeekdays => $composableBuilder(
+    column: $table.scheduleWeekdays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get scheduleEnd => $composableBuilder(
+    column: $table.scheduleEnd,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get scheduleEndDate => $composableBuilder(
+    column: $table.scheduleEndDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get scheduleEndCount => $composableBuilder(
+    column: $table.scheduleEndCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get scheduleAnchorDate => $composableBuilder(
+    column: $table.scheduleAnchorDate,
     builder: (column) => column,
   );
 
@@ -2316,6 +3519,17 @@ class $$TasksTableTableManager
                 Value<int> maxStreakReached = const Value.absent(),
                 Value<String> lastCompletedLogicalDate = const Value.absent(),
                 Value<bool> isCompleted = const Value.absent(),
+                Value<String> iconId = const Value.absent(),
+                Value<int> colorValue = const Value.absent(),
+                Value<int> tintValue = const Value.absent(),
+                Value<String> dueLogicalDate = const Value.absent(),
+                Value<int> scheduleFrequency = const Value.absent(),
+                Value<int> scheduleInterval = const Value.absent(),
+                Value<String> scheduleWeekdays = const Value.absent(),
+                Value<int> scheduleEnd = const Value.absent(),
+                Value<String> scheduleEndDate = const Value.absent(),
+                Value<int?> scheduleEndCount = const Value.absent(),
+                Value<String> scheduleAnchorDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TasksCompanion(
                 id: id,
@@ -2326,6 +3540,17 @@ class $$TasksTableTableManager
                 maxStreakReached: maxStreakReached,
                 lastCompletedLogicalDate: lastCompletedLogicalDate,
                 isCompleted: isCompleted,
+                iconId: iconId,
+                colorValue: colorValue,
+                tintValue: tintValue,
+                dueLogicalDate: dueLogicalDate,
+                scheduleFrequency: scheduleFrequency,
+                scheduleInterval: scheduleInterval,
+                scheduleWeekdays: scheduleWeekdays,
+                scheduleEnd: scheduleEnd,
+                scheduleEndDate: scheduleEndDate,
+                scheduleEndCount: scheduleEndCount,
+                scheduleAnchorDate: scheduleAnchorDate,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2338,6 +3563,17 @@ class $$TasksTableTableManager
                 required int maxStreakReached,
                 Value<String> lastCompletedLogicalDate = const Value.absent(),
                 Value<bool> isCompleted = const Value.absent(),
+                Value<String> iconId = const Value.absent(),
+                Value<int> colorValue = const Value.absent(),
+                Value<int> tintValue = const Value.absent(),
+                Value<String> dueLogicalDate = const Value.absent(),
+                Value<int> scheduleFrequency = const Value.absent(),
+                Value<int> scheduleInterval = const Value.absent(),
+                Value<String> scheduleWeekdays = const Value.absent(),
+                Value<int> scheduleEnd = const Value.absent(),
+                Value<String> scheduleEndDate = const Value.absent(),
+                Value<int?> scheduleEndCount = const Value.absent(),
+                Value<String> scheduleAnchorDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TasksCompanion.insert(
                 id: id,
@@ -2348,6 +3584,17 @@ class $$TasksTableTableManager
                 maxStreakReached: maxStreakReached,
                 lastCompletedLogicalDate: lastCompletedLogicalDate,
                 isCompleted: isCompleted,
+                iconId: iconId,
+                colorValue: colorValue,
+                tintValue: tintValue,
+                dueLogicalDate: dueLogicalDate,
+                scheduleFrequency: scheduleFrequency,
+                scheduleInterval: scheduleInterval,
+                scheduleWeekdays: scheduleWeekdays,
+                scheduleEnd: scheduleEnd,
+                scheduleEndDate: scheduleEndDate,
+                scheduleEndCount: scheduleEndCount,
+                scheduleAnchorDate: scheduleAnchorDate,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -2418,6 +3665,11 @@ typedef $$RewardsTableCreateCompanionBuilder = RewardsCompanion Function({
   required int cost,
   Value<int?> cooldownSeconds,
   Value<DateTime?> nextAvailableAt,
+  Value<String> iconId,
+  Value<int> colorValue,
+  Value<int> tintValue,
+  Value<bool> repeatable,
+  Value<bool> isArchived,
   Value<int> rowid,
 });
 typedef $$RewardsTableUpdateCompanionBuilder = RewardsCompanion Function({
@@ -2426,6 +3678,11 @@ typedef $$RewardsTableUpdateCompanionBuilder = RewardsCompanion Function({
   Value<int> cost,
   Value<int?> cooldownSeconds,
   Value<DateTime?> nextAvailableAt,
+  Value<String> iconId,
+  Value<int> colorValue,
+  Value<int> tintValue,
+  Value<bool> repeatable,
+  Value<bool> isArchived,
   Value<int> rowid,
 });
 
@@ -2482,6 +3739,31 @@ class $$RewardsTableFilterComposer extends Composer<_$AppDatabase, $RewardsTable
 
   ColumnFilters<DateTime> get nextAvailableAt => $composableBuilder(
     column: $table.nextAvailableAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get iconId => $composableBuilder(
+    column: $table.iconId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get tintValue => $composableBuilder(
+    column: $table.tintValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get repeatable => $composableBuilder(
+    column: $table.repeatable,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2542,6 +3824,31 @@ class $$RewardsTableOrderingComposer extends Composer<_$AppDatabase, $RewardsTab
     column: $table.nextAvailableAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get iconId => $composableBuilder(
+    column: $table.iconId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get tintValue => $composableBuilder(
+    column: $table.tintValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get repeatable => $composableBuilder(
+    column: $table.repeatable,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$RewardsTableAnnotationComposer extends Composer<_$AppDatabase, $RewardsTable> {
@@ -2565,6 +3872,25 @@ class $$RewardsTableAnnotationComposer extends Composer<_$AppDatabase, $RewardsT
 
   GeneratedColumn<DateTime> get nextAvailableAt => $composableBuilder(
     column: $table.nextAvailableAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get iconId => $composableBuilder(column: $table.iconId, builder: (column) => column);
+
+  GeneratedColumn<int> get colorValue => $composableBuilder(
+    column: $table.colorValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get tintValue => $composableBuilder(column: $table.tintValue, builder: (column) => column);
+
+  GeneratedColumn<bool> get repeatable => $composableBuilder(
+    column: $table.repeatable,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
     builder: (column) => column,
   );
 
@@ -2623,6 +3949,11 @@ class $$RewardsTableTableManager
                 Value<int> cost = const Value.absent(),
                 Value<int?> cooldownSeconds = const Value.absent(),
                 Value<DateTime?> nextAvailableAt = const Value.absent(),
+                Value<String> iconId = const Value.absent(),
+                Value<int> colorValue = const Value.absent(),
+                Value<int> tintValue = const Value.absent(),
+                Value<bool> repeatable = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RewardsCompanion(
                 id: id,
@@ -2630,6 +3961,11 @@ class $$RewardsTableTableManager
                 cost: cost,
                 cooldownSeconds: cooldownSeconds,
                 nextAvailableAt: nextAvailableAt,
+                iconId: iconId,
+                colorValue: colorValue,
+                tintValue: tintValue,
+                repeatable: repeatable,
+                isArchived: isArchived,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2639,6 +3975,11 @@ class $$RewardsTableTableManager
                 required int cost,
                 Value<int?> cooldownSeconds = const Value.absent(),
                 Value<DateTime?> nextAvailableAt = const Value.absent(),
+                Value<String> iconId = const Value.absent(),
+                Value<int> colorValue = const Value.absent(),
+                Value<int> tintValue = const Value.absent(),
+                Value<bool> repeatable = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RewardsCompanion.insert(
                 id: id,
@@ -2646,6 +3987,11 @@ class $$RewardsTableTableManager
                 cost: cost,
                 cooldownSeconds: cooldownSeconds,
                 nextAvailableAt: nextAvailableAt,
+                iconId: iconId,
+                colorValue: colorValue,
+                tintValue: tintValue,
+                repeatable: repeatable,
+                isArchived: isArchived,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -3120,11 +4466,19 @@ typedef $$LedgersTableProcessedTableManager =
 typedef $$UsersTableCreateCompanionBuilder = UsersCompanion Function({
   Value<String> id,
   required int freezeCharges,
+  Value<String> themeMode,
+  Value<String> localeCode,
+  Value<bool> onboardingCompleted,
+  Value<DateTime?> lastExportedAt,
   Value<int> rowid,
 });
 typedef $$UsersTableUpdateCompanionBuilder = UsersCompanion Function({
   Value<String> id,
   Value<int> freezeCharges,
+  Value<String> themeMode,
+  Value<String> localeCode,
+  Value<bool> onboardingCompleted,
+  Value<DateTime?> lastExportedAt,
   Value<int> rowid,
 });
 
@@ -3143,6 +4497,26 @@ class $$UsersTableFilterComposer extends Composer<_$AppDatabase, $UsersTable> {
 
   ColumnFilters<int> get freezeCharges => $composableBuilder(
     column: $table.freezeCharges,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get themeMode => $composableBuilder(
+    column: $table.themeMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get localeCode => $composableBuilder(
+    column: $table.localeCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get onboardingCompleted => $composableBuilder(
+    column: $table.onboardingCompleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastExportedAt => $composableBuilder(
+    column: $table.lastExportedAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3164,6 +4538,26 @@ class $$UsersTableOrderingComposer extends Composer<_$AppDatabase, $UsersTable> 
     column: $table.freezeCharges,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get themeMode => $composableBuilder(
+    column: $table.themeMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localeCode => $composableBuilder(
+    column: $table.localeCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get onboardingCompleted => $composableBuilder(
+    column: $table.onboardingCompleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastExportedAt => $composableBuilder(
+    column: $table.lastExportedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$UsersTableAnnotationComposer extends Composer<_$AppDatabase, $UsersTable> {
@@ -3178,6 +4572,23 @@ class $$UsersTableAnnotationComposer extends Composer<_$AppDatabase, $UsersTable
 
   GeneratedColumn<int> get freezeCharges => $composableBuilder(
     column: $table.freezeCharges,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get themeMode => $composableBuilder(column: $table.themeMode, builder: (column) => column);
+
+  GeneratedColumn<String> get localeCode => $composableBuilder(
+    column: $table.localeCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get onboardingCompleted => $composableBuilder(
+    column: $table.onboardingCompleted,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastExportedAt => $composableBuilder(
+    column: $table.lastExportedAt,
     builder: (column) => column,
   );
 }
@@ -3209,20 +4620,36 @@ class $$UsersTableTableManager
               ({
                 Value<String> id = const Value.absent(),
                 Value<int> freezeCharges = const Value.absent(),
+                Value<String> themeMode = const Value.absent(),
+                Value<String> localeCode = const Value.absent(),
+                Value<bool> onboardingCompleted = const Value.absent(),
+                Value<DateTime?> lastExportedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => UsersCompanion(
                 id: id,
                 freezeCharges: freezeCharges,
+                themeMode: themeMode,
+                localeCode: localeCode,
+                onboardingCompleted: onboardingCompleted,
+                lastExportedAt: lastExportedAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
                 required int freezeCharges,
+                Value<String> themeMode = const Value.absent(),
+                Value<String> localeCode = const Value.absent(),
+                Value<bool> onboardingCompleted = const Value.absent(),
+                Value<DateTime?> lastExportedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => UsersCompanion.insert(
                 id: id,
                 freezeCharges: freezeCharges,
+                themeMode: themeMode,
+                localeCode: localeCode,
+                onboardingCompleted: onboardingCompleted,
+                lastExportedAt: lastExportedAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

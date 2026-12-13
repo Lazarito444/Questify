@@ -36,6 +36,11 @@ class LedgerRepositoryImpl implements LedgerRepository {
   }
 
   @override
+  Future<void> clearAll() async {
+    await _db.delete(_db.ledgers).go();
+  }
+
+  @override
   Future<List<LedgerEntry>> getByType(EntryType type, {int? limit, int? offset}) async {
     final query = _db.select(_db.ledgers)
       ..where((l) => l.entryType.equals(type.index))

@@ -38,7 +38,7 @@ test/
 ### Economy (append-only ledger)
 - `Ledgers` table is **append-only**. Balance = `SUM(final_amount)` across all rows — never store a mutable balance.
 - Task base reward: `0 < amount <= 100`.
-- Streak multiplier: `min(1.5, 1.0 + (streak * (0.5 / 30)))`. Caps at 1.5x at 30 days.
+- Streak multiplier (tiered ladder, matches the UI screens): ×1.0, ×1.1 at 3, ×1.25 at 7, ×1.5 at 14 scheduled completions. Streaks count scheduled occurrences only (see `ScheduleService`); days off never break them.
 - Payout: `round(baseCoins * multiplier)`. Store `base_amount`, `applied_multiplier`, `final_amount` on every entry.
 
 ### Habits & dates
