@@ -40,3 +40,9 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    # Vendored copy of the questify_ui design kit (presentation/icons|logic|theme/questify_*|widgets/questify_*);
+    # upstream style (relative imports, terse docs) intentionally kept verbatim.
+    - lib/presentation/icons/**
+    - lib/presentation/logic/**
+    - lib/presentation/theme/questify_*.dart
+    - lib/presentation/widgets/questify_*.dart
