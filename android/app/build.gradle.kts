@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "dev.lazarito.questify"
-    compileSdk = flutter.compileSdkVersion
+    // 36+: file_picker's flutter_plugin_android_lifecycle dependency requires it.
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
