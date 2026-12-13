@@ -19,7 +19,7 @@ String errorMessage(AppError error, {Translations? translations}) {
       );
     case ErrorCodes.rewardOnCooldown:
       final availableAt = error.params['availableAt'];
-      final formatted = availableAt is DateTime ? DateFormat.yMMMd(locale).add_jm().format(availableAt.toLocal()) : '$availableAt';
+      final formatted = availableAt is DateTime ? DateFormat.yMMMd(locale).add_Hm().format(availableAt.toLocal()) : '$availableAt';
       return t.error.rewardOnCooldown(availableAt: formatted);
     case ErrorCodes.taskAlreadyCompleted:
       return t.error.taskAlreadyCompleted;
@@ -34,6 +34,12 @@ String errorMessage(AppError error, {Translations? translations}) {
       );
     case ErrorCodes.invalidRewardCost:
       return t.error.invalidRewardCost;
+    case ErrorCodes.invalidBackup:
+      return t.error.invalidBackup;
+    case ErrorCodes.invalidTaskTitle:
+      return t.newQuest.titleRequired;
+    case ErrorCodes.invalidRewardTitle:
+      return t.newReward.titleRequired;
     default:
       return t.error.unknown;
   }

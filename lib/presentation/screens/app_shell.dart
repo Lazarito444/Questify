@@ -1,78 +1,99 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:questify/presentation/i18n/translations.g.dart';
-import 'package:questify/presentation/providers/providers.dart';
-import 'package:questify/presentation/screens/calendar_screen.dart';
-import 'package:questify/presentation/screens/ledger_screen.dart';
-import 'package:questify/presentation/screens/quests_screen.dart';
+import 'package:questify/presentation/providers/app_settings_controller.dart';
+import 'package:questify/presentation/questify_ui.dart';
+import 'package:questify/presentation/screens/new_quest_screen.dart';
+import 'package:questify/presentation/screens/onboarding_screen.dart';
 import 'package:questify/presentation/screens/rewards_screen.dart';
-import 'package:questify/presentation/theme/app_tokens.dart';
-import 'package:questify/presentation/widgets/console_nav.dart';
+import 'package:questify/presentation/screens/today_screen.dart';
 
-/// Four-tab shell that keeps navigation state out of individual screens.
-class AppShell extends ConsumerWidget {
-  /// Creates the application shell.
+/// Root shell: onboarding until finished, then Today / Rewards with a
+/// raised center "+" that opens the New quest screen (PNG 06/08).
+class AppShell extends ConsumerStatefulWidget {
+  /// Creates the app shell.
   const AppShell({super.key});
 
-  static const List<Widget> _screens = [
-    QuestsScreen(),
-    RewardsScreen(),
-    CalendarScreen(),
-    LedgerScreen(),
-  ];
+  @override
+  ConsumerState<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends ConsumerState<AppShell> {
+  int _tab = 0;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final t = context.t;
-    final index = ref.watch(selectedTabProvider);
-    final items = [
-      ConsoleNavItem(
-        icon: Icons.route_outlined,
-        activeIcon: Icons.route,
-        label: t.nav.quests,
+  Widget build(BuildContext context) {
+    final settings = ref.watch(appSettingsControllerProvider);
+    return settings.when(
+      loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
+      error: (error, _) => Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('$error'),
+              const SizedBox(height: 16),
+              QuestifyButton(label: context.t.common.retry, expand: false, onPressed: () => ref.invalidate(appSettingsControllerProvider)),
+            ],
+          ),
+        ),
       ),
-      ConsoleNavItem(
-        icon: Icons.confirmation_number_outlined,
-        activeIcon: Icons.confirmation_number,
-        label: t.nav.rewards,
-      ),
-      ConsoleNavItem(
-        icon: Icons.calendar_month_outlined,
-        activeIcon: Icons.calendar_month,
-        label: t.nav.calendar,
-      ),
-      ConsoleNavItem(
-        icon: Icons.receipt_long_outlined,
-        activeIcon: Icons.receipt_long,
-        label: t.nav.ledger,
-      ),
-    ];
+      data: (data) => data.onboardingCompleted ? _buildMain(context) : const OnboardingScreen(),
+    );
+  }
 
+  Widget _buildMain(BuildContext context) {
+    final t = context.t;
+    final questify = context.questify;
     return Scaffold(
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final width = constraints.maxWidth > AppTokens.maxContentWidth ? AppTokens.maxContentWidth : constraints.maxWidth;
-            return Center(
-              child: SizedBox(
-                width: width,
-                height: constraints.maxHeight,
-                child: ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTokens.radiusLg)),
-                  child: ColoredBox(
-                    color: AppTokens.paper,
-                    child: IndexedStack(index: index, children: _screens),
+        child: IndexedStack(index: _tab, children: const [TodayScreen(), RewardsScreen()]),
+      ),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: questify.bg,
+          border: Border(top: BorderSide(color: questify.border, width: 2)),
+        ),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            NavigationBar(
+              selectedIndex: _tab,
+              onDestinationSelected: (i) => setState(() => _tab = i),
+              destinations: [
+                NavigationDestination(
+                  icon: QuestifyIcon(QuestifyIcons.home, color: questify.muted, fill: true, size: 26),
+                  selectedIcon: const QuestifyIcon(QuestifyIcons.home, color: QuestifyColors.violet, fill: true, size: 26),
+                  label: t.nav.today,
+                ),
+                NavigationDestination(
+                  icon: QuestifyIcon(QuestifyIconLibrary.byId('gift').path, color: questify.muted, size: 26),
+                  selectedIcon: QuestifyIcon(QuestifyIconLibrary.byId('gift').path, color: QuestifyColors.violet, size: 26),
+                  label: t.nav.rewards,
+                ),
+              ],
+            ),
+            Positioned(
+              top: -22,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: QuestifyBouncy(
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const NewQuestScreen())),
+                  color: QuestifyColors.violet,
+                  edgeColor: QuestifyColors.violetEdge,
+                  depth: 5,
+                  borderRadius: QuestifyRadius.brPill,
+                  semanticLabel: t.nav.addQuest,
+                  child: const SizedBox.square(
+                    dimension: 60,
+                    child: Center(child: QuestifyIcon(QuestifyIcons.plus, size: 28, color: QuestifyColors.white, strokeWidth: 3)),
                   ),
                 ),
               ),
-            );
-          },
+            ),
+          ],
         ),
-      ),
-      bottomNavigationBar: ConsoleNav(
-        index: index,
-        items: items,
-        onSelected: ref.read(selectedTabProvider.notifier).select,
       ),
     );
   }

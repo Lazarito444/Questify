@@ -41,14 +41,32 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
+	late final Translations$app$en app = Translations$app$en._(_root);
 	late final Translations$error$en error = Translations$error$en._(_root);
-	late final Translations$nav$en nav = Translations$nav$en._(_root);
 	late final Translations$common$en common = Translations$common$en._(_root);
-	late final Translations$header$en header = Translations$header$en._(_root);
-	late final Translations$quests$en quests = Translations$quests$en._(_root);
+	late final Translations$completion$en completion = Translations$completion$en._(_root);
+	late final Translations$nav$en nav = Translations$nav$en._(_root);
+	late final Translations$onboarding$en onboarding = Translations$onboarding$en._(_root);
+	late final Translations$today$en today = Translations$today$en._(_root);
+	late final Translations$habitDetail$en habitDetail = Translations$habitDetail$en._(_root);
 	late final Translations$rewards$en rewards = Translations$rewards$en._(_root);
-	late final Translations$calendar$en calendar = Translations$calendar$en._(_root);
-	late final Translations$ledger$en ledger = Translations$ledger$en._(_root);
+	late final Translations$newQuest$en newQuest = Translations$newQuest$en._(_root);
+	late final Translations$repeat$en repeat = Translations$repeat$en._(_root);
+	late final Translations$newReward$en newReward = Translations$newReward$en._(_root);
+	late final Translations$iconPicker$en iconPicker = Translations$iconPicker$en._(_root);
+	late final Translations$settings$en settings = Translations$settings$en._(_root);
+}
+
+// Path: app
+class Translations$app$en {
+	Translations$app$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Questify'
+	String get name => 'Questify';
 }
 
 // Path: error
@@ -80,29 +98,11 @@ class Translations$error$en {
 	/// en: 'Reward cost must be greater than zero.'
 	String get invalidRewardCost => 'Reward cost must be greater than zero.';
 
+	/// en: 'This file is not a readable Questify backup.'
+	String get invalidBackup => 'This file is not a readable Questify backup.';
+
 	/// en: 'Something went wrong.'
 	String get unknown => 'Something went wrong.';
-}
-
-// Path: nav
-class Translations$nav$en {
-	Translations$nav$en._(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Quests'
-	String get quests => 'Quests';
-
-	/// en: 'Rewards'
-	String get rewards => 'Rewards';
-
-	/// en: 'Calendar'
-	String get calendar => 'Calendar';
-
-	/// en: 'Ledger'
-	String get ledger => 'Ledger';
 }
 
 // Path: common
@@ -116,131 +116,317 @@ class Translations$common$en {
 	/// en: 'Cancel'
 	String get cancel => 'Cancel';
 
-	/// en: 'Save'
-	String get save => 'Save';
+	/// en: 'Close'
+	String get close => 'Close';
 
-	/// en: 'Delete'
-	String get delete => 'Delete';
+	/// en: 'Back'
+	String get back => 'Back';
+
+	/// en: 'Done'
+	String get done => 'Done';
 
 	/// en: 'Edit'
 	String get edit => 'Edit';
 
-	/// en: 'Close'
-	String get close => 'Close';
+	/// en: 'Delete'
+	String get delete => 'Delete';
+
+	/// en: 'Save'
+	String get save => 'Save';
 
 	/// en: 'Retry'
 	String get retry => 'Retry';
 
-	/// en: 'Load more'
-	String get loadMore => 'Load more';
+	/// en: '{count} coins'
+	String coins({required Object count}) => '${count} coins';
 
-	/// en: 'All'
-	String get all => 'All';
+	/// en: '+{count}'
+	String plusCoins({required Object count}) => '+${count}';
 
-	/// en: 'coins'
-	String get coins => 'coins';
+	/// en: 'one-time'
+	String get oneTimeSuffix => 'one-time';
 
-	/// en: 'None'
-	String get none => 'None';
+	/// en: 'Enter amount'
+	String get enterAmount => 'Enter amount';
+
+	/// en: 'Confirm'
+	String get confirm => 'Confirm';
 }
 
-// Path: header
-class Translations$header$en {
-	Translations$header$en._(this._root);
+// Path: completion
+class Translations$completion$en {
+	Translations$completion$en._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'COIN BALANCE'
-	String get balance => 'COIN BALANCE';
+	/// en: 'Complete quest?'
+	String get confirmTitle => 'Complete quest?';
 
-	/// en: 'FREEZES'
-	String get freezes => 'FREEZES';
+	/// en: 'Complete {title} for +{coins} coins?'
+	String confirmBody({required Object title, required Object coins}) => 'Complete ${title} for +${coins} coins?';
 
-	/// en: 'LAST 7 DAYS'
-	String get lastSevenDays => 'LAST 7 DAYS';
+	/// en: 'Complete'
+	String get confirmAction => 'Complete';
 }
 
-// Path: quests
-class Translations$quests$en {
-	Translations$quests$en._(this._root);
+// Path: nav
+class Translations$nav$en {
+	Translations$nav$en._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'FIELD LEDGER'
-	String get eyebrow => 'FIELD LEDGER';
+	/// en: 'Today'
+	String get today => 'Today';
 
-	/// en: 'Today's route'
-	String get title => 'Today\'s route';
-
-	/// en: 'Log a completion to earn coins.'
-	String get subtitle => 'Log a completion to earn coins.';
-
-	/// en: 'No quests on the route yet'
-	String get emptyTitle => 'No quests on the route yet';
-
-	/// en: 'Add your first quest to start the ledger.'
-	String get emptyBody => 'Add your first quest to start the ledger.';
+	/// en: 'Rewards'
+	String get rewards => 'Rewards';
 
 	/// en: 'Add quest'
-	String get add => 'Add quest';
+	String get addQuest => 'Add quest';
+}
 
-	/// en: 'New quest'
-	String get newQuest => 'New quest';
+// Path: onboarding
+class Translations$onboarding$en {
+	Translations$onboarding$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Skip'
+	String get skip => 'Skip';
+
+	/// en: 'Next'
+	String get next => 'Next';
+
+	/// en: 'Show me how'
+	String get showMeHow => 'Show me how';
+
+	/// en: 'Almost there'
+	String get almostThere => 'Almost there';
+
+	/// en: 'Start exploring'
+	String get startNone => 'Start exploring';
+
+	/// en: 'Start with 1 habit'
+	String get startOne => 'Start with 1 habit';
+
+	/// en: 'Start with {count} habits'
+	String startMany({required Object count}) => 'Start with ${count} habits';
+
+	/// en: 'Turn your day into a quest'
+	String get step1Title => 'Turn your day into a quest';
+
+	/// en: 'Tick off habits and tasks, earn coins, and spend them on treats you pick yourself.'
+	String get step1Body => 'Tick off habits and tasks, earn coins, and spend them on treats you pick yourself.';
+
+	/// en: 'Reward'
+	String get step1Reward => 'Reward';
+
+	/// en: '{count} days'
+	String step1Days({required Object count}) => '${count} days';
+
+	/// en: 'Streaks make every check-off worth more'
+	String get step2Title => 'Streaks make every check-off worth more';
+
+	/// en: 'Keep a habit going and its reward climbs: 3, 7 and 14 in a row unlock up to ×1.5. Days off never break it.'
+	String get step2Body => 'Keep a habit going and its reward climbs: 3, 7 and 14 in a row unlock up to ×1.5. Days off never break it.';
+
+	/// en: 'Start'
+	String get ladderStart => 'Start';
+
+	/// en: '3 in a row'
+	String get ladder3 => '3 in a row';
+
+	/// en: '7 in a row'
+	String get ladder7 => '7 in a row';
+
+	/// en: '14 in a row'
+	String get ladder14 => '14 in a row';
+
+	/// en: 'Habits repeat, tasks pay once'
+	String get step3Title => 'Habits repeat, tasks pay once';
+
+	/// en: 'Habits come back on your schedule. One-time tasks pay a flat reward. Both fill your coin purse.'
+	String get step3Body => 'Habits come back on your schedule. One-time tasks pay a flat reward. Both fill your coin purse.';
+
+	/// en: 'Habit · every day'
+	String get step3HabitEveryDay => 'Habit · every day';
+
+	/// en: 'Task · once'
+	String get step3TaskOnce => 'Task · once';
+
+	/// en: '+{count} today'
+	String step3EarnedToday({required Object count}) => '+${count} today';
+
+	/// en: 'Renew passport'
+	String get step3Passport => 'Renew passport';
+
+	/// en: 'Fancy coffee'
+	String get step4Coffee => 'Fancy coffee';
+
+	/// en: 'Weekend getaway'
+	String get step4Trip => 'Weekend getaway';
+
+	/// en: 'Spend coins on rewards you choose'
+	String get step4Title => 'Spend coins on rewards you choose';
+
+	/// en: 'Set your own treats and big goals, from a coffee to a weekend away, and claim them once you've earned them.'
+	String get step4Body => 'Set your own treats and big goals, from a coffee to a weekend away, and claim them once you\'ve earned them.';
+
+	/// en: 'Get'
+	String get step4Get => 'Get';
+
+	/// en: 'Pick your first habits'
+	String get step5Title => 'Pick your first habits';
+
+	/// en: 'Choose a few to start with. You can edit them or add your own any time.'
+	String get step5Body => 'Choose a few to start with. You can edit them or add your own any time.';
+
+	/// en: 'Morning run'
+	String get starterRun => 'Morning run';
+
+	/// en: 'Drink 2L water'
+	String get starterWater => 'Drink 2L water';
+
+	/// en: 'Read 20 pages'
+	String get starterRead => 'Read 20 pages';
+
+	/// en: 'Meditate 10 min'
+	String get starterMeditate => 'Meditate 10 min';
+
+	/// en: 'In bed by 11'
+	String get starterBed => 'In bed by 11';
+
+	/// en: 'Journal'
+	String get starterJournal => 'Journal';
+}
+
+// Path: today
+class Translations$today$en {
+	Translations$today$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Today'
+	String get title => 'Today';
+
+	/// en: 'Best streak: {count} days'
+	String bestStreak({required Object count}) => 'Best streak: ${count} days';
+
+	/// en: 'Habits'
+	String get habits => 'Habits';
+
+	/// en: 'Streaks pay up to ×1.5'
+	String get habitsTrailing => 'Streaks pay up to ×1.5';
+
+	/// en: 'One-time tasks'
+	String get oneTime => 'One-time tasks';
+
+	/// en: 'Flat reward'
+	String get oneTimeTrailing => 'Flat reward';
+
+	/// en: 'Nothing due today'
+	String get emptyTitle => 'Nothing due today';
+
+	/// en: 'Tap + to add a quest and it will show up here.'
+	String get emptyBody => 'Tap + to add a quest and it will show up here.';
+
+	/// en: 'Add a quest'
+	String get addFirst => 'Add a quest';
+
+	/// en: '{count} left to go'
+	String leftToGo({required Object count}) => '${count} left to go';
+
+	/// en: 'All done. Legend!'
+	String get allDone => 'All done. Legend!';
+
+	/// en: 'Let's get going'
+	String get getGoing => 'Let\'s get going';
+
+	/// en: '+{count} coins earned today'
+	String earnedToday({required Object count}) => '+${count} coins earned today';
+
+	/// en: 'Due {date}'
+	String due({required Object date}) => 'Due ${date}';
+
+	/// en: 'Done today'
+	String get doneToday => 'Done today';
+
+	/// en: 'No due date'
+	String get noDueDate => 'No due date';
+
+	/// en: 'Settings'
+	String get settings => 'Settings';
+}
+
+// Path: habitDetail
+class Translations$habitDetail$en {
+	Translations$habitDetail$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '{count}-day streak'
+	String streakDays({required Object count}) => '${count}-day streak';
+
+	/// en: 'Max bonus unlocked · ×1.5'
+	String get maxBonus => 'Max bonus unlocked · ×1.5';
+
+	/// en: 'Streak bonus · ×{multiplier}'
+	String bonusActive({required Object multiplier}) => 'Streak bonus · ×${multiplier}';
+
+	/// en: 'Streak multiplier'
+	String get multiplierTitle => 'Streak multiplier';
+
+	/// en: 'Day 0'
+	String get day0 => 'Day 0';
+
+	/// en: 'Day 3'
+	String get day3 => 'Day 3';
+
+	/// en: 'Day 7'
+	String get day7 => 'Day 7';
+
+	/// en: 'Day 14'
+	String get day14 => 'Day 14';
+
+	/// en: 'base'
+	String get base => 'base';
+
+	/// en: 'streak'
+	String get streakWord => 'streak';
+
+	/// en: 'coins per run'
+	String get coinsPerRun => 'coins per run';
+
+	/// en: 'coins per task'
+	String get coinsPerTask => 'coins per task';
+
+	/// en: 'Last 4 weeks'
+	String get last4Weeks => 'Last 4 weeks';
+
+	/// en: 'Best: {count} days'
+	String best({required Object count}) => 'Best: ${count} days';
+
+	/// en: 'Done today · +{count} coins'
+	String doneTodayCoins({required Object count}) => 'Done today · +${count} coins';
+
+	/// en: 'Complete · +{count} coins'
+	String completeCoins({required Object count}) => 'Complete · +${count} coins';
 
 	/// en: 'Edit quest'
 	String get editQuest => 'Edit quest';
 
-	/// en: 'Quest title'
-	String get titleLabel => 'Quest title';
-
-	/// en: 'Quest type'
-	String get typeLabel => 'Quest type';
-
-	/// en: 'Base reward'
-	String get rewardLabel => 'Base reward';
-
-	/// en: 'Between 1 and 100 coins'
-	String get rewardHint => 'Between 1 and 100 coins';
-
-	/// en: 'Daily habit'
-	String get habit => 'Daily habit';
-
-	/// en: 'One-time quest'
-	String get oneTime => 'One-time quest';
-
-	/// en: 'Give the quest a title.'
-	String get titleRequired => 'Give the quest a title.';
-
-	/// en: 'Delete this quest? Its history stays in the ledger.'
-	String get deleteConfirm => 'Delete this quest? Its history stays in the ledger.';
-
-	/// en: '{n} day streak'
-	String streak({required Object n}) => '${n} day streak';
-
-	/// en: 'Best {n}'
-	String best({required Object n}) => 'Best ${n}';
-
-	/// en: 'LOGGED'
-	String get logged => 'LOGGED';
-
-	/// en: 'Log completion'
-	String get complete => 'Log completion';
-
-	/// en: '+{n}'
-	String earn({required Object n}) => '+${n}';
-
-	/// en: 'All'
-	String get filterAll => 'All';
-
-	/// en: 'Habits'
-	String get filterHabits => 'Habits';
-
-	/// en: 'One-time'
-	String get filterOneTime => 'One-time';
+	/// en: 'Back'
+	String get back => 'Back';
 }
 
 // Path: rewards
@@ -251,149 +437,425 @@ class Translations$rewards$en {
 
 	// Translations
 
-	/// en: 'EXCHANGE'
-	String get eyebrow => 'EXCHANGE';
-
 	/// en: 'Rewards'
 	String get title => 'Rewards';
 
-	/// en: 'Spend coins on things you chose on purpose.'
-	String get subtitle => 'Spend coins on things you chose on purpose.';
+	/// en: 'You have'
+	String get youHave => 'You have';
 
-	/// en: 'Nothing to exchange yet'
-	String get emptyTitle => 'Nothing to exchange yet';
+	/// en: 'Treat yourself'
+	String get treatYourself => 'Treat yourself';
 
-	/// en: 'Add a reward worth working toward.'
-	String get emptyBody => 'Add a reward worth working toward.';
+	/// en: 'Rewards you set'
+	String get trailing => 'Rewards you set';
 
-	/// en: 'Add reward'
-	String get add => 'Add reward';
+	/// en: 'Add your own reward'
+	String get addOwn => 'Add your own reward';
+
+	/// en: 'No rewards yet'
+	String get emptyTitle => 'No rewards yet';
+
+	/// en: 'Add a treat worth earning coins for.'
+	String get emptyBody => 'Add a treat worth earning coins for.';
+
+	/// en: 'Get'
+	String get get => 'Get';
+}
+
+// Path: newQuest
+class Translations$newQuest$en {
+	Translations$newQuest$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'New quest'
+	String get title => 'New quest';
+
+	/// en: 'Edit quest'
+	String get editTitle => 'Edit quest';
+
+	/// en: 'Close'
+	String get close => 'Close';
+
+	/// en: 'Habit'
+	String get habit => 'Habit';
+
+	/// en: 'Repeats, builds a streak'
+	String get habitHint => 'Repeats, builds a streak';
+
+	/// en: 'One-time task'
+	String get oneTime => 'One-time task';
+
+	/// en: 'Do it once, get paid'
+	String get oneTimeHint => 'Do it once, get paid';
+
+	/// en: 'Name'
+	String get name => 'Name';
+
+	/// en: 'e.g. Morning run'
+	String get nameHint => 'e.g. Morning run';
+
+	/// en: 'Base reward'
+	String get baseReward => 'Base reward';
+
+	/// en: 'Decrease reward'
+	String get decreaseReward => 'Decrease reward';
+
+	/// en: 'Increase reward'
+	String get increaseReward => 'Increase reward';
+
+	/// en: 'Repeats'
+	String get repeats => 'Repeats';
+
+	/// en: 'Daily'
+	String get daily => 'Daily';
+
+	/// en: 'Weekdays'
+	String get weekdays => 'Weekdays';
+
+	/// en: 'Weekly'
+	String get weekly => 'Weekly';
+
+	/// en: 'Custom'
+	String get custom => 'Custom';
+
+	/// en: 'Mon–Fri. Weekends never break the streak.'
+	String get weekdaysHint => 'Mon–Fri. Weekends never break the streak.';
+
+	/// en: 'Streaks count scheduled days only.'
+	String get customHint => 'Streaks count scheduled days only.';
+
+	/// en: 'Due date'
+	String get dueDate => 'Due date';
+
+	/// en: 'Pick a due date'
+	String get pickDueDate => 'Pick a due date';
+
+	/// en: 'Streak bonus: what this habit pays'
+	String get streakBonusTitle => 'Streak bonus: what this habit pays';
+
+	/// en: 'Create habit'
+	String get createHabit => 'Create habit';
+
+	/// en: 'Create task'
+	String get createTask => 'Create task';
+
+	/// en: 'Save changes'
+	String get saveChanges => 'Save changes';
+
+	/// en: 'Give the quest a title.'
+	String get titleRequired => 'Give the quest a title.';
+
+	/// en: '14+'
+	String get ladder14Plus => '14+';
+
+	/// en: 'Delete quest'
+	String get deleteQuest => 'Delete quest';
+
+	/// en: 'Delete this quest? Its history stays in the ledger.'
+	String get deleteConfirm => 'Delete this quest? Its history stays in the ledger.';
+
+	/// en: 'Keep'
+	String get keep => 'Keep';
+}
+
+// Path: repeat
+class Translations$repeat$en {
+	Translations$repeat$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Repeat'
+	String get title => 'Repeat';
+
+	/// en: 'Done'
+	String get done => 'Done';
+
+	/// en: 'Back'
+	String get back => 'Back';
+
+	/// en: 'Frequency'
+	String get frequency => 'Frequency';
+
+	/// en: 'Daily'
+	String get daily => 'Daily';
+
+	/// en: 'Weekly'
+	String get weekly => 'Weekly';
+
+	/// en: 'Monthly'
+	String get monthly => 'Monthly';
+
+	/// en: 'Yearly'
+	String get yearly => 'Yearly';
+
+	/// en: 'Every'
+	String get every => 'Every';
+
+	/// en: 'day'
+	String get unitDayOne => 'day';
+
+	/// en: '{count} days'
+	String unitDayMany({required Object count}) => '${count} days';
+
+	/// en: 'week'
+	String get unitWeekOne => 'week';
+
+	/// en: '{count} weeks'
+	String unitWeekMany({required Object count}) => '${count} weeks';
+
+	/// en: 'month'
+	String get unitMonthOne => 'month';
+
+	/// en: '{count} months'
+	String unitMonthMany({required Object count}) => '${count} months';
+
+	/// en: 'year'
+	String get unitYearOne => 'year';
+
+	/// en: '{count} years'
+	String unitYearMany({required Object count}) => '${count} years';
+
+	/// en: 'On these days'
+	String get onTheseDays => 'On these days';
+
+	/// en: 'Ends'
+	String get ends => 'Ends';
+
+	/// en: 'Never'
+	String get never => 'Never';
+
+	/// en: 'On {date}'
+	String onDate({required Object date}) => 'On ${date}';
+
+	/// en: 'After {count} times'
+	String afterTimes({required Object count}) => 'After ${count} times';
+
+	/// en: 'Every {interval} {unit}'
+	String summaryEvery({required Object interval, required Object unit}) => 'Every ${interval} ${unit}';
+
+	/// en: 'on {days}'
+	String summaryOnDays({required Object days}) => 'on ${days}';
+
+	/// en: '{count} times'
+	String summaryTimes({required Object count}) => '${count} times';
+
+	/// en: 'until {date}'
+	String summaryUntil({required Object date}) => 'until ${date}';
+
+	/// en: 'Next:'
+	String get nextLabel => 'Next:';
+
+	/// en: 'Streaks count scheduled days only. Days off never break your streak.'
+	String get note => 'Streaks count scheduled days only. Days off never break your streak.';
+
+	/// en: 'Decrease interval'
+	String get decreaseInterval => 'Decrease interval';
+
+	/// en: 'Increase interval'
+	String get increaseInterval => 'Increase interval';
+
+	/// en: 'Decrease count'
+	String get decreaseCount => 'Decrease count';
+
+	/// en: 'Increase count'
+	String get increaseCount => 'Increase count';
+}
+
+// Path: newReward
+class Translations$newReward$en {
+	Translations$newReward$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
 
 	/// en: 'New reward'
-	String get newReward => 'New reward';
+	String get title => 'New reward';
 
-	/// en: 'Reward name'
-	String get titleLabel => 'Reward name';
+	/// en: 'Close'
+	String get close => 'Close';
 
-	/// en: 'Coin cost'
-	String get costLabel => 'Coin cost';
+	/// en: 'PREVIEW'
+	String get preview => 'PREVIEW';
 
-	/// en: 'More than zero'
-	String get costHint => 'More than zero';
+	/// en: 'Your reward'
+	String get previewName => 'Your reward';
 
-	/// en: 'Cooldown'
-	String get cooldownLabel => 'Cooldown';
+	/// en: '{price} coins · repeatable'
+	String previewMetaRepeatable({required Object price}) => '${price} coins · repeatable';
 
-	/// en: 'Optional, in hours'
-	String get cooldownHint => 'Optional, in hours';
+	/// en: '{price} coins · one-time'
+	String previewMetaOnce({required Object price}) => '${price} coins · one-time';
 
-	/// en: 'No cooldown'
-	String get noCooldown => 'No cooldown';
+	/// en: 'Name'
+	String get name => 'Name';
+
+	/// en: 'e.g. Fancy coffee'
+	String get nameHint => 'e.g. Fancy coffee';
+
+	/// en: 'Icon & color'
+	String get iconColor => 'Icon & color';
+
+	/// en: 'More'
+	String get more => 'More';
+
+	/// en: 'Price'
+	String get price => 'Price';
+
+	/// en: 'Lower price'
+	String get decreasePrice => 'Lower price';
+
+	/// en: 'Raise price'
+	String get increasePrice => 'Raise price';
+
+	/// en: 'Complete quests to earn coins, then price your treats.'
+	String get paceUnknown => 'Complete quests to earn coins, then price your treats.';
+
+	/// en: 'About 1 day of quests at your pace (~{perDay} coins/day)'
+	String paceOneDay({required Object perDay}) => 'About 1 day of quests at your pace (~${perDay} coins/day)';
+
+	/// en: 'About {days} days of quests at your pace (~{perDay} coins/day)'
+	String paceDays({required Object days, required Object perDay}) => 'About ${days} days of quests at your pace (~${perDay} coins/day)';
+
+	/// en: 'Type'
+	String get type => 'Type';
+
+	/// en: 'Treat'
+	String get treat => 'Treat';
+
+	/// en: 'Claim it again and again'
+	String get treatHint => 'Claim it again and again';
+
+	/// en: 'Goal'
+	String get goal => 'Goal';
+
+	/// en: 'One-time, then archived'
+	String get goalHint => 'One-time, then archived';
+
+	/// en: 'Add reward'
+	String get addReward => 'Add reward';
 
 	/// en: 'Give the reward a name.'
 	String get titleRequired => 'Give the reward a name.';
 
-	/// en: 'Delete this reward? Past purchases stay in the ledger.'
-	String get deleteConfirm => 'Delete this reward? Past purchases stay in the ledger.';
-
-	/// en: 'Redeem'
-	String get buy => 'Redeem';
-
-	/// en: '{n} coins'
-	String cost({required Object n}) => '${n} coins';
-
-	/// en: 'Ready {date}'
-	String readyAt({required Object date}) => 'Ready ${date}';
-
-	/// en: 'Need {n} more coins'
-	String needMore({required Object n}) => 'Need ${n} more coins';
+	/// en: 'Get'
+	String get get => 'Get';
 }
 
-// Path: calendar
-class Translations$calendar$en {
-	Translations$calendar$en._(this._root);
+// Path: iconPicker
+class Translations$iconPicker$en {
+	Translations$iconPicker$en._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'LOG'
-	String get eyebrow => 'LOG';
+	/// en: 'Choose an icon'
+	String get title => 'Choose an icon';
 
-	/// en: 'Completion calendar'
-	String get title => 'Completion calendar';
+	/// en: 'Search: cake, travel, sleep...'
+	String get searchHint => 'Search: cake, travel, sleep...';
 
-	/// en: 'Every stamped day is a day you showed up.'
-	String get subtitle => 'Every stamped day is a day you showed up.';
+	/// en: '{count} icons'
+	String iconsCount({required Object count}) => '${count} icons';
 
-	/// en: 'No completions recorded this day.'
-	String get emptyDay => 'No completions recorded this day.';
+	/// en: 'No icons match your search.'
+	String get noResults => 'No icons match your search.';
 
-	/// en: 'Completed'
-	String get legendActive => 'Completed';
-
-	/// en: 'Today'
-	String get legendToday => 'Today';
-
-	/// en: '{month} {year}'
-	String monthYear({required Object month, required Object year}) => '${month} ${year}';
-
-	/// en: '{n} completed'
-	String completions({required Object n}) => '${n} completed';
+	/// en: 'Close icon picker'
+	String get close => 'Close icon picker';
 }
 
-// Path: ledger
-class Translations$ledger$en {
-	Translations$ledger$en._(this._root);
+// Path: settings
+class Translations$settings$en {
+	Translations$settings$en._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'AUDIT'
-	String get eyebrow => 'AUDIT';
+	/// en: 'Settings'
+	String get title => 'Settings';
 
-	/// en: 'Coin ledger'
-	String get title => 'Coin ledger';
+	/// en: 'Back'
+	String get back => 'Back';
 
-	/// en: 'Every coin has a paper trail.'
-	String get subtitle => 'Every coin has a paper trail.';
+	/// en: 'Theme'
+	String get theme => 'Theme';
 
-	/// en: 'Earned'
-	String get earned => 'Earned';
+	/// en: 'Light'
+	String get light => 'Light';
 
-	/// en: 'Spent'
-	String get spent => 'Spent';
+	/// en: 'Dark'
+	String get dark => 'Dark';
 
-	/// en: 'Streak freeze'
-	String get freeze => 'Streak freeze';
+	/// en: 'System'
+	String get system => 'System';
 
-	/// en: 'All'
-	String get filterAll => 'All';
+	/// en: 'Language'
+	String get language => 'Language';
 
-	/// en: 'Earned'
-	String get filterEarned => 'Earned';
+	/// en: 'English'
+	String get english => 'English';
 
-	/// en: 'Spent'
-	String get filterSpent => 'Spent';
+	/// en: 'Español'
+	String get spanish => 'Español';
 
-	/// en: 'Freezes'
-	String get filterFreeze => 'Freezes';
+	/// en: 'Your data'
+	String get yourData => 'Your data';
 
-	/// en: 'No entries yet'
-	String get emptyTitle => 'No entries yet';
+	/// en: 'Export'
+	String get export => 'Export';
 
-	/// en: 'Complete a quest to make the first entry.'
-	String get emptyBody => 'Complete a quest to make the first entry.';
+	/// en: 'Last export {date}'
+	String lastExport({required Object date}) => 'Last export ${date}';
 
-	/// en: 'Balance'
-	String get balance => 'Balance';
+	/// en: 'No exports yet'
+	String get neverExported => 'No exports yet';
 
-	/// en: 'Load more entries'
-	String get loadMore => 'Load more entries';
+	/// en: 'One JSON file with your habits, tasks, rewards, coins and full completion history.'
+	String get exportBody => 'One JSON file with your habits, tasks, rewards, coins and full completion history.';
 
-	/// en: 'x{m}'
-	String multiplier({required Object m}) => 'x${m}';
+	/// en: 'Export JSON backup'
+	String get exportButton => 'Export JSON backup';
+
+	/// en: 'Import'
+	String get import => 'Import';
+
+	/// en: 'Questify backup (.json)'
+	String get importSubtitle => 'Questify backup (.json)';
+
+	/// en: 'Merge'
+	String get merge => 'Merge';
+
+	/// en: 'Replace all'
+	String get replaceAll => 'Replace all';
+
+	/// en: 'Adds new items, skips duplicates. Coins stay.'
+	String get mergeHint => 'Adds new items, skips duplicates. Coins stay.';
+
+	/// en: 'Deletes current data, then restores the backup.'
+	String get replaceHint => 'Deletes current data, then restores the backup.';
+
+	/// en: 'Choose file...'
+	String get chooseFile => 'Choose file...';
+
+	/// en: 'Backup exported.'
+	String get exportDone => 'Backup exported.';
+
+	/// en: 'Export failed. Please try again.'
+	String get exportFailed => 'Export failed. Please try again.';
+
+	/// en: 'Imported {count} records.'
+	String importDone({required Object count}) => 'Imported ${count} records.';
+
+	/// en: '{count} streak freezes left'
+	String freezeCharges({required Object count}) => '${count} streak freezes left';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -404,6 +866,7 @@ class Translations$ledger$en {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'app.name' => 'Questify',
 			'error.insufficientBalance' => ({required Object need, required Object have}) => 'Need ${need} coins, only have ${have}.',
 			'error.rewardOnCooldown' => ({required Object availableAt}) => 'On cooldown until ${availableAt}.',
 			'error.taskAlreadyCompleted' => 'This task has already been completed.',
@@ -411,90 +874,223 @@ extension on Translations {
 			'error.noFreezeCharges' => 'No streak freezes left.',
 			'error.invalidBaseReward' => ({required Object min, required Object max}) => 'Task reward must be between ${min} and ${max}.',
 			'error.invalidRewardCost' => 'Reward cost must be greater than zero.',
+			'error.invalidBackup' => 'This file is not a readable Questify backup.',
 			'error.unknown' => 'Something went wrong.',
-			'nav.quests' => 'Quests',
-			'nav.rewards' => 'Rewards',
-			'nav.calendar' => 'Calendar',
-			'nav.ledger' => 'Ledger',
 			'common.cancel' => 'Cancel',
-			'common.save' => 'Save',
-			'common.delete' => 'Delete',
-			'common.edit' => 'Edit',
 			'common.close' => 'Close',
+			'common.back' => 'Back',
+			'common.done' => 'Done',
+			'common.edit' => 'Edit',
+			'common.delete' => 'Delete',
+			'common.save' => 'Save',
 			'common.retry' => 'Retry',
-			'common.loadMore' => 'Load more',
-			'common.all' => 'All',
-			'common.coins' => 'coins',
-			'common.none' => 'None',
-			'header.balance' => 'COIN BALANCE',
-			'header.freezes' => 'FREEZES',
-			'header.lastSevenDays' => 'LAST 7 DAYS',
-			'quests.eyebrow' => 'FIELD LEDGER',
-			'quests.title' => 'Today\'s route',
-			'quests.subtitle' => 'Log a completion to earn coins.',
-			'quests.emptyTitle' => 'No quests on the route yet',
-			'quests.emptyBody' => 'Add your first quest to start the ledger.',
-			'quests.add' => 'Add quest',
-			'quests.newQuest' => 'New quest',
-			'quests.editQuest' => 'Edit quest',
-			'quests.titleLabel' => 'Quest title',
-			'quests.typeLabel' => 'Quest type',
-			'quests.rewardLabel' => 'Base reward',
-			'quests.rewardHint' => 'Between 1 and 100 coins',
-			'quests.habit' => 'Daily habit',
-			'quests.oneTime' => 'One-time quest',
-			'quests.titleRequired' => 'Give the quest a title.',
-			'quests.deleteConfirm' => 'Delete this quest? Its history stays in the ledger.',
-			'quests.streak' => ({required Object n}) => '${n} day streak',
-			'quests.best' => ({required Object n}) => 'Best ${n}',
-			'quests.logged' => 'LOGGED',
-			'quests.complete' => 'Log completion',
-			'quests.earn' => ({required Object n}) => '+${n}',
-			'quests.filterAll' => 'All',
-			'quests.filterHabits' => 'Habits',
-			'quests.filterOneTime' => 'One-time',
-			'rewards.eyebrow' => 'EXCHANGE',
+			'common.coins' => ({required Object count}) => '${count} coins',
+			'common.plusCoins' => ({required Object count}) => '+${count}',
+			'common.oneTimeSuffix' => 'one-time',
+			'common.enterAmount' => 'Enter amount',
+			'common.confirm' => 'Confirm',
+			'completion.confirmTitle' => 'Complete quest?',
+			'completion.confirmBody' => ({required Object title, required Object coins}) => 'Complete ${title} for +${coins} coins?',
+			'completion.confirmAction' => 'Complete',
+			'nav.today' => 'Today',
+			'nav.rewards' => 'Rewards',
+			'nav.addQuest' => 'Add quest',
+			'onboarding.skip' => 'Skip',
+			'onboarding.next' => 'Next',
+			'onboarding.showMeHow' => 'Show me how',
+			'onboarding.almostThere' => 'Almost there',
+			'onboarding.startNone' => 'Start exploring',
+			'onboarding.startOne' => 'Start with 1 habit',
+			'onboarding.startMany' => ({required Object count}) => 'Start with ${count} habits',
+			'onboarding.step1Title' => 'Turn your day into a quest',
+			'onboarding.step1Body' => 'Tick off habits and tasks, earn coins, and spend them on treats you pick yourself.',
+			'onboarding.step1Reward' => 'Reward',
+			'onboarding.step1Days' => ({required Object count}) => '${count} days',
+			'onboarding.step2Title' => 'Streaks make every check-off worth more',
+			'onboarding.step2Body' => 'Keep a habit going and its reward climbs: 3, 7 and 14 in a row unlock up to ×1.5. Days off never break it.',
+			'onboarding.ladderStart' => 'Start',
+			'onboarding.ladder3' => '3 in a row',
+			'onboarding.ladder7' => '7 in a row',
+			'onboarding.ladder14' => '14 in a row',
+			'onboarding.step3Title' => 'Habits repeat, tasks pay once',
+			'onboarding.step3Body' => 'Habits come back on your schedule. One-time tasks pay a flat reward. Both fill your coin purse.',
+			'onboarding.step3HabitEveryDay' => 'Habit · every day',
+			'onboarding.step3TaskOnce' => 'Task · once',
+			'onboarding.step3EarnedToday' => ({required Object count}) => '+${count} today',
+			'onboarding.step3Passport' => 'Renew passport',
+			'onboarding.step4Coffee' => 'Fancy coffee',
+			'onboarding.step4Trip' => 'Weekend getaway',
+			'onboarding.step4Title' => 'Spend coins on rewards you choose',
+			'onboarding.step4Body' => 'Set your own treats and big goals, from a coffee to a weekend away, and claim them once you\'ve earned them.',
+			'onboarding.step4Get' => 'Get',
+			'onboarding.step5Title' => 'Pick your first habits',
+			'onboarding.step5Body' => 'Choose a few to start with. You can edit them or add your own any time.',
+			'onboarding.starterRun' => 'Morning run',
+			'onboarding.starterWater' => 'Drink 2L water',
+			'onboarding.starterRead' => 'Read 20 pages',
+			'onboarding.starterMeditate' => 'Meditate 10 min',
+			'onboarding.starterBed' => 'In bed by 11',
+			'onboarding.starterJournal' => 'Journal',
+			'today.title' => 'Today',
+			'today.bestStreak' => ({required Object count}) => 'Best streak: ${count} days',
+			'today.habits' => 'Habits',
+			'today.habitsTrailing' => 'Streaks pay up to ×1.5',
+			'today.oneTime' => 'One-time tasks',
+			'today.oneTimeTrailing' => 'Flat reward',
+			'today.emptyTitle' => 'Nothing due today',
+			'today.emptyBody' => 'Tap + to add a quest and it will show up here.',
+			'today.addFirst' => 'Add a quest',
+			'today.leftToGo' => ({required Object count}) => '${count} left to go',
+			'today.allDone' => 'All done. Legend!',
+			'today.getGoing' => 'Let\'s get going',
+			'today.earnedToday' => ({required Object count}) => '+${count} coins earned today',
+			'today.due' => ({required Object date}) => 'Due ${date}',
+			'today.doneToday' => 'Done today',
+			'today.noDueDate' => 'No due date',
+			'today.settings' => 'Settings',
+			'habitDetail.streakDays' => ({required Object count}) => '${count}-day streak',
+			'habitDetail.maxBonus' => 'Max bonus unlocked · ×1.5',
+			'habitDetail.bonusActive' => ({required Object multiplier}) => 'Streak bonus · ×${multiplier}',
+			'habitDetail.multiplierTitle' => 'Streak multiplier',
+			'habitDetail.day0' => 'Day 0',
+			'habitDetail.day3' => 'Day 3',
+			'habitDetail.day7' => 'Day 7',
+			'habitDetail.day14' => 'Day 14',
+			'habitDetail.base' => 'base',
+			'habitDetail.streakWord' => 'streak',
+			'habitDetail.coinsPerRun' => 'coins per run',
+			'habitDetail.coinsPerTask' => 'coins per task',
+			'habitDetail.last4Weeks' => 'Last 4 weeks',
+			'habitDetail.best' => ({required Object count}) => 'Best: ${count} days',
+			'habitDetail.doneTodayCoins' => ({required Object count}) => 'Done today · +${count} coins',
+			'habitDetail.completeCoins' => ({required Object count}) => 'Complete · +${count} coins',
+			'habitDetail.editQuest' => 'Edit quest',
+			'habitDetail.back' => 'Back',
 			'rewards.title' => 'Rewards',
-			'rewards.subtitle' => 'Spend coins on things you chose on purpose.',
-			'rewards.emptyTitle' => 'Nothing to exchange yet',
-			'rewards.emptyBody' => 'Add a reward worth working toward.',
-			'rewards.add' => 'Add reward',
-			'rewards.newReward' => 'New reward',
-			'rewards.titleLabel' => 'Reward name',
-			'rewards.costLabel' => 'Coin cost',
-			'rewards.costHint' => 'More than zero',
-			'rewards.cooldownLabel' => 'Cooldown',
-			'rewards.cooldownHint' => 'Optional, in hours',
-			'rewards.noCooldown' => 'No cooldown',
-			'rewards.titleRequired' => 'Give the reward a name.',
-			'rewards.deleteConfirm' => 'Delete this reward? Past purchases stay in the ledger.',
-			'rewards.buy' => 'Redeem',
-			'rewards.cost' => ({required Object n}) => '${n} coins',
-			'rewards.readyAt' => ({required Object date}) => 'Ready ${date}',
-			'rewards.needMore' => ({required Object n}) => 'Need ${n} more coins',
-			'calendar.eyebrow' => 'LOG',
-			'calendar.title' => 'Completion calendar',
-			'calendar.subtitle' => 'Every stamped day is a day you showed up.',
-			'calendar.emptyDay' => 'No completions recorded this day.',
-			'calendar.legendActive' => 'Completed',
-			'calendar.legendToday' => 'Today',
-			'calendar.monthYear' => ({required Object month, required Object year}) => '${month} ${year}',
-			'calendar.completions' => ({required Object n}) => '${n} completed',
-			'ledger.eyebrow' => 'AUDIT',
-			'ledger.title' => 'Coin ledger',
-			'ledger.subtitle' => 'Every coin has a paper trail.',
-			'ledger.earned' => 'Earned',
-			'ledger.spent' => 'Spent',
-			'ledger.freeze' => 'Streak freeze',
-			'ledger.filterAll' => 'All',
-			'ledger.filterEarned' => 'Earned',
-			'ledger.filterSpent' => 'Spent',
-			'ledger.filterFreeze' => 'Freezes',
-			'ledger.emptyTitle' => 'No entries yet',
-			'ledger.emptyBody' => 'Complete a quest to make the first entry.',
-			'ledger.balance' => 'Balance',
-			'ledger.loadMore' => 'Load more entries',
-			'ledger.multiplier' => ({required Object m}) => 'x${m}',
+			'rewards.youHave' => 'You have',
+			'rewards.treatYourself' => 'Treat yourself',
+			'rewards.trailing' => 'Rewards you set',
+			'rewards.addOwn' => 'Add your own reward',
+			'rewards.emptyTitle' => 'No rewards yet',
+			'rewards.emptyBody' => 'Add a treat worth earning coins for.',
+			'rewards.get' => 'Get',
+			'newQuest.title' => 'New quest',
+			'newQuest.editTitle' => 'Edit quest',
+			'newQuest.close' => 'Close',
+			'newQuest.habit' => 'Habit',
+			'newQuest.habitHint' => 'Repeats, builds a streak',
+			'newQuest.oneTime' => 'One-time task',
+			'newQuest.oneTimeHint' => 'Do it once, get paid',
+			'newQuest.name' => 'Name',
+			'newQuest.nameHint' => 'e.g. Morning run',
+			'newQuest.baseReward' => 'Base reward',
+			'newQuest.decreaseReward' => 'Decrease reward',
+			'newQuest.increaseReward' => 'Increase reward',
+			'newQuest.repeats' => 'Repeats',
+			'newQuest.daily' => 'Daily',
+			'newQuest.weekdays' => 'Weekdays',
+			'newQuest.weekly' => 'Weekly',
+			'newQuest.custom' => 'Custom',
+			'newQuest.weekdaysHint' => 'Mon–Fri. Weekends never break the streak.',
+			'newQuest.customHint' => 'Streaks count scheduled days only.',
+			'newQuest.dueDate' => 'Due date',
+			'newQuest.pickDueDate' => 'Pick a due date',
+			'newQuest.streakBonusTitle' => 'Streak bonus: what this habit pays',
+			'newQuest.createHabit' => 'Create habit',
+			'newQuest.createTask' => 'Create task',
+			'newQuest.saveChanges' => 'Save changes',
+			'newQuest.titleRequired' => 'Give the quest a title.',
+			'newQuest.ladder14Plus' => '14+',
+			'newQuest.deleteQuest' => 'Delete quest',
+			'newQuest.deleteConfirm' => 'Delete this quest? Its history stays in the ledger.',
+			'newQuest.keep' => 'Keep',
+			'repeat.title' => 'Repeat',
+			'repeat.done' => 'Done',
+			'repeat.back' => 'Back',
+			'repeat.frequency' => 'Frequency',
+			'repeat.daily' => 'Daily',
+			'repeat.weekly' => 'Weekly',
+			'repeat.monthly' => 'Monthly',
+			'repeat.yearly' => 'Yearly',
+			'repeat.every' => 'Every',
+			'repeat.unitDayOne' => 'day',
+			'repeat.unitDayMany' => ({required Object count}) => '${count} days',
+			'repeat.unitWeekOne' => 'week',
+			'repeat.unitWeekMany' => ({required Object count}) => '${count} weeks',
+			'repeat.unitMonthOne' => 'month',
+			'repeat.unitMonthMany' => ({required Object count}) => '${count} months',
+			'repeat.unitYearOne' => 'year',
+			'repeat.unitYearMany' => ({required Object count}) => '${count} years',
+			'repeat.onTheseDays' => 'On these days',
+			'repeat.ends' => 'Ends',
+			'repeat.never' => 'Never',
+			'repeat.onDate' => ({required Object date}) => 'On ${date}',
+			'repeat.afterTimes' => ({required Object count}) => 'After ${count} times',
+			'repeat.summaryEvery' => ({required Object interval, required Object unit}) => 'Every ${interval} ${unit}',
+			'repeat.summaryOnDays' => ({required Object days}) => 'on ${days}',
+			'repeat.summaryTimes' => ({required Object count}) => '${count} times',
+			'repeat.summaryUntil' => ({required Object date}) => 'until ${date}',
+			'repeat.nextLabel' => 'Next:',
+			'repeat.note' => 'Streaks count scheduled days only. Days off never break your streak.',
+			'repeat.decreaseInterval' => 'Decrease interval',
+			'repeat.increaseInterval' => 'Increase interval',
+			'repeat.decreaseCount' => 'Decrease count',
+			'repeat.increaseCount' => 'Increase count',
+			'newReward.title' => 'New reward',
+			'newReward.close' => 'Close',
+			'newReward.preview' => 'PREVIEW',
+			'newReward.previewName' => 'Your reward',
+			'newReward.previewMetaRepeatable' => ({required Object price}) => '${price} coins · repeatable',
+			'newReward.previewMetaOnce' => ({required Object price}) => '${price} coins · one-time',
+			'newReward.name' => 'Name',
+			'newReward.nameHint' => 'e.g. Fancy coffee',
+			'newReward.iconColor' => 'Icon & color',
+			'newReward.more' => 'More',
+			'newReward.price' => 'Price',
+			'newReward.decreasePrice' => 'Lower price',
+			'newReward.increasePrice' => 'Raise price',
+			'newReward.paceUnknown' => 'Complete quests to earn coins, then price your treats.',
+			'newReward.paceOneDay' => ({required Object perDay}) => 'About 1 day of quests at your pace (~${perDay} coins/day)',
+			'newReward.paceDays' => ({required Object days, required Object perDay}) => 'About ${days} days of quests at your pace (~${perDay} coins/day)',
+			'newReward.type' => 'Type',
+			'newReward.treat' => 'Treat',
+			'newReward.treatHint' => 'Claim it again and again',
+			'newReward.goal' => 'Goal',
+			'newReward.goalHint' => 'One-time, then archived',
+			'newReward.addReward' => 'Add reward',
+			'newReward.titleRequired' => 'Give the reward a name.',
+			'newReward.get' => 'Get',
+			'iconPicker.title' => 'Choose an icon',
+			'iconPicker.searchHint' => 'Search: cake, travel, sleep...',
+			'iconPicker.iconsCount' => ({required Object count}) => '${count} icons',
+			'iconPicker.noResults' => 'No icons match your search.',
+			'iconPicker.close' => 'Close icon picker',
+			'settings.title' => 'Settings',
+			'settings.back' => 'Back',
+			'settings.theme' => 'Theme',
+			'settings.light' => 'Light',
+			'settings.dark' => 'Dark',
+			'settings.system' => 'System',
+			'settings.language' => 'Language',
+			'settings.english' => 'English',
+			'settings.spanish' => 'Español',
+			'settings.yourData' => 'Your data',
+			'settings.export' => 'Export',
+			'settings.lastExport' => ({required Object date}) => 'Last export ${date}',
+			'settings.neverExported' => 'No exports yet',
+			'settings.exportBody' => 'One JSON file with your habits, tasks, rewards, coins and full completion history.',
+			'settings.exportButton' => 'Export JSON backup',
+			'settings.import' => 'Import',
+			'settings.importSubtitle' => 'Questify backup (.json)',
+			'settings.merge' => 'Merge',
+			'settings.replaceAll' => 'Replace all',
+			'settings.mergeHint' => 'Adds new items, skips duplicates. Coins stay.',
+			'settings.replaceHint' => 'Deletes current data, then restores the backup.',
+			'settings.chooseFile' => 'Choose file...',
+			'settings.exportDone' => 'Backup exported.',
+			'settings.exportFailed' => 'Export failed. Please try again.',
+			'settings.importDone' => ({required Object count}) => 'Imported ${count} records.',
+			'settings.freezeCharges' => ({required Object count}) => '${count} streak freezes left',
 			_ => null,
 		};
 	}
