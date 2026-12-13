@@ -86,5 +86,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Test habit'), findsNothing);
     expect(find.text('Nothing due today'), findsOneWidget);
+
+    // Language opens a sheet; picking Español switches the UI.
+    await tester.tap(find.byWidgetPredicate((w) => w is QuestifyCircleButton && w.semanticLabel == 'Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(find.text('Language'), findsWidgets);
+    await tester.tap(find.text('Español'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ajustes'), findsOneWidget);
   });
 }

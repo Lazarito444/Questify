@@ -53,28 +53,20 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: 20),
             Text(t.settings.language, style: QuestifyText.section.copyWith(color: questify.text)),
             const SizedBox(height: 10),
-            QuestifyCard(
-              child: Row(
-                children: [
-                  const QuestifyIcon(QuestifyIcons.globe, size: 22, color: QuestifyColors.violetText, strokeWidth: 2.2),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                        value: data.localeCode,
-                        isExpanded: true,
-                        style: QuestifyText.label.copyWith(color: questify.text),
-                        items: [
-                          DropdownMenuItem(value: 'en', child: Text(t.settings.english)),
-                          DropdownMenuItem(value: 'es', child: Text(t.settings.spanish)),
-                        ],
-                        onChanged: (code) {
-                          if (code != null) settingsController.setLocaleCode(code);
-                        },
-                      ),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _showLanguageSheet(context, data.localeCode),
+              child: QuestifyCard(
+                child: Row(
+                  children: [
+                    const QuestifyIcon(QuestifyIcons.globe, size: 22, color: QuestifyColors.violetText, strokeWidth: 2.2),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(_languageLabel(t, data.localeCode), style: QuestifyText.label.copyWith(color: questify.text)),
                     ),
-                  ),
-                ],
+                    QuestifyIcon(QuestifyIcons.chevronDown, size: 20, color: questify.muted, strokeWidth: 2.6),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 8),
@@ -191,4 +183,81 @@ class SettingsScreen extends ConsumerWidget {
     'dark' => ThemeMode.dark,
     _ => ThemeMode.system,
   };
+}
+
+/// Display name for a stored locale code.
+String _languageLabel(Translations t, String localeCode) => localeCode == 'es' ? t.settings.spanish : t.settings.english;
+
+/// Opens the language picker sheet; selection goes through the settings controller.
+Future<void> _showLanguageSheet(BuildContext context, String currentCode) {
+  return showModalBottomSheet<void>(
+    context: context,
+    useSafeArea: true,
+    builder: (_) => _LanguageSheet(currentCode: currentCode),
+  );
+}
+
+/// Language options sheet, mirroring the icon picker sheet on New reward.
+class _LanguageSheet extends ConsumerWidget {
+  const _LanguageSheet({required this.currentCode});
+
+  final String currentCode;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t;
+    final questify = context.questify;
+    final controller = ref.read(appSettingsControllerProvider.notifier);
+
+    Widget option(String code, String label) {
+      final selected = code == currentCode;
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: QuestifyBouncy(
+          onPressed: () async {
+            await controller.setLocaleCode(code);
+            if (context.mounted) Navigator.of(context).pop();
+          },
+          selected: selected,
+          color: selected ? questify.selected : questify.card,
+          edgeColor: selected ? QuestifyColors.violet : questify.border,
+          borderColor: selected ? QuestifyColors.violet : questify.border,
+          borderWidth: selected ? 3 : 2,
+          borderRadius: QuestifyRadius.brMd,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              const QuestifyIcon(QuestifyIcons.globe, size: 22, color: QuestifyColors.violetText, strokeWidth: 2.2),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(label, style: QuestifyText.label.copyWith(color: questify.text)),
+              ),
+              if (selected) const QuestifyIcon(QuestifyIcons.check, size: 22, color: QuestifyColors.greenText, strokeWidth: 3),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 4, 20, 20 + MediaQuery.viewPaddingOf(context).bottom),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(t.settings.language, style: QuestifyText.sheetTitle.copyWith(color: questify.text)),
+              ),
+              QuestifyCircleButton(icon: QuestifyIcons.close, semanticLabel: t.common.close, onPressed: () => Navigator.of(context).pop()),
+            ],
+          ),
+          const SizedBox(height: 16),
+          option('en', t.settings.english),
+          option('es', t.settings.spanish),
+        ],
+      ),
+    );
+  }
 }
