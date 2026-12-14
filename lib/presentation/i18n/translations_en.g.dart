@@ -44,6 +44,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$app$en app = Translations$app$en._(_root);
 	late final Translations$error$en error = Translations$error$en._(_root);
 	late final Translations$common$en common = Translations$common$en._(_root);
+	late final Translations$notification$en notification = Translations$notification$en._(_root);
 	late final Translations$completion$en completion = Translations$completion$en._(_root);
 	late final Translations$nav$en nav = Translations$nav$en._(_root);
 	late final Translations$onboarding$en onboarding = Translations$onboarding$en._(_root);
@@ -101,6 +102,9 @@ class Translations$error$en {
 	/// en: 'This file is not a readable Questify backup.'
 	String get invalidBackup => 'This file is not a readable Questify backup.';
 
+	/// en: 'Notifications are off. Enable them in system settings to get reminders.'
+	String get notificationsDenied => 'Notifications are off. Enable them in system settings to get reminders.';
+
 	/// en: 'Something went wrong.'
 	String get unknown => 'Something went wrong.';
 }
@@ -151,6 +155,21 @@ class Translations$common$en {
 
 	/// en: 'Confirm'
 	String get confirm => 'Confirm';
+}
+
+// Path: notification
+class Translations$notification$en {
+	Translations$notification$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Questify reminder'
+	String get title => 'Questify reminder';
+
+	/// en: 'Tick off today's quests to keep your streaks alive.'
+	String get body => 'Tick off today\'s quests to keep your streaks alive.';
 }
 
 // Path: completion
@@ -856,6 +875,18 @@ class Translations$settings$en {
 
 	/// en: '{count} streak freezes left'
 	String freezeCharges({required Object count}) => '${count} streak freezes left';
+
+	/// en: 'Daily reminder'
+	String get reminder => 'Daily reminder';
+
+	/// en: 'A daily nudge at {time} to tick off today's quests.'
+	String reminderBody({required Object time}) => 'A daily nudge at ${time} to tick off today\'s quests.';
+
+	/// en: 'Time'
+	String get reminderTime => 'Time';
+
+	/// en: 'Notification settings'
+	String get openNotificationSettings => 'Notification settings';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -875,6 +906,7 @@ extension on Translations {
 			'error.invalidBaseReward' => ({required Object min, required Object max}) => 'Task reward must be between ${min} and ${max}.',
 			'error.invalidRewardCost' => 'Reward cost must be greater than zero.',
 			'error.invalidBackup' => 'This file is not a readable Questify backup.',
+			'error.notificationsDenied' => 'Notifications are off. Enable them in system settings to get reminders.',
 			'error.unknown' => 'Something went wrong.',
 			'common.cancel' => 'Cancel',
 			'common.close' => 'Close',
@@ -889,6 +921,8 @@ extension on Translations {
 			'common.oneTimeSuffix' => 'one-time',
 			'common.enterAmount' => 'Enter amount',
 			'common.confirm' => 'Confirm',
+			'notification.title' => 'Questify reminder',
+			'notification.body' => 'Tick off today\'s quests to keep your streaks alive.',
 			'completion.confirmTitle' => 'Complete quest?',
 			'completion.confirmBody' => ({required Object title, required Object coins}) => 'Complete ${title} for +${coins} coins?',
 			'completion.confirmAction' => 'Complete',
@@ -1091,6 +1125,10 @@ extension on Translations {
 			'settings.exportFailed' => 'Export failed. Please try again.',
 			'settings.importDone' => ({required Object count}) => 'Imported ${count} records.',
 			'settings.freezeCharges' => ({required Object count}) => '${count} streak freezes left',
+			'settings.reminder' => 'Daily reminder',
+			'settings.reminderBody' => ({required Object time}) => 'A daily nudge at ${time} to tick off today\'s quests.',
+			'settings.reminderTime' => 'Time',
+			'settings.openNotificationSettings' => 'Notification settings',
 			_ => null,
 		};
 	}

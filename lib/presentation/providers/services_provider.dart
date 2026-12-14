@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:questify/data/notifications/local_notification_scheduler.dart';
 import 'package:questify/data/ports/uuid_id_generator.dart';
 import 'package:questify/data/repositories/completion_repository_impl.dart';
 import 'package:questify/data/repositories/ledger_repository_impl.dart';
@@ -6,6 +7,7 @@ import 'package:questify/data/repositories/reward_repository_impl.dart';
 import 'package:questify/data/repositories/task_repository_impl.dart';
 import 'package:questify/data/repositories/user_settings_repository_impl.dart';
 import 'package:questify/domain/ports/id_generator.dart';
+import 'package:questify/domain/ports/notification_scheduler.dart';
 import 'package:questify/domain/repositories/completion_repository.dart';
 import 'package:questify/domain/repositories/ledger_repository.dart';
 import 'package:questify/domain/repositories/reward_repository.dart';
@@ -14,6 +16,7 @@ import 'package:questify/domain/repositories/user_settings_repository.dart';
 import 'package:questify/domain/services/backup_service.dart';
 import 'package:questify/domain/services/completion_service.dart';
 import 'package:questify/domain/services/freeze_service.dart';
+import 'package:questify/domain/services/reminder_service.dart';
 import 'package:questify/domain/services/reward_service.dart';
 import 'package:questify/domain/services/schedule_service.dart';
 import 'package:questify/domain/services/task_service.dart';
@@ -55,6 +58,14 @@ final completionServiceProvider = Provider<CompletionService>((ref) => Completio
 
 /// Pure repeat-schedule math.
 final scheduleServiceProvider = Provider<ScheduleService>((ref) => const ScheduleService());
+
+/// OS notification scheduling over flutter_local_notifications.
+final notificationSchedulerProvider = Provider<NotificationScheduler>((ref) => LocalNotificationScheduler());
+
+/// Daily-reminder enable/time rules over settings + scheduler.
+final reminderServiceProvider = Provider<ReminderService>(
+  (ref) => ReminderService(ref.watch(userSettingsRepositoryProvider), ref.watch(notificationSchedulerProvider)),
+);
 
 /// Whole-dataset JSON backup and restore.
 final backupServiceProvider = Provider<BackupService>(

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:questify/domain/entities/user_settings.dart';
 import 'package:questify/presentation/i18n/translations.g.dart';
@@ -16,6 +18,10 @@ class AppSettingsController extends AsyncNotifier<UserSettings> {
     if (LocaleSettings.currentLocale.languageCode != current.localeCode) {
       await LocaleSettings.instance.setLocaleRaw(current.localeCode);
     }
+    // Re-apply the daily reminder so it survives reboots/app updates.
+    // Fire-and-forget: scheduling must never block settings from resolving.
+    final t = LocaleSettings.instance.currentTranslations;
+    unawaited(ref.read(reminderServiceProvider).sync(current, title: t.notification.title, body: t.notification.body));
     return current;
   }
 

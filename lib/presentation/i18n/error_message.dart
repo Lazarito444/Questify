@@ -36,6 +36,8 @@ String errorMessage(AppError error, {Translations? translations}) {
       return t.error.invalidRewardCost;
     case ErrorCodes.invalidBackup:
       return t.error.invalidBackup;
+    case ErrorCodes.notificationsDenied:
+      return t.error.notificationsDenied;
     case ErrorCodes.invalidTaskTitle:
       return t.newQuest.titleRequired;
     case ErrorCodes.invalidRewardTitle:

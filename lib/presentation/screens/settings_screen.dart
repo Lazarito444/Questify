@@ -5,6 +5,7 @@ import 'package:questify/domain/enums/backup_mode.dart';
 import 'package:questify/presentation/i18n/translations.g.dart';
 import 'package:questify/presentation/providers/app_settings_controller.dart';
 import 'package:questify/presentation/providers/backup_controller.dart';
+import 'package:questify/presentation/providers/reminder_controller.dart';
 import 'package:questify/presentation/questify_ui.dart';
 import 'package:questify/presentation/widgets/error_snackbar.dart';
 
@@ -23,6 +24,7 @@ class SettingsScreen extends ConsumerWidget {
     final mode = ref.watch(importModeControllerProvider);
     final modeController = ref.read(importModeControllerProvider.notifier);
     final backup = ref.read(backupControllerProvider);
+    final reminder = ref.read(reminderControllerProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -73,6 +75,71 @@ class SettingsScreen extends ConsumerWidget {
             Text(
               t.settings.freezeCharges(count: data.freezeCharges),
               style: QuestifyText.caption.copyWith(color: questify.muted),
+            ),
+            const SizedBox(height: 24),
+            Text(t.settings.reminder, style: QuestifyText.section.copyWith(color: questify.text)),
+            const SizedBox(height: 12),
+            QuestifyCard(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      const QuestifyIconTile(icon: QuestifyIcons.flame, tone: QuestifyTone.orange, size: 44, iconSize: 24),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(t.settings.reminder, style: QuestifyText.cardTitle.copyWith(color: questify.text)),
+                            Text(
+                              t.settings.reminderBody(time: _formatTime(data.notificationHour, data.notificationMinute)),
+                              style: QuestifyText.caption.copyWith(color: questify.muted),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Switch(
+                        value: data.notificationsEnabled,
+                        onChanged: (enabled) async {
+                          final result = await reminder.setEnabled(enabled, t);
+                          if (result.isFailure && context.mounted) showAppError(context, result.error!);
+                        },
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(t.settings.reminderTime, style: QuestifyText.label.copyWith(color: questify.text)),
+                      ),
+                      QuestifyButton(
+                        label: _formatTime(data.notificationHour, data.notificationMinute),
+                        size: QuestifyButtonSize.small,
+                        variant: QuestifyButtonVariant.secondary,
+                        expand: false,
+                        onPressed: data.notificationsEnabled
+                            ? () async {
+                                final picked = await showTimePicker(
+                                  context: context,
+                                  initialTime: TimeOfDay(hour: data.notificationHour, minute: data.notificationMinute),
+                                );
+                                if (picked != null) await reminder.setTime(picked.hour, picked.minute, t);
+                              }
+                            : null,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  QuestifyButton(
+                    label: t.settings.openNotificationSettings,
+                    variant: QuestifyButtonVariant.secondary,
+                    onPressed: reminder.openOsNotificationSettings,
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 24),
             Text(t.settings.yourData, style: QuestifyText.section.copyWith(color: questify.text)),
@@ -187,6 +254,12 @@ class SettingsScreen extends ConsumerWidget {
 
 /// Display name for a stored locale code.
 String _languageLabel(Translations t, String localeCode) => localeCode == 'es' ? t.settings.spanish : t.settings.english;
+
+/// Locale-aware wall-clock label for the reminder time (e.g. "9:00 PM").
+String _formatTime(int hour, int minute) {
+  final locale = LocaleSettings.currentLocale.languageCode;
+  return DateFormat.Hm(locale).format(DateTime(2026, 1, 1, hour, minute));
+}
 
 /// Opens the language picker sheet; selection goes through the settings controller.
 Future<void> _showLanguageSheet(BuildContext context, String currentCode) {

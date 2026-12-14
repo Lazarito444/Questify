@@ -11,6 +11,7 @@
     "invalidBaseReward": "Task reward must be between {min} and {max}.",
     "invalidRewardCost": "Reward cost must be greater than zero.",
     "invalidBackup": "This file is not a readable Questify backup.",
+    "notificationsDenied": "Notifications are off. Enable them in system settings to get reminders.",
     "unknown": "Something went wrong."
   },
   "common": {
@@ -28,6 +29,10 @@
     "enterAmount": "Enter amount",
     "cancel": "Cancel",
     "confirm": "Confirm"
+  },
+  "notification": {
+    "title": "Questify reminder",
+    "body": "Tick off today's quests to keep your streaks alive."
   },
   "completion": {
     "confirmTitle": "Complete quest?",
@@ -251,6 +256,10 @@
     "exportDone": "Backup exported.",
     "exportFailed": "Export failed. Please try again.",
     "importDone": "Imported {count} records.",
-    "freezeCharges": "{count} streak freezes left"
+    "freezeCharges": "{count} streak freezes left",
+    "reminder": "Daily reminder",
+    "reminderBody": "A daily nudge at {time} to tick off today's quests.",
+    "reminderTime": "Time",
+    "openNotificationSettings": "Notification settings"
   }
 }

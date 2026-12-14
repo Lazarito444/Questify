@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:questify/presentation/i18n/translations.g.dart';
@@ -27,6 +28,7 @@ class QuestifyApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(appSettingsControllerProvider).value;
     return MaterialApp(
+      debugShowCheckedModeBanner: kDebugMode,
       title: 'Questify',
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,

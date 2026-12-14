@@ -11,6 +11,7 @@
     "invalidBaseReward": "La recompensa debe estar entre {min} y {max}.",
     "invalidRewardCost": "El costo debe ser mayor que cero.",
     "invalidBackup": "Este archivo no es un respaldo legible de Questify.",
+    "notificationsDenied": "Las notificaciones están desactivadas. Actívalas en los ajustes del sistema para recibir recordatorios.",
     "unknown": "Algo salió mal."
   },
   "common": {
@@ -28,6 +29,10 @@
     "enterAmount": "Ingresar cantidad",
     "cancel": "Cancelar",
     "confirm": "Confirmar"
+  },
+  "notification": {
+    "title": "Recordatorio de Questify",
+    "body": "Marca tus misiones de hoy para mantener tus rachas."
   },
   "completion": {
     "confirmTitle": "¿Completar misión?",
@@ -251,6 +256,10 @@
     "exportDone": "Respaldo exportado.",
     "exportFailed": "La exportación falló. Inténtalo de nuevo.",
     "importDone": "Se importaron {count} registros.",
-    "freezeCharges": "Quedan {count} congelamientos de racha"
+    "freezeCharges": "Quedan {count} congelamientos de racha",
+    "reminder": "Recordatorio diario",
+    "reminderBody": "Un empujón diario a las {time} para marcar tus misiones de hoy.",
+    "reminderTime": "Hora",
+    "openNotificationSettings": "Ajustes de notificaciones"
   }
 }

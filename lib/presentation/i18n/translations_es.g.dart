@@ -41,6 +41,7 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$app$es app = _Translations$app$es._(_root);
 	@override late final _Translations$error$es error = _Translations$error$es._(_root);
 	@override late final _Translations$common$es common = _Translations$common$es._(_root);
+	@override late final _Translations$notification$es notification = _Translations$notification$es._(_root);
 	@override late final _Translations$completion$es completion = _Translations$completion$es._(_root);
 	@override late final _Translations$nav$es nav = _Translations$nav$es._(_root);
 	@override late final _Translations$onboarding$es onboarding = _Translations$onboarding$es._(_root);
@@ -79,6 +80,7 @@ class _Translations$error$es implements Translations$error$en {
 	@override String invalidBaseReward({required Object min, required Object max}) => 'La recompensa debe estar entre ${min} y ${max}.';
 	@override String get invalidRewardCost => 'El costo debe ser mayor que cero.';
 	@override String get invalidBackup => 'Este archivo no es un respaldo legible de Questify.';
+	@override String get notificationsDenied => 'Las notificaciones están desactivadas. Actívalas en los ajustes del sistema para recibir recordatorios.';
 	@override String get unknown => 'Algo salió mal.';
 }
 
@@ -102,6 +104,17 @@ class _Translations$common$es implements Translations$common$en {
 	@override String get oneTimeSuffix => 'única vez';
 	@override String get enterAmount => 'Ingresar cantidad';
 	@override String get confirm => 'Confirmar';
+}
+
+// Path: notification
+class _Translations$notification$es implements Translations$notification$en {
+	_Translations$notification$es._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Recordatorio de Questify';
+	@override String get body => 'Marca tus misiones de hoy para mantener tus rachas.';
 }
 
 // Path: completion
@@ -403,6 +416,10 @@ class _Translations$settings$es implements Translations$settings$en {
 	@override String get exportFailed => 'La exportación falló. Inténtalo de nuevo.';
 	@override String importDone({required Object count}) => 'Se importaron ${count} registros.';
 	@override String freezeCharges({required Object count}) => 'Quedan ${count} congelamientos de racha';
+	@override String get reminder => 'Recordatorio diario';
+	@override String reminderBody({required Object time}) => 'Un empujón diario a las ${time} para marcar tus misiones de hoy.';
+	@override String get reminderTime => 'Hora';
+	@override String get openNotificationSettings => 'Ajustes de notificaciones';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -422,6 +439,7 @@ extension on TranslationsEs {
 			'error.invalidBaseReward' => ({required Object min, required Object max}) => 'La recompensa debe estar entre ${min} y ${max}.',
 			'error.invalidRewardCost' => 'El costo debe ser mayor que cero.',
 			'error.invalidBackup' => 'Este archivo no es un respaldo legible de Questify.',
+			'error.notificationsDenied' => 'Las notificaciones están desactivadas. Actívalas en los ajustes del sistema para recibir recordatorios.',
 			'error.unknown' => 'Algo salió mal.',
 			'common.cancel' => 'Cancelar',
 			'common.close' => 'Cerrar',
@@ -436,6 +454,8 @@ extension on TranslationsEs {
 			'common.oneTimeSuffix' => 'única vez',
 			'common.enterAmount' => 'Ingresar cantidad',
 			'common.confirm' => 'Confirmar',
+			'notification.title' => 'Recordatorio de Questify',
+			'notification.body' => 'Marca tus misiones de hoy para mantener tus rachas.',
 			'completion.confirmTitle' => '¿Completar misión?',
 			'completion.confirmBody' => ({required Object title, required Object coins}) => '¿Completar ${title} por +${coins} monedas?',
 			'completion.confirmAction' => 'Completar',
@@ -638,6 +658,10 @@ extension on TranslationsEs {
 			'settings.exportFailed' => 'La exportación falló. Inténtalo de nuevo.',
 			'settings.importDone' => ({required Object count}) => 'Se importaron ${count} registros.',
 			'settings.freezeCharges' => ({required Object count}) => 'Quedan ${count} congelamientos de racha',
+			'settings.reminder' => 'Recordatorio diario',
+			'settings.reminderBody' => ({required Object time}) => 'Un empujón diario a las ${time} para marcar tus misiones de hoy.',
+			'settings.reminderTime' => 'Hora',
+			'settings.openNotificationSettings' => 'Ajustes de notificaciones',
 			_ => null,
 		};
 	}
