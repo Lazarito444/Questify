@@ -1,12 +1,26 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Type scale. Display = Baloo 2 (800), UI = Nunito.
 ///
 /// Colours are left null so they inherit from [DefaultTextStyle] / theme.
+/// Both families ship as bundled variable fonts (assets/fonts), so weights
+/// are applied through [FontVariation] ('wght' axis) instead of downloads.
 abstract final class QuestifyText {
-  static TextStyle _baloo(double size, double height) => GoogleFonts.baloo2(fontSize: size, height: height / size, fontWeight: FontWeight.w800);
-  static TextStyle _nunito(double size, FontWeight w, [double? height]) => GoogleFonts.nunito(fontSize: size, fontWeight: w, height: height == null ? null : height / size);
+  static TextStyle _baloo(double size, double height) => TextStyle(
+    fontFamily: 'Baloo2',
+    fontSize: size,
+    height: height / size,
+    fontWeight: FontWeight.w800,
+    fontVariations: const [FontVariation('wght', 800)],
+  );
+
+  static TextStyle _nunito(double size, FontWeight w, [double? height]) => TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: size,
+    fontWeight: w,
+    fontVariations: [FontVariation('wght', w.value.toDouble())],
+    height: height == null ? null : height / size,
+  );
 
   // Display (Baloo 2)
   static TextStyle get hero => _baloo(44, 50); // Habit detail "16-day streak"
