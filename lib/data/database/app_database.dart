@@ -22,6 +22,7 @@ part 'app_database.g.dart';
 /// text instead of UTC timestamps. Version 3 adds the presentation fields
 /// the redesigned screens need: task/reward icon and tone, habit repeat
 /// schedules, reward repeatability, and user theme/locale/onboarding state.
+/// Version 4 adds the daily reminder settings (enabled, hour, minute).
 @DriftDatabase(
   tables: [Tasks, Rewards, Ledgers, Users, Completions],
 )
@@ -33,15 +34,20 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
-      // v3 columns are added first: the v1->v2 alterTable below copies the
-      // current (v3) column list, so those columns must already exist when a
-      // v1 database jumps straight to v3.
+      // v3/v4 columns are added first: the v1->v2 alterTable below copies the
+      // current (v4) column list, so those columns must already exist when a
+      // v1 database jumps straight to v4.
+      if (from < 4) {
+        await m.addColumn(users, users.notificationsEnabled);
+        await m.addColumn(users, users.notificationHour);
+        await m.addColumn(users, users.notificationMinute);
+      }
       if (from < 3) {
         // Every v3 column carries a default, so existing rows migrate in place.
         await m.addColumn(tasks, tasks.iconId);

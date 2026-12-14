@@ -18,6 +18,15 @@ class UserSettings {
   /// UTC instant of the most recent backup export, if any.
   final DateTime? lastExportedAt;
 
+  /// Whether the daily reminder notification is scheduled.
+  final bool notificationsEnabled;
+
+  /// Hour of day (0-23, device local) for the daily reminder; default 21:00.
+  final int notificationHour;
+
+  /// Minute of the reminder hour (0-59, device local).
+  final int notificationMinute;
+
   /// Creates the user's settings with their remaining streak-freeze budget.
   const UserSettings({
     required this.id,
@@ -26,6 +35,9 @@ class UserSettings {
     this.localeCode = 'en',
     this.onboardingCompleted = false,
     this.lastExportedAt,
+    this.notificationsEnabled = true,
+    this.notificationHour = 21,
+    this.notificationMinute = 0,
   });
 
   /// Serializes the settings for backups.
@@ -36,6 +48,9 @@ class UserSettings {
     'localeCode': localeCode,
     'onboardingCompleted': onboardingCompleted,
     'lastExportedAt': lastExportedAt?.toUtc().toIso8601String(),
+    'notificationsEnabled': notificationsEnabled,
+    'notificationHour': notificationHour,
+    'notificationMinute': notificationMinute,
   };
 
   /// Restores settings written by [toJson].
@@ -46,6 +61,9 @@ class UserSettings {
     localeCode: json['localeCode'] as String? ?? 'en',
     onboardingCompleted: json['onboardingCompleted'] as bool? ?? false,
     lastExportedAt: json['lastExportedAt'] is String ? DateTime.tryParse(json['lastExportedAt'] as String) : null,
+    notificationsEnabled: json['notificationsEnabled'] as bool? ?? true,
+    notificationHour: (json['notificationHour'] as num?)?.toInt() ?? 21,
+    notificationMinute: (json['notificationMinute'] as num?)?.toInt() ?? 0,
   );
 
   /// Returns a copy with the given fields replaced.
@@ -55,6 +73,9 @@ class UserSettings {
     String? localeCode,
     bool? onboardingCompleted,
     DateTime? lastExportedAt,
+    bool? notificationsEnabled,
+    int? notificationHour,
+    int? notificationMinute,
   }) => UserSettings(
     id: id,
     freezeCharges: freezeCharges ?? this.freezeCharges,
@@ -62,5 +83,8 @@ class UserSettings {
     localeCode: localeCode ?? this.localeCode,
     onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
     lastExportedAt: lastExportedAt ?? this.lastExportedAt,
+    notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
+    notificationHour: notificationHour ?? this.notificationHour,
+    notificationMinute: notificationMinute ?? this.notificationMinute,
   );
 }

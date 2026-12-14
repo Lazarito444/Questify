@@ -11,6 +11,9 @@ extension UserSettingsMapper on domain.UserSettings {
     localeCode: localeCode,
     onboardingCompleted: onboardingCompleted,
     lastExportedAt: lastExportedAt,
+    notificationsEnabled: notificationsEnabled,
+    notificationHour: notificationHour,
+    notificationMinute: notificationMinute,
   );
 
   /// Converts a Drift [user] row to a domain entity.
@@ -21,5 +24,8 @@ extension UserSettingsMapper on domain.UserSettings {
     localeCode: user.localeCode,
     onboardingCompleted: user.onboardingCompleted,
     lastExportedAt: user.lastExportedAt,
+    notificationsEnabled: user.notificationsEnabled,
+    notificationHour: user.notificationHour,
+    notificationMinute: user.notificationMinute,
   );
 }

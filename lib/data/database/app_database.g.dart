@@ -2315,6 +2315,41 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _notificationsEnabledMeta = const VerificationMeta('notificationsEnabled');
+  @override
+  late final GeneratedColumn<bool> notificationsEnabled = GeneratedColumn<bool>(
+    'notifications_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("notifications_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _notificationHourMeta = const VerificationMeta(
+    'notificationHour',
+  );
+  @override
+  late final GeneratedColumn<int> notificationHour = GeneratedColumn<int>(
+    'notification_hour',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(21),
+  );
+  static const VerificationMeta _notificationMinuteMeta = const VerificationMeta('notificationMinute');
+  @override
+  late final GeneratedColumn<int> notificationMinute = GeneratedColumn<int>(
+    'notification_minute',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2323,6 +2358,9 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
     localeCode,
     onboardingCompleted,
     lastExportedAt,
+    notificationsEnabled,
+    notificationHour,
+    notificationMinute,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2380,6 +2418,33 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
         ),
       );
     }
+    if (data.containsKey('notifications_enabled')) {
+      context.handle(
+        _notificationsEnabledMeta,
+        notificationsEnabled.isAcceptableOrUnknown(
+          data['notifications_enabled']!,
+          _notificationsEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notification_hour')) {
+      context.handle(
+        _notificationHourMeta,
+        notificationHour.isAcceptableOrUnknown(
+          data['notification_hour']!,
+          _notificationHourMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notification_minute')) {
+      context.handle(
+        _notificationMinuteMeta,
+        notificationMinute.isAcceptableOrUnknown(
+          data['notification_minute']!,
+          _notificationMinuteMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -2413,6 +2478,18 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_exported_at'],
       ),
+      notificationsEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}notifications_enabled'],
+      )!,
+      notificationHour: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}notification_hour'],
+      )!,
+      notificationMinute: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}notification_minute'],
+      )!,
     );
   }
 
@@ -2440,6 +2517,15 @@ class User extends DataClass implements Insertable<User> {
 
   /// UTC instant of the most recent backup export (null = never).
   final DateTime? lastExportedAt;
+
+  /// Whether the daily reminder notification is scheduled (on by default).
+  final bool notificationsEnabled;
+
+  /// Hour of day (0-23, device local) for the daily reminder.
+  final int notificationHour;
+
+  /// Minute of the reminder hour (0-59, device local).
+  final int notificationMinute;
   const User({
     required this.id,
     required this.freezeCharges,
@@ -2447,6 +2533,9 @@ class User extends DataClass implements Insertable<User> {
     required this.localeCode,
     required this.onboardingCompleted,
     this.lastExportedAt,
+    required this.notificationsEnabled,
+    required this.notificationHour,
+    required this.notificationMinute,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2459,6 +2548,9 @@ class User extends DataClass implements Insertable<User> {
     if (!nullToAbsent || lastExportedAt != null) {
       map['last_exported_at'] = Variable<DateTime>(lastExportedAt);
     }
+    map['notifications_enabled'] = Variable<bool>(notificationsEnabled);
+    map['notification_hour'] = Variable<int>(notificationHour);
+    map['notification_minute'] = Variable<int>(notificationMinute);
     return map;
   }
 
@@ -2470,6 +2562,9 @@ class User extends DataClass implements Insertable<User> {
       localeCode: Value(localeCode),
       onboardingCompleted: Value(onboardingCompleted),
       lastExportedAt: lastExportedAt == null && nullToAbsent ? const Value.absent() : Value(lastExportedAt),
+      notificationsEnabled: Value(notificationsEnabled),
+      notificationHour: Value(notificationHour),
+      notificationMinute: Value(notificationMinute),
     );
   }
 
@@ -2487,6 +2582,11 @@ class User extends DataClass implements Insertable<User> {
         json['onboardingCompleted'],
       ),
       lastExportedAt: serializer.fromJson<DateTime?>(json['lastExportedAt']),
+      notificationsEnabled: serializer.fromJson<bool>(
+        json['notificationsEnabled'],
+      ),
+      notificationHour: serializer.fromJson<int>(json['notificationHour']),
+      notificationMinute: serializer.fromJson<int>(json['notificationMinute']),
     );
   }
   @override
@@ -2499,6 +2599,9 @@ class User extends DataClass implements Insertable<User> {
       'localeCode': serializer.toJson<String>(localeCode),
       'onboardingCompleted': serializer.toJson<bool>(onboardingCompleted),
       'lastExportedAt': serializer.toJson<DateTime?>(lastExportedAt),
+      'notificationsEnabled': serializer.toJson<bool>(notificationsEnabled),
+      'notificationHour': serializer.toJson<int>(notificationHour),
+      'notificationMinute': serializer.toJson<int>(notificationMinute),
     };
   }
 
@@ -2509,6 +2612,9 @@ class User extends DataClass implements Insertable<User> {
     String? localeCode,
     bool? onboardingCompleted,
     Value<DateTime?> lastExportedAt = const Value.absent(),
+    bool? notificationsEnabled,
+    int? notificationHour,
+    int? notificationMinute,
   }) => User(
     id: id ?? this.id,
     freezeCharges: freezeCharges ?? this.freezeCharges,
@@ -2516,6 +2622,9 @@ class User extends DataClass implements Insertable<User> {
     localeCode: localeCode ?? this.localeCode,
     onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
     lastExportedAt: lastExportedAt.present ? lastExportedAt.value : this.lastExportedAt,
+    notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
+    notificationHour: notificationHour ?? this.notificationHour,
+    notificationMinute: notificationMinute ?? this.notificationMinute,
   );
   User copyWithCompanion(UsersCompanion data) {
     return User(
@@ -2525,6 +2634,9 @@ class User extends DataClass implements Insertable<User> {
       localeCode: data.localeCode.present ? data.localeCode.value : this.localeCode,
       onboardingCompleted: data.onboardingCompleted.present ? data.onboardingCompleted.value : this.onboardingCompleted,
       lastExportedAt: data.lastExportedAt.present ? data.lastExportedAt.value : this.lastExportedAt,
+      notificationsEnabled: data.notificationsEnabled.present ? data.notificationsEnabled.value : this.notificationsEnabled,
+      notificationHour: data.notificationHour.present ? data.notificationHour.value : this.notificationHour,
+      notificationMinute: data.notificationMinute.present ? data.notificationMinute.value : this.notificationMinute,
     );
   }
 
@@ -2536,7 +2648,10 @@ class User extends DataClass implements Insertable<User> {
           ..write('themeMode: $themeMode, ')
           ..write('localeCode: $localeCode, ')
           ..write('onboardingCompleted: $onboardingCompleted, ')
-          ..write('lastExportedAt: $lastExportedAt')
+          ..write('lastExportedAt: $lastExportedAt, ')
+          ..write('notificationsEnabled: $notificationsEnabled, ')
+          ..write('notificationHour: $notificationHour, ')
+          ..write('notificationMinute: $notificationMinute')
           ..write(')'))
         .toString();
   }
@@ -2549,6 +2664,9 @@ class User extends DataClass implements Insertable<User> {
     localeCode,
     onboardingCompleted,
     lastExportedAt,
+    notificationsEnabled,
+    notificationHour,
+    notificationMinute,
   );
   @override
   bool operator ==(Object other) =>
@@ -2559,7 +2677,10 @@ class User extends DataClass implements Insertable<User> {
           other.themeMode == this.themeMode &&
           other.localeCode == this.localeCode &&
           other.onboardingCompleted == this.onboardingCompleted &&
-          other.lastExportedAt == this.lastExportedAt);
+          other.lastExportedAt == this.lastExportedAt &&
+          other.notificationsEnabled == this.notificationsEnabled &&
+          other.notificationHour == this.notificationHour &&
+          other.notificationMinute == this.notificationMinute);
 }
 
 class UsersCompanion extends UpdateCompanion<User> {
@@ -2569,6 +2690,9 @@ class UsersCompanion extends UpdateCompanion<User> {
   final Value<String> localeCode;
   final Value<bool> onboardingCompleted;
   final Value<DateTime?> lastExportedAt;
+  final Value<bool> notificationsEnabled;
+  final Value<int> notificationHour;
+  final Value<int> notificationMinute;
   final Value<int> rowid;
   const UsersCompanion({
     this.id = const Value.absent(),
@@ -2577,6 +2701,9 @@ class UsersCompanion extends UpdateCompanion<User> {
     this.localeCode = const Value.absent(),
     this.onboardingCompleted = const Value.absent(),
     this.lastExportedAt = const Value.absent(),
+    this.notificationsEnabled = const Value.absent(),
+    this.notificationHour = const Value.absent(),
+    this.notificationMinute = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   UsersCompanion.insert({
@@ -2586,6 +2713,9 @@ class UsersCompanion extends UpdateCompanion<User> {
     this.localeCode = const Value.absent(),
     this.onboardingCompleted = const Value.absent(),
     this.lastExportedAt = const Value.absent(),
+    this.notificationsEnabled = const Value.absent(),
+    this.notificationHour = const Value.absent(),
+    this.notificationMinute = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : freezeCharges = Value(freezeCharges);
   static Insertable<User> custom({
@@ -2595,6 +2725,9 @@ class UsersCompanion extends UpdateCompanion<User> {
     Expression<String>? localeCode,
     Expression<bool>? onboardingCompleted,
     Expression<DateTime>? lastExportedAt,
+    Expression<bool>? notificationsEnabled,
+    Expression<int>? notificationHour,
+    Expression<int>? notificationMinute,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2604,6 +2737,9 @@ class UsersCompanion extends UpdateCompanion<User> {
       if (localeCode != null) 'locale_code': localeCode,
       if (onboardingCompleted != null) 'onboarding_completed': onboardingCompleted,
       if (lastExportedAt != null) 'last_exported_at': lastExportedAt,
+      if (notificationsEnabled != null) 'notifications_enabled': notificationsEnabled,
+      if (notificationHour != null) 'notification_hour': notificationHour,
+      if (notificationMinute != null) 'notification_minute': notificationMinute,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2615,6 +2751,9 @@ class UsersCompanion extends UpdateCompanion<User> {
     Value<String>? localeCode,
     Value<bool>? onboardingCompleted,
     Value<DateTime?>? lastExportedAt,
+    Value<bool>? notificationsEnabled,
+    Value<int>? notificationHour,
+    Value<int>? notificationMinute,
     Value<int>? rowid,
   }) {
     return UsersCompanion(
@@ -2624,6 +2763,9 @@ class UsersCompanion extends UpdateCompanion<User> {
       localeCode: localeCode ?? this.localeCode,
       onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
       lastExportedAt: lastExportedAt ?? this.lastExportedAt,
+      notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
+      notificationHour: notificationHour ?? this.notificationHour,
+      notificationMinute: notificationMinute ?? this.notificationMinute,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2649,6 +2791,15 @@ class UsersCompanion extends UpdateCompanion<User> {
     if (lastExportedAt.present) {
       map['last_exported_at'] = Variable<DateTime>(lastExportedAt.value);
     }
+    if (notificationsEnabled.present) {
+      map['notifications_enabled'] = Variable<bool>(notificationsEnabled.value);
+    }
+    if (notificationHour.present) {
+      map['notification_hour'] = Variable<int>(notificationHour.value);
+    }
+    if (notificationMinute.present) {
+      map['notification_minute'] = Variable<int>(notificationMinute.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2664,6 +2815,9 @@ class UsersCompanion extends UpdateCompanion<User> {
           ..write('localeCode: $localeCode, ')
           ..write('onboardingCompleted: $onboardingCompleted, ')
           ..write('lastExportedAt: $lastExportedAt, ')
+          ..write('notificationsEnabled: $notificationsEnabled, ')
+          ..write('notificationHour: $notificationHour, ')
+          ..write('notificationMinute: $notificationMinute, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4470,6 +4624,9 @@ typedef $$UsersTableCreateCompanionBuilder = UsersCompanion Function({
   Value<String> localeCode,
   Value<bool> onboardingCompleted,
   Value<DateTime?> lastExportedAt,
+  Value<bool> notificationsEnabled,
+  Value<int> notificationHour,
+  Value<int> notificationMinute,
   Value<int> rowid,
 });
 typedef $$UsersTableUpdateCompanionBuilder = UsersCompanion Function({
@@ -4479,6 +4636,9 @@ typedef $$UsersTableUpdateCompanionBuilder = UsersCompanion Function({
   Value<String> localeCode,
   Value<bool> onboardingCompleted,
   Value<DateTime?> lastExportedAt,
+  Value<bool> notificationsEnabled,
+  Value<int> notificationHour,
+  Value<int> notificationMinute,
   Value<int> rowid,
 });
 
@@ -4517,6 +4677,21 @@ class $$UsersTableFilterComposer extends Composer<_$AppDatabase, $UsersTable> {
 
   ColumnFilters<DateTime> get lastExportedAt => $composableBuilder(
     column: $table.lastExportedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get notificationsEnabled => $composableBuilder(
+    column: $table.notificationsEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get notificationHour => $composableBuilder(
+    column: $table.notificationHour,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get notificationMinute => $composableBuilder(
+    column: $table.notificationMinute,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4558,6 +4733,21 @@ class $$UsersTableOrderingComposer extends Composer<_$AppDatabase, $UsersTable> 
     column: $table.lastExportedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get notificationsEnabled => $composableBuilder(
+    column: $table.notificationsEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get notificationHour => $composableBuilder(
+    column: $table.notificationHour,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get notificationMinute => $composableBuilder(
+    column: $table.notificationMinute,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$UsersTableAnnotationComposer extends Composer<_$AppDatabase, $UsersTable> {
@@ -4589,6 +4779,21 @@ class $$UsersTableAnnotationComposer extends Composer<_$AppDatabase, $UsersTable
 
   GeneratedColumn<DateTime> get lastExportedAt => $composableBuilder(
     column: $table.lastExportedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get notificationsEnabled => $composableBuilder(
+    column: $table.notificationsEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get notificationHour => $composableBuilder(
+    column: $table.notificationHour,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get notificationMinute => $composableBuilder(
+    column: $table.notificationMinute,
     builder: (column) => column,
   );
 }
@@ -4624,6 +4829,9 @@ class $$UsersTableTableManager
                 Value<String> localeCode = const Value.absent(),
                 Value<bool> onboardingCompleted = const Value.absent(),
                 Value<DateTime?> lastExportedAt = const Value.absent(),
+                Value<bool> notificationsEnabled = const Value.absent(),
+                Value<int> notificationHour = const Value.absent(),
+                Value<int> notificationMinute = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => UsersCompanion(
                 id: id,
@@ -4632,6 +4840,9 @@ class $$UsersTableTableManager
                 localeCode: localeCode,
                 onboardingCompleted: onboardingCompleted,
                 lastExportedAt: lastExportedAt,
+                notificationsEnabled: notificationsEnabled,
+                notificationHour: notificationHour,
+                notificationMinute: notificationMinute,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -4642,6 +4853,9 @@ class $$UsersTableTableManager
                 Value<String> localeCode = const Value.absent(),
                 Value<bool> onboardingCompleted = const Value.absent(),
                 Value<DateTime?> lastExportedAt = const Value.absent(),
+                Value<bool> notificationsEnabled = const Value.absent(),
+                Value<int> notificationHour = const Value.absent(),
+                Value<int> notificationMinute = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => UsersCompanion.insert(
                 id: id,
@@ -4650,6 +4864,9 @@ class $$UsersTableTableManager
                 localeCode: localeCode,
                 onboardingCompleted: onboardingCompleted,
                 lastExportedAt: lastExportedAt,
+                notificationsEnabled: notificationsEnabled,
+                notificationHour: notificationHour,
+                notificationMinute: notificationMinute,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

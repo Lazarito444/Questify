@@ -36,6 +36,9 @@ class ErrorCodes {
   /// A reward was saved without a title (presentation editors validate this).
   static const invalidRewardTitle = 'invalidRewardTitle';
 
+  /// Notifications were denied at OS level, so the reminder cannot be enabled.
+  static const notificationsDenied = 'notificationsDenied';
+
   /// Fallback for failures that have no specific code.
   static const unknown = 'unknown';
 }

@@ -26,4 +26,13 @@ class Users extends Table {
 
   /// UTC instant of the most recent backup export (null = never).
   DateTimeColumn get lastExportedAt => dateTime().nullable()();
+
+  /// Whether the daily reminder notification is scheduled (on by default).
+  BoolColumn get notificationsEnabled => boolean().withDefault(const Constant(true))();
+
+  /// Hour of day (0-23, device local) for the daily reminder.
+  IntColumn get notificationHour => integer().withDefault(const Constant(21))();
+
+  /// Minute of the reminder hour (0-59, device local).
+  IntColumn get notificationMinute => integer().withDefault(const Constant(0))();
 }
